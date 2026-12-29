@@ -392,6 +392,9 @@ return {
     ['Show missions not started'] = 'Mostrar misiones sin empezar',
     ['Show next step'] = 'Mostrar el siguiente paso',
     ['Show future steps (spoilers)'] = 'Mostrar los pasos futuros (spoilers)',
+    ['Summary'] = 'Resumen',
+    ['Mission Orders'] = 'Órdenes de la misión',
+    ['Objective'] = 'Objetivo',
     ['The next steps appear as you advance.'] = 'Los siguientes pasos aparecen al avanzar.',
     ['Show the Tracker'] = 'Mostrar el Tracker',
     ['Size'] = 'Tamaño',
@@ -472,6 +475,10 @@ return {
     ['MISSION JOURNAL COMMANDS'] = 'COMANDOS DEL JOURNAL DE MISIONES',
     ['Open the Mission Journal.'] = 'Abre el Journal de misiones.',
     ['Show this command list in chat.'] = 'Muestra esta lista de comandos en el chat.',
+    ['Open or close each window, without the Journal. Made for macros.'] =
+        'Abre o cierra cada ventana, sin el Journal. Pensado para las macros.',
+    ['/vanadex, /compass, /journalchat (or /jchat), /notes, /catalogue - Open or close each window'] =
+        '/vanadex, /compass, /journalchat (o /jchat), /notes, /catalogue - Abrir o cerrar cada ventana',
     ['Open the Quest Journal.'] = 'Abre el Journal de quests.',
     ['Show or hide the pinned tracker.'] = 'Muestra u oculta el Tracker fijado.',
     ['Change the tracker size from 0.60x to 2.00x.'] = 'Cambia el tamaño del Tracker de 0.60x a 2.00x.',
