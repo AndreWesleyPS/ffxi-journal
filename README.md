@@ -66,10 +66,13 @@ This version joins the original Journal with the work of the extended version by
 
 ## Install
 
-1. Download this repository (**Code > Download ZIP**) and unzip it.
-2. Put the folder in the `addons` folder of Ashita, with the name `journal`.
+1. Open the **[latest release](https://github.com/AndreWesleyPS/ffxi-journal/releases/latest)** and, under **Assets**, download the **Journal** zip.
+2. Unzip it and put the `journal` folder in the `addons` folder of Ashita.
 3. In the game, type `/addon load journal`.
 4. Change zones once, so that the game sends your missions and quests.
+
+> [!WARNING]
+> Do not use **Code > Download ZIP**, nor the **Source code** files of the release. They come without the icons of the items (the `assets/items` folder), which are only in the **Journal** zip of the release.
 
 Open it with **Start** or `/journal`. `/journal help` lists all the commands.
 
