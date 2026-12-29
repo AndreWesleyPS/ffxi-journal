@@ -86,7 +86,7 @@ local TABS = {
         },
     },
     {
-        name = 'Outros mundos',
+        name = 'Other worlds',
         regions = {
             { name = 'Abyssea', zones = { 15, 45, 132, 215, 216, 217, 218, 253, 254, 255 } },
             { name = 'Promyvion', zones = { 14, 16, 17, 18, 19, 20, 21, 22, 23 } },

@@ -12,6 +12,7 @@ local settings = require('settings')
 local d3d8 = require('d3d8')
 local mapdata = require('map.mapdata')
 local worldmap = require('map.worldmap')
+local tx = require('i18n').t
 
 local M = {}
 
@@ -486,7 +487,7 @@ local function draw_disc(entity)
     if state.map ~= nil and state.map.placed and picture.handle ~= nil then
         draw_map(draw, cx, cy, r, pixels, up)
     else
-        draw_text(draw, cx, cy + r * 0.45, 'Sem mapa', color(0.8, 0.8, 0.9, 1))
+        draw_text(draw, cx, cy + r * 0.45, tx('No map'), color(0.8, 0.8, 0.9, 1))
     end
 
     draw_cone(draw, cx, cy, r, state.camera - up)
@@ -556,11 +557,11 @@ local function draw_settings()
 
     imgui.SetNextWindowSize({ 380, 0 }, ImGuiCond_FirstUseEver)
 
-    if imgui.Begin('Minimapa##minimapa_config', window, ImGuiWindowFlags_AlwaysAutoResize) then
+    if imgui.Begin(tx('Minimap##minimapa_config'), window, ImGuiWindowFlags_AlwaysAutoResize) then
         local function check(label, key)
             local value = { config[key] }
 
-            if imgui.Checkbox(label, value) then
+            if imgui.Checkbox(tx(label) .. '##' .. key, value) then
                 config[key] = value[1]
                 next_dots = 0
                 save_soon()
@@ -570,38 +571,38 @@ local function draw_settings()
         local function slide(label, key, low, high, shape)
             local value = { config[key] }
 
-            if imgui.SliderFloat(label, value, low, high, shape) then
+            if imgui.SliderFloat(tx(label) .. '##' .. key, value, low, high, shape) then
                 config[key] = clamp(value[1], low, high)
                 save_soon()
             end
         end
 
-        check('Mostrar o minimapa', 'shown')
-        check('Girar com a camera', 'turn')
-        check('Mostrar NPCs, jogadores e monstros', 'others')
-        check('Mostrar missoes e quests (Journal)', 'marks')
-        check('Mostrar tambem as bloqueadas', 'locked')
-        check('Mostrar a posicao na grade', 'square')
-        check('Botao Select abre o mapa completo', 'select')
-        check('Esconder com um menu do jogo aberto', 'menus')
+        check('Show the minimap', 'shown')
+        check('Turn with the camera', 'turn')
+        check('Show NPCs, players and monsters', 'others')
+        check('Show missions and quests (Journal)', 'marks')
+        check('Show the locked ones too', 'locked')
+        check('Show the grid position', 'square')
+        check('The Select button opens the world map', 'select')
+        check('Hide while a menu of the game is open', 'menus')
         imgui.Separator()
         slide('Zoom', 'zoom', ZOOM_MIN, ZOOM_MAX, '%.2f')
-        slide('Tamanho', 'size', SIZE_MIN, SIZE_MAX, '%.3f')
-        slide('Icones de quests', 'icon_size', SCALE_MIN, SCALE_MAX, '%.2fx')
-        slide('Pontos', 'dot_size', SCALE_MIN, SCALE_MAX, '%.2fx')
-        slide('Sua seta', 'arrow_size', SCALE_MIN, SCALE_MAX, '%.2fx')
-        slide('Opacidade', 'opacity', 0.2, 1, '%.2f')
+        slide('Size', 'size', SIZE_MIN, SIZE_MAX, '%.3f')
+        slide('Quest icons', 'icon_size', SCALE_MIN, SCALE_MAX, '%.2fx')
+        slide('Dots', 'dot_size', SCALE_MIN, SCALE_MAX, '%.2fx')
+        slide('Your arrow', 'arrow_size', SCALE_MIN, SCALE_MAX, '%.2fx')
+        slide('Opacity', 'opacity', 0.2, 1, '%.2f')
         slide('Horizontal', 'x', 0, 1, '%.3f')
         slide('Vertical', 'y', 0, 1, '%.3f')
 
-        if imgui.Button('Voltar ao padrao') then
+        if imgui.Button(tx('Back to the defaults')) then
             for key, value in pairs(defaults) do
                 config[key] = value
             end
             save_soon()
         end
 
-        imgui.TextDisabled('Mouse no mapa: roda = zoom, Shift+arrastar = mover, Shift+roda = tamanho')
+        imgui.TextDisabled(tx('Mouse on the map: wheel = zoom, Shift+drag = move, Shift+wheel = size'))
     end
     imgui.End()
 end
@@ -712,7 +713,7 @@ ashita.events.register('d3d_present', 'journal_map_present', function()
 
     if not ok then
         failed = true
-        say('Parou por um erro: ' .. tostring(why) .. '. Use /addon reload journal')
+        say('Stopped by an error: ' .. tostring(why) .. '. Use /addon reload journal')
     end
 end)
 
@@ -761,14 +762,17 @@ end)
 ashita.events.register('command', 'journal_map_command', function(e)
     local args = e.command:args()
 
-    if #args > 0 and args[1]:lower() == '/mapa' then
+    local name = #args > 0 and args[1]:lower() or ''
+
+    -- /mapa and /minimapa are the first names of these commands; they still work.
+    if name == '/worldmap' or name == '/mapa' then
         e.blocked = true
         read_game()
         worldmap.Toggle()
         return
     end
 
-    if #args == 0 or args[1]:lower() ~= '/minimapa' then return end
+    if name ~= '/jminimap' and name ~= '/minimapa' then return end
 
     e.blocked = true
 
@@ -782,18 +786,18 @@ ashita.events.register('command', 'journal_map_command', function(e)
     elseif what == 'zoom' and value ~= nil then
         config.zoom = clamp(value, ZOOM_MIN, ZOOM_MAX)
         save_soon()
-    elseif what == 'icones' and value ~= nil then
+    elseif (what == 'icons' or what == 'icones') and value ~= nil then
         config.icon_size = clamp(value, SCALE_MIN, SCALE_MAX)
         save_soon()
-    elseif what == 'girar' then
+    elseif what == 'turn' or what == 'girar' then
         config.turn = not config.turn
         save_soon()
     elseif what == 'status' then
         local missing, map = mapdata.status(), state.map
 
-        say('Faltando: ' .. (#missing == 0 and 'nada' or table.concat(missing, ', ')))
+        say('Missing: ' .. (#missing == 0 and 'nothing' or table.concat(missing, ', ')))
         say(
-            ('Zona %s, andar %s, arquivo %s, imagem %s, pontos %d, menu %s'):format(
+            ('Zone %s, floor %s, file %s, picture %s, dots %d, menu %s'):format(
                 tostring(state.zone),
                 map and map.floor or '-',
                 map and map.file or '-',
@@ -803,14 +807,14 @@ ashita.events.register('command', 'journal_map_command', function(e)
             )
         )
         say(
-            ('Journal: %d marcas da zona %s, ha %.0f segundos'):format(
+            ('Journal: %d marks of zone %s, %.0f seconds ago'):format(
                 #marks.list,
                 tostring(marks.zone),
                 min(9999, os.clock() - marks.at)
             )
         )
     else
-        say('/mapa abre o mapa completo. /minimapa | on | off | zoom <0.4 a 4> | icones <0.5 a 3> | girar | status')
+        say('/worldmap opens the world map. /jminimap | on | off | zoom <0.4 to 4> | icons <0.5 to 3> | turn | status')
     end
 end)
 

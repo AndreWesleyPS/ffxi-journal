@@ -11,6 +11,7 @@ local imgui = require('imgui')
 local d3d8 = require('d3d8')
 local mapdata = require('map.mapdata')
 local TABS = require('map.regions')
+local tx = require('i18n').t
 
 local C = ffi.C
 local M = {}
@@ -63,12 +64,12 @@ local COLOR = {
 }
 
 local KINDS = {
-    { key = 'goal', name = 'Seu objetivo', icon = 'mission_progress' },
-    { key = 'mission', name = 'Missões', icon = 'mission_available' },
-    { key = 'progress', name = 'Em andamento', icon = 'progress' },
-    { key = 'available', name = 'Quests para pegar', icon = 'available' },
-    { key = 'repeatable', name = 'Repetíveis', icon = 'repeatable' },
-    { key = 'locked', name = 'Ainda bloqueadas', icon = 'locked' },
+    { key = 'goal', name = 'Your goal', icon = 'mission_progress' },
+    { key = 'mission', name = 'Missions', icon = 'mission_available' },
+    { key = 'progress', name = 'In progress', icon = 'progress' },
+    { key = 'available', name = 'Available quests', icon = 'available' },
+    { key = 'repeatable', name = 'Repeatable', icon = 'repeatable' },
+    { key = 'locked', name = 'Still locked', icon = 'locked' },
 }
 
 -- Small things -----------------------------------------------------------------------------------
@@ -103,7 +104,7 @@ local function zone_name(id)
             return AshitaCore:GetResourceManager():GetString('zones.names', id)
         end)
 
-        names[id] = ok and type(name) == 'string' and name ~= '' and name or ('Zona ' .. id)
+        names[id] = ok and type(name) == 'string' and name ~= '' and name or ('Zone ' .. id)
     end
     return names[id]
 end
@@ -826,25 +827,25 @@ local function draw_region(x, y, size)
                 end,
                 draw = function(rx, ry, rw, on)
                     local side = unit * 3.7
-                    local tx, ty = rx + unit * 0.35, ry + unit * 0.35
+                    local ix, iy = rx + unit * 0.35, ry + unit * 0.35
                     local handle = maps[1] and picture(maps[1].file)
 
-                    draw:AddRectFilled({ tx, ty }, { tx + side, ty + side }, u32(COLOR.inner))
+                    draw:AddRectFilled({ ix, iy }, { ix + side, iy + side }, u32(COLOR.inner))
 
                     if handle then
                         draw:AddImage(
                             handle,
-                            { tx, ty },
-                            { tx + side, ty + side },
+                            { ix, iy },
+                            { ix + side, iy + side },
                             { 0.08, 0.08 },
                             { 0.92, 0.92 },
                             u32({ 1, 1, 1, 1 })
                         )
                     end
 
-                    box(tx, ty, side, side)
+                    box(ix, iy, side, side)
 
-                    local left = tx + side + unit * 0.7
+                    local left = ix + side + unit * 0.7
 
                     text(
                         left,
@@ -855,12 +856,12 @@ local function draw_region(x, y, size)
                     )
 
                     if here ~= nil and here.zone == zone then
-                        text(left, ry + unit * 2.5, 'Você está aqui', u32(COLOR.gold), unit * 0.9)
+                        text(left, ry + unit * 2.5, tx('You are here'), u32(COLOR.gold), unit * 0.9)
                     elseif count.available + count.progress + count.goal == 0 then
                         text(
                             left,
                             ry + unit * 2.5,
-                            count.locked > 0 and 'Só bloqueadas' or 'Nada por aqui',
+                            count.locked > 0 and tx('Only locked ones') or tx('Nothing here'),
                             u32(COLOR.dim),
                             unit * 0.9
                         )
@@ -980,7 +981,7 @@ local function draw_zone(x, y, size, list_x, list_w)
             u32({ 1, 1, 1, 1 })
         )
     elseif map == nil then
-        local words = 'O jogo não tem mapa desta zona'
+        local words = tx('The game has no map of this zone')
 
         text(x + (size - measure(words)) / 2, y + size / 2, words, u32(COLOR.dim))
     end
@@ -1168,7 +1169,7 @@ local function draw_zone(x, y, size, list_x, list_w)
         end
         lines[#lines + 1] = line
 
-        rows[#rows + 1] = heading(target.near and 'Etapa atual  (lugar aproximado)' or 'Etapa atual', target.what == 'mission' and 'mission_progress' or 'progress')
+        rows[#rows + 1] = heading(target.near and tx('Current step  (approximate place)') or tx('Current step'), target.what == 'mission' and 'mission_progress' or 'progress')
         rows[#rows + 1] = {
             key = 'step',
             h = unit * (1.9 + #lines * 1.08),
@@ -1196,7 +1197,7 @@ local function draw_zone(x, y, size, list_x, list_w)
     end
 
     if board.at < 0 then
-        rows[#rows + 1] = note('Esperando o Journal... (/addon load journal)')
+        rows[#rows + 1] = note(tx('Waiting for the Journal... (/addon load journal)'))
     else
         for _, kind in ipairs(KINDS) do
             local first = true
@@ -1204,7 +1205,7 @@ local function draw_zone(x, y, size, list_x, list_w)
             for index, one in ipairs(board.list) do
                 if kind_of(one) == kind.key then
                     if first then
-                        rows[#rows + 1] = heading(kind.name, kind.icon)
+                        rows[#rows + 1] = heading(tx(kind.name), kind.icon)
                         first = false
                     end
 
@@ -1242,11 +1243,11 @@ local function draw_zone(x, y, size, list_x, list_w)
             end
         end
 
-        if #board.list == 0 then rows[#rows + 1] = note('Nenhuma missão ou quest começa aqui.') end
+        if #board.list == 0 then rows[#rows + 1] = note(tx('No mission or quest starts here.')) end
     end
 
     if #board.exits > 0 then
-        rows[#rows + 1] = heading('Saídas a pé')
+        rows[#rows + 1] = heading(tx('Exits on foot'))
 
         for _, zone in ipairs(board.exits) do
             local count = counts(zone)
@@ -1324,20 +1325,20 @@ end
 -- What each button does, in a strip under the window.
 local function draw_help(x, y, w, h)
     local list = {
-        { 'stick', 'Cursor' },
-        { 'dpad', 'Lista' },
-        { 'cross', view.page == 'zone' and 'Ver no Journal' or 'Abrir' },
-        { 'circle', 'Voltar' },
+        { 'stick', tx('Cursor') },
+        { 'dpad', tx('List') },
+        { 'cross', view.page == 'zone' and tx('Open in the Journal') or tx('Open') },
+        { 'circle', tx('Back') },
     }
 
     if view.page == 'zone' then list[#list + 1] = { 'triangle', 'Zoom' } end
 
     if view.page ~= 'zone' or #mapdata.maps(view.zone) > 1 then
         list[#list + 1] = { 'L1', '' }
-        list[#list + 1] = { 'R1', view.page == 'zone' and 'Andar' or 'Mundo' }
+        list[#list + 1] = { 'R1', view.page == 'zone' and tx('Floor') or tx('World') }
     end
 
-    list[#list + 1] = { 'Select', 'Fechar' }
+    list[#list + 1] = { 'Select', tx('Close') }
     panel(x, y, w, h)
 
     local size = unit * 1.15
@@ -1544,18 +1545,18 @@ function M.Draw()
         local tab = TABS[view.tab]
         local title = view.page == 'zone' and zone_name(view.zone)
             or view.page == 'region' and view.region.name
-            or tab.name
-        local path = tab.name
+            or tx(tab.name)
+        local path = tx(tab.name)
 
         if view.page == 'zone' and view.region ~= nil then path = path .. '  >  ' .. view.region.name end
 
         if view.page == 'world' then path = "Vana'diel" end
 
-        local note_line = view.page == 'zone' and 'Escolha uma missão ou quest para ver no Journal.'
-            or view.page == 'region' and 'Escolha uma área para abrir o mapa.'
-            or 'Escolha uma região.'
+        local note_line = view.page == 'zone' and tx('Choose a mission or quest to open it in the Journal.')
+            or view.page == 'region' and tx('Choose an area to open its map.')
+            or tx('Choose a region.')
 
-        text(x + pad * 1.5, y + pad * 1.15, 'MAPA DO MUNDO', u32(COLOR.gold))
+        text(x + pad * 1.5, y + pad * 1.15, tx('WORLD MAP'), u32(COLOR.gold))
         text(
             x + pad * 1.5,
             y + pad * 1.15 + unit * 1.12,
@@ -1569,7 +1570,7 @@ function M.Draw()
             local at = x + w - pad * 1.6
 
             for index = #TABS, 1, -1 do
-                local words = TABS[index].name
+                local words = tx(TABS[index].name)
                 local tw = measure(words, unit * 0.95) + unit * 1.2
                 local on = index == view.tab
 
