@@ -640,7 +640,24 @@ function M.ShowPlace(place, returns)
     worldmap.ShowPlace(place, returns)
 end
 
+-- L2 or R2 with Select is a shortcut of another addon (the satchel of XIUI), and so is Select while a window of
+-- it is open. The order the addons were loaded in says who gets a button first, so e.blocked alone is not enough.
+local triggers = false
+local others_open = 0 -- until when, by os.clock()
+
+ashita.events.register('plugin_event', 'journal_map_others', function(e)
+    if e.name == 'xiui_menu_open' then
+        others_open = tostring(e.data):sub(1, 1) == '1' and os.clock() + 1 or 0
+    end
+end)
+
 ashita.events.register('xinput_state', 'journal_map_stick', function(e)
+    if e.state ~= nil then
+        local raw = ffi.cast('uint8_t*', e.state)
+
+        triggers = raw[6] > 30 or raw[7] > 30
+    end
+
     if e.state == nil or not worldmap.IsOpen() then
         worldmap.OnStick(0, 0)
         return
@@ -672,7 +689,7 @@ ashita.events.register('xinput_button', 'journal_map_button', function(e)
         end
     end
 
-    if worldmap.OnButton(e, config.select) then e.blocked = true end
+    if worldmap.OnButton(e, config.select, triggers or os.clock() < others_open) then e.blocked = true end
 end)
 
 -- Events -----------------------------------------------------------------------------------------

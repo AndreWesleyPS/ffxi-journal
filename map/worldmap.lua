@@ -1760,17 +1760,27 @@ function M.TakeBack()
     return down
 end
 
--- True when the button was used here.
-function M.OnButton(e, opens)
+local back_mine = false -- Select went down here, so its release is ours too
+
+-- True when the button was used here. `taken`: Select belongs to someone else now.
+function M.OnButton(e, opens, taken)
     -- Select: a tap opens and closes the map, and held (Tick) it goes to the step you are on.
     if e.button == BUTTON.BACK and opens then
         if e.state ~= 0 then
-            back_at = os.clock()
-        elseif back_at ~= nil then
+            back_mine = not taken
+            back_at = back_mine and os.clock() or nil
+            return back_mine
+        end
+
+        local mine = back_mine
+
+        back_mine = false
+
+        if back_at ~= nil then
             back_at = nil
             M.Toggle()
         end
-        return true
+        return mine
     end
 
     if not view.open then return false end
