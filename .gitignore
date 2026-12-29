@@ -1,0 +1,14 @@
+# Backups and logs
+*.bak*
+*.before-era
+*.antes-do-controle
+*.log
+
+# Not used by the addon any more
+itemtext.lua
+
+# Fonts that cannot be redistributed, or with no known license. The addon works without them.
+assets/fonts/calibri.ttf
+assets/fonts/VisualFantasyDemo.otf
+assets/fonts/KensingtonParlor.ttf
+data/era.lua

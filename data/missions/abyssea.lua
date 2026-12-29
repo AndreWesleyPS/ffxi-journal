@@ -57,6 +57,7 @@ M.STEPS = {
 
     ['160'] = {
         name = 'A Journey Begins',
+        uid = 1252530378,
         steps = {
             "Enter Port Jeuno.",
             "Speak with " .. ACTOR.JOACHIM.text .. ".",
@@ -65,6 +66,7 @@ M.STEPS = {
 
     ['161'] = {
         name = 'The Truth Beckons',
+        uid = 632384732,
         steps = {
             "Speak with " .. ACTOR.JOACHIM.text .. " and take a Traverser Stone.",
             "Enter any Cavernous Maw connected to Abyssea.",
@@ -74,6 +76,7 @@ M.STEPS = {
 
     ['162'] = {
         name = 'Dawn of Death',
+        uid = 548599155,
         steps = {
             "Take another Traverser Stone from " .. ACTOR.JOACHIM.text .. " when one is available.",
             "Visit " .. ACTOR.CAVERNOUS_MAW_LA_THEINE_E4.text .. " in La Theine Plateau, " .. ACTOR.CAVERNOUS_MAW_KONSCHTAT_I12.text .. " in Konschtat Highlands, or " .. ACTOR.CAVERNOUS_MAW_TAHRONGI_H12.text .. " in Tahrongi Canyon.",
@@ -86,6 +89,7 @@ M.STEPS = {
 
     ['163'] = {
         name = 'A Goldstruck Gigas',
+        uid = 79898199,
         steps = {
             "Enter " .. ACTOR.CAVERNOUS_MAW_LA_THEINE_E4.text .. ".",
             "Defeat Briareus in Abyssea - La Theine.",
@@ -95,6 +99,7 @@ M.STEPS = {
 
     ['164'] = {
         name = 'To Paste a Peiste',
+        uid = 771015818,
         steps = {
             "Enter " .. ACTOR.CAVERNOUS_MAW_KONSCHTAT_I12.text .. ".",
             "Defeat Kukulkan in Abyssea - Konschtat.",
@@ -104,6 +109,7 @@ M.STEPS = {
 
     ['165'] = {
         name = 'Megadrile Menace',
+        uid = 54146553,
         steps = {
             "Enter " .. ACTOR.CAVERNOUS_MAW_TAHRONGI_H12.text .. ".",
             "Defeat Glavoid in Abyssea - Tahrongi.",
@@ -113,6 +119,7 @@ M.STEPS = {
 
     ['166'] = {
         name = 'The Forbidden Frontier',
+        uid = 917663747,
         steps = {
             "After the three battles in La Theine, Konschtat, and Tahrongi, speak with " .. ACTOR.JOACHIM.text .. ".",
         },
@@ -120,6 +127,7 @@ M.STEPS = {
 
     ['167'] = {
         name = 'First Contact',
+        uid = 1342526697,
         steps = {
             "Travel to the stone circle in La Theine Plateau.",
             "Seek " .. ACTOR.LA_THEINE_QQ_G6.text .. " between 18:00 and 05:00.",
@@ -128,6 +136,7 @@ M.STEPS = {
 
     ['168'] = {
         name = 'An Officer and a Pirate',
+        uid = 1329476249,
         steps = {
             "Return to the stone circle in La Theine Plateau.",
             "Seek " .. ACTOR.LA_THEINE_QQ_G6.text .. " between 18:00 and 05:00.",
@@ -137,6 +146,7 @@ M.STEPS = {
 
     ['169'] = {
         name = 'Heart of Madness',
+        uid = 476091754,
         steps = {
             "Defeat any five of the nine Abyssean fiends.",
             "Return to " .. ACTOR.JOACHIM.text .. ".",
@@ -145,6 +155,7 @@ M.STEPS = {
 
     ['170'] = {
         name = 'Tenuous Existence',
+        uid = 130288252,
         steps = {
             "Travel to the stone circle in La Theine Plateau.",
             "Seek " .. ACTOR.LA_THEINE_QQ_G6.text .. " between 18:00 and 05:00.",
@@ -154,6 +165,7 @@ M.STEPS = {
 
     ['171'] = {
         name = 'Champions of Abyssea',
+        uid = 1441872060,
         steps = {
             "Defeat any seven of the nine Abyssean fiends.",
             "Return to " .. ACTOR.JOACHIM.text .. ".",
@@ -162,6 +174,7 @@ M.STEPS = {
 
     ['172'] = {
         name = 'The Beast of Bastore',
+        uid = 365738483,
         steps = {
             "Enter " .. ACTOR.CAVERNOUS_MAW_JUGNER_J8.text .. ".",
             "Defeat Sedna in Abyssea - Vunkerl.",
@@ -171,6 +184,7 @@ M.STEPS = {
 
     ['173'] = {
         name = 'A Delectable Demon',
+        uid = 432936718,
         steps = {
             "Enter " .. ACTOR.CAVERNOUS_MAW_VALKURM_I9.text .. ".",
             "Defeat Cirein-croin in Abyssea - Misareaux.",
@@ -180,6 +194,7 @@ M.STEPS = {
 
     ['174'] = {
         name = 'A Fluttery Fiend',
+        uid = 1489512556,
         steps = {
             "Enter " .. ACTOR.CAVERNOUS_MAW_BUBURIMU_F7.text .. ".",
             "Defeat Itzpapalotl in Abyssea - Attohwa.",
@@ -189,6 +204,7 @@ M.STEPS = {
 
     ['175'] = {
         name = 'Scars of Abyssea',
+        uid = 78750734,
         steps = {
             "Defeat Sedna in Abyssea - Vunkerl.",
             "Defeat Cirein-croin in Abyssea - Misareaux.",
@@ -199,6 +215,7 @@ M.STEPS = {
 
     ['176'] = {
         name = 'A Beaked Blusterer',
+        uid = 1150363529,
         steps = {
             "Enter " .. ACTOR.CAVERNOUS_MAW_SOUTH_GUSTABERG_J10.text .. ".",
             "Defeat Bennu in Abyssea - Altepa.",
@@ -208,6 +225,7 @@ M.STEPS = {
 
     ['177'] = {
         name = 'A Man-eating Mite',
+        uid = 291113283,
         steps = {
             "Enter " .. ACTOR.CAVERNOUS_MAW_XARCABARD_H8.text .. ".",
             "Defeat Resheph in Abyssea - Uleguerand.",
@@ -217,6 +235,7 @@ M.STEPS = {
 
     ['178'] = {
         name = 'An Ulcerous Uragnite',
+        uid = 1040453545,
         steps = {
             "Enter " .. ACTOR.CAVERNOUS_MAW_NORTH_GUSTABERG_G6.text .. ".",
             "Defeat Amphitrite in Abyssea - Grauberg.",
@@ -226,6 +245,7 @@ M.STEPS = {
 
     ['179'] = {
         name = 'Heroes of Abyssea',
+        uid = 2106601165,
         steps = {
             "Defeat Bennu in Abyssea - Altepa.",
             "Defeat Resheph in Abyssea - Uleguerand.",
@@ -236,6 +256,7 @@ M.STEPS = {
 
     ['180'] = {
         name = "A Sea Dog's Summons",
+        uid = 742267547,
         steps = {
             "Return to " .. ACTOR.JOACHIM.text .. " after overcoming six of Abyssea's great fiends.",
             "Return again after overcoming seven.",
@@ -245,6 +266,7 @@ M.STEPS = {
 
     ['181'] = {
         name = 'Death and Rebirth',
+        uid = 1531029290,
         steps = {
             "Return to " .. ACTOR.JOACHIM.text .. " after overcoming all nine of Abyssea's great fiends.",
             "Travel to " .. ACTOR.HALL_OF_GODS.text .. " between 18:00 and 05:00.",
@@ -253,6 +275,7 @@ M.STEPS = {
 
     ['182'] = {
         name = 'Emissaries of God',
+        uid = 1916813361,
         steps = {
             "Defeat Iratham in Abyssea - Tahrongi.",
             "Defeat Yaanei in Abyssea - Attohwa.",
@@ -267,6 +290,7 @@ M.STEPS = {
 
     ['183'] = {
         name = 'Beneath a Blood-red Sky',
+        uid = 124037970,
         steps = {
             "Travel to Qufim Island.",
             "Seek " .. ACTOR.TRANSCENDENTAL_RADIANCE_QUFIM_F7.text .. ".",
@@ -276,6 +300,7 @@ M.STEPS = {
 
     ['184'] = {
         name = 'The Wyrm God',
+        uid = 275413517,
         steps = {
             "Seek the Transcendental Radiance in Abyssea - Empyreal Paradox.",
             "Face Shinryu beyond the radiance.",
@@ -285,6 +310,7 @@ M.STEPS = {
 
     ['185'] = {
         name = 'Meanwhile, Back on Abyssea',
+        uid = 2049016527,
         steps = {
             "Return to " .. ACTOR.JOACHIM.text .. ".",
             "Travel to " .. ACTOR.HALL_OF_GODS.text .. " between 18:00 and 05:00.",
@@ -294,6 +320,7 @@ M.STEPS = {
 
     ['186'] = {
         name = 'A Moonlight Requite',
+        uid = 1857977828,
         steps = {
             "Remain true to the promise made to " .. ACTOR.PRISHE_EMPYREAL_PARADOX.text .. ".",
         },

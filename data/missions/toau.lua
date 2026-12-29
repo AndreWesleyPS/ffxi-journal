@@ -79,6 +79,9 @@ M.STEPS = {
 
     [0] = {
         name = "Land of Sacred Serpents",
+        uid = 742267547,
+        number = 1,
+        mission_type = "Cutscene",
         steps = {
             "Obtain a Boarding Permit through The Road to Aht Urhgan or the Rhapsodies of Vana'diel progression.",
             "Travel to Aht Urhgan Whitegate.",
@@ -89,6 +92,10 @@ M.STEPS = {
 
     [1] = {
         name = "Immortal Sentries",
+        uid = 306200625,
+        number = 2,
+        mission_type = "Quest",
+        reward = "Key Item: PSC Wildcat badge; 150 Imperial Standing; Mog Locker access",
         steps = {
             "Speak with " .. ACTOR.NAJA.text .. " and receive the Supplies Package.",
             "Take the package to any Imperial staging point except Nyzul Isle.",
@@ -101,6 +108,10 @@ M.STEPS = {
 
     [2] = {
         name = "President Salaheem",
+        uid = 481342541,
+        number = 3,
+        mission_type = "Cutscene",
+        reward = "Assault access",
         steps = {
             "Leave Aht Urhgan Whitegate and return after completing Immortal Sentries.",
             "Speak with " .. ACTOR.NAJA.text .. ".",
@@ -110,6 +121,10 @@ M.STEPS = {
 
     [3] = {
         name = "Knight of Gold",
+        uid = 1051969125,
+        number = 4,
+        mission_type = "Cutscene",
+        reward = "Key Item: Raillefal's letter",
         steps = {
             "Travel to Nashmau and speak with " .. ACTOR.CACAROON.text .. ".",
             "Give Cacaroon either 1,000 gil or one Imperial Bronze Piece.",
@@ -120,6 +135,9 @@ M.STEPS = {
 
     [4] = {
         name = "Confessions of Royalty",
+        uid = 1564820726,
+        number = 5,
+        mission_type = "Quest",
         steps = {
             "Travel to Chateau d'Oraguille in San d'Oria.",
             "Speak with " .. ACTOR.HALVER.text .. ".",
@@ -129,6 +147,10 @@ M.STEPS = {
 
     [5] = {
         name = "Easterly Winds",
+        uid = 247365092,
+        number = 6,
+        mission_type = "Cutscene",
+        reward = "Imperial Bronze Piece x10",
         steps = {
             "Travel to Aht Urhgan Whitegate and enter the Palace.",
             "Choose the affirmative response when asked for assistance.",
@@ -138,6 +160,10 @@ M.STEPS = {
 
     [6] = {
         name = "Westerly Winds",
+        uid = 1639078725,
+        number = 7,
+        mission_type = "Cutscene",
+        reward = "Imperial Silver Piece x2",
         steps = {
             "Travel to the Shararat Teahouse.",
             "Complete the cutscene.",
@@ -147,6 +173,9 @@ M.STEPS = {
 
     [7] = {
         name = "A Mercenary Life",
+        uid = 386967809,
+        number = 8,
+        mission_type = "Cutscene",
         steps = {
             "Leave Aht Urhgan Whitegate and return after the required transition.",
             "Speak with " .. ACTOR.NAJA.text .. " to continue the mercenary storyline.",
@@ -155,6 +184,10 @@ M.STEPS = {
 
     [8] = {
         name = "Undersea Scouting",
+        uid = 655911483,
+        number = 9,
+        mission_type = "Quest",
+        reward = "Key Item: Astral compass",
         steps = {
             "If the Nyzul Isle staging point is not yet accessible, trade one Imperial Silver Piece to Kamih Mapokhalam in Bhaflau Thickets (F-6) to open the route.",
             "Travel to the Alzadaal Undersea Ruins through Bhaflau Thickets.",
@@ -168,6 +201,10 @@ M.STEPS = {
 
     [9] = {
         name = "Astral Waves",
+        uid = 1706126556,
+        number = 10,
+        mission_type = "Cutscene",
+        reward = "Zone & Day: wait for the next mission",
         steps = {
             "Return to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.NAJA.text .. ".",
@@ -178,6 +215,10 @@ M.STEPS = {
 
     [10] = {
         name = "Imperial Schemes",
+        uid = 102703336,
+        number = 11,
+        mission_type = "Cutscene",
+        reward = "Zone & Day: wait for the next mission",
         steps = {
             "After the required Vana'diel day has passed, leave the area and return to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.NAJA.text .. ".",
@@ -188,6 +229,10 @@ M.STEPS = {
 
     [11] = {
         name = "Royal Puppeteer",
+        uid = 676404688,
+        number = 12,
+        mission_type = "Quest",
+        reward = "Key Item: Vial of spectral scent",
         steps = {
             "After the required Vana'diel day has passed, return to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.NAJA.text .. ".",
@@ -200,6 +245,10 @@ M.STEPS = {
 
     [12] = {
         name = "Lost Kingdom",
+        uid = 587069280,
+        number = 13,
+        mission_type = "Quest/Fight",
+        reward = "Key Item: Ephramadian gold coin",
         steps = {
             "Travel to Caedarva Mire through the western exit of Nashmau.",
             "Reach " .. ACTOR.JAZARATT_HEADSTONE.text .. " at (E-10).",
@@ -212,6 +261,9 @@ M.STEPS = {
 
     [13] = {
         name = "The Dolphin Crest",
+        uid = 163646670,
+        number = 14,
+        mission_type = "Cutscene",
         steps = {
             "Return to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.NAJA.text .. ".",
@@ -221,6 +273,9 @@ M.STEPS = {
 
     [14] = {
         name = "The Black Coffin",
+        uid = 1068395770,
+        number = 15,
+        mission_type = "Dungeon/BCNM",
         steps = {
             "Travel through Caedarva Mire and enter Arrapago Reef.",
             "Approach " .. ACTOR.CUTTER.text .. " at (H-8).",
@@ -233,6 +288,9 @@ M.STEPS = {
 
     [15] = {
         name = "Ghosts of the Past",
+        uid = 1003973259,
+        number = 16,
+        mission_type = "Cutscene",
         steps = {
             "Return to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.NAJA.text .. ".",
@@ -242,6 +300,10 @@ M.STEPS = {
 
     [16] = {
         name = "Guests of the Empire",
+        uid = 2086704490,
+        number = 17,
+        mission_type = "Cutscene",
+        reward = "Zone & Day: wait for the next mission; Imperial Mythril Piece; Salvage access",
         steps = {
             "Speak with " .. ACTOR.NAJA.text .. " and prepare for the palace visit.",
             "Equip an accepted chest piece for the ceremony.",
@@ -253,6 +315,10 @@ M.STEPS = {
 
     [17] = {
         name = "Passing Glory",
+        uid = 1564820726,
+        number = 18,
+        mission_type = "Cutscene",
+        reward = "Unlocks Ashu Talif Assault",
         steps = {
             "Return to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.NAJA.text .. ".",
@@ -262,6 +328,9 @@ M.STEPS = {
 
     [18] = {
         name = "Sweets for the Soul",
+        uid = 1652432840,
+        number = 19,
+        mission_type = "Cutscene",
         steps = {
             "Travel to the Shararat Teahouse.",
             "Complete the cutscene.",
@@ -270,6 +339,9 @@ M.STEPS = {
 
     [19] = {
         name = "Teahouse Tumult",
+        uid = 1729653307,
+        number = 20,
+        mission_type = "Quest",
         steps = {
             "Enter Aydeewa Subterrane from Wajaom Woodlands.",
             "Reach Map 5 and enter the room containing the large tree root.",
@@ -280,6 +352,9 @@ M.STEPS = {
 
     [20] = {
         name = "Finders Keepers",
+        uid = 905001148,
+        number = 21,
+        mission_type = "Cutscene",
         steps = {
             "Return to Salaheem's Sentinels.",
             "Speak with " .. ACTOR.SALAHEEMS_SENTINELS.text .. ".",
@@ -289,6 +364,9 @@ M.STEPS = {
 
     [21] = {
         name = "Shield of Diplomacy",
+        uid = 503582633,
+        number = 22,
+        mission_type = "BCNM",
         steps = {
             "Travel to Mount Zhayolm.",
             "Reach the Navukgo Execution Chamber.",
@@ -300,6 +378,10 @@ M.STEPS = {
 
     [22] = {
         name = "Social Graces",
+        uid = 1991405571,
+        number = 23,
+        mission_type = "Cutscene",
+        reward = "Zone & Day: wait for the next mission",
         steps = {
             "Return to Salaheem's Sentinels.",
             "Complete the cutscene.",
@@ -309,6 +391,10 @@ M.STEPS = {
 
     [23] = {
         name = "Foiled Ambition",
+        uid = 902609395,
+        number = 24,
+        mission_type = "Cutscene",
+        reward = "Zone & Day: wait for the next mission; Imperial Gold Piece x5",
         steps = {
             "Leave the area and return to Salaheem's Sentinels after the required transition.",
             "Complete the cutscene.",
@@ -319,6 +405,9 @@ M.STEPS = {
 
     [24] = {
         name = "Playing the Part",
+        uid = 662610121,
+        number = 25,
+        mission_type = "Cutscene",
         steps = {
             "Return to " .. ACTOR.NAJA.text .. " after the required transition.",
             "Choose Aphmau when prompted.",
@@ -328,6 +417,9 @@ M.STEPS = {
 
     [25] = {
         name = "Seal of the Serpent",
+        uid = 784722959,
+        number = 26,
+        mission_type = "Cutscene",
         steps = {
             "Remove your weapon and shield.",
             "Examine " .. ACTOR.IMPERIAL_GATE.text .. ".",
@@ -337,6 +429,9 @@ M.STEPS = {
 
     [26] = {
         name = "Misplaced Nobility",
+        uid = 1762476397,
+        number = 27,
+        mission_type = "Quest",
         steps = {
             "Enter Aydeewa Subterrane from Wajaom Woodlands.",
             "Reach Map 5 and enter the room containing the large tree root.",
@@ -347,6 +442,9 @@ M.STEPS = {
 
     [27] = {
         name = "Bastion of Knowledge",
+        uid = 955851879,
+        number = 28,
+        mission_type = "Cutscene",
         steps = {
             "Travel to Walahra Temple.",
             "Choose the second dialogue option.",
@@ -356,6 +454,9 @@ M.STEPS = {
 
     [28] = {
         name = "Puppet in Peril",
+        uid = 1393332263,
+        number = 29,
+        mission_type = "BCNM",
         steps = {
             "Travel to Jade Sepulcher through the Mamool Ja staging point.",
             "Examine " .. ACTOR.ORNAMENTAL_DOOR.text .. ".",
@@ -366,6 +467,10 @@ M.STEPS = {
 
     [29] = {
         name = "Prevalence of Pirates",
+        uid = 1018213453,
+        number = 30,
+        mission_type = "Cutscene",
+        reward = "Key Item: Periqia Assault area entry permit",
         steps = {
             "Enter Arrapago Reef.",
             "Complete the opening cutscene.",
@@ -376,6 +481,9 @@ M.STEPS = {
 
     [30] = {
         name = "Shades of Vengeance",
+        uid = 961594440,
+        number = 31,
+        mission_type = "BCNM",
         steps = {
             "Travel to the Dvucca Isle staging point in Caedarva Mire.",
             "Enter Periqia through the Runic Seal beside the staging point.",
@@ -388,6 +496,10 @@ M.STEPS = {
 
     [31] = {
         name = "In the Blood",
+        uid = 2041150157,
+        number = 32,
+        mission_type = "Cutscene",
+        reward = "Zone & Day: wait for the next mission; Imperial Gold Piece x1",
         steps = {
             "Return to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.NAJA.text .. ".",
@@ -398,6 +510,9 @@ M.STEPS = {
 
     [32] = {
         name = "Sentinel's Honor",
+        uid = 827984195,
+        number = 33,
+        mission_type = "Cutscene",
         steps = {
             "Return to the mission area after the required transition.",
             "Complete the cutscene.",
@@ -406,6 +521,10 @@ M.STEPS = {
 
     [33] = {
         name = "Testing the Waters",
+        uid = 850444300,
+        number = 34,
+        mission_type = "Quest",
+        reward = "Key Item: Percipient eye",
         steps = {
             "Travel to Arrapago Reef.",
             "Approach " .. ACTOR.CUTTER.text .. ".",
@@ -415,6 +534,9 @@ M.STEPS = {
 
     [34] = {
         name = "Legacy of the Lost",
+        uid = 33930227,
+        number = 35,
+        mission_type = "BCNM",
         steps = {
             "Travel to Talacca Cove.",
             "Examine " .. ACTOR.ROCK_SLAB.text .. " to enter the battlefield.",
@@ -425,6 +547,10 @@ M.STEPS = {
 
     [35] = {
         name = "Gaze of the Saboteur",
+        uid = 1775548900,
+        number = 36,
+        mission_type = "Cutscene",
+        reward = "Key Item: Luminian dagger",
         steps = {
             "Travel to the Hazhalm Testing Grounds entrance in Caedarva Mire.",
             "Examine " .. ACTOR.ENTRY_GATE.text .. ".",
@@ -434,6 +560,10 @@ M.STEPS = {
 
     [36] = {
         name = "Path of Blood",
+        uid = 1725075152,
+        number = 37,
+        mission_type = "Cutscene",
+        reward = "Zone & Day: wait for the next mission",
         steps = {
             "Return to Salaheem's Sentinels.",
             "Complete the cutscene.",
@@ -443,6 +573,10 @@ M.STEPS = {
 
     [37] = {
         name = "Stirrings of War",
+        uid = 1460709633,
+        number = 38,
+        mission_type = "Cutscene",
+        reward = "Key Item: Allied Council Summons",
         steps = {
             "After the required Vana'diel day has passed, travel to the Shararat Teahouse.",
             "Complete the cutscene.",
@@ -452,6 +586,10 @@ M.STEPS = {
 
     [38] = {
         name = "Allied Rumblings",
+        uid = 1433868881,
+        number = 39,
+        mission_type = "Cutscene",
+        reward = "Zone & Day: wait for the next mission",
         steps = {
             "Travel to Aht Urhgan Whitegate.",
             "Enter the Palace and complete the royal cutscene.",
@@ -460,6 +598,9 @@ M.STEPS = {
 
     [39] = {
         name = "Unraveling Reason",
+        uid = 360470260,
+        number = 40,
+        mission_type = "Cutscene",
         steps = {
             "After the required transition, travel to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.PHERIMOCIEL.text .. ".",
@@ -469,6 +610,10 @@ M.STEPS = {
 
     [40] = {
         name = "Light of Judgment",
+        uid = 1857977828,
+        number = 41,
+        mission_type = "Cutscene",
+        reward = "Key Item: Nyzul Isle route",
         steps = {
             "Travel to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.RODIN_COMIDIN.text .. " outside the Automaton Workshop at (I-7).",
@@ -478,6 +623,9 @@ M.STEPS = {
 
     [41] = {
         name = "Path of Darkness",
+        uid = 74895085,
+        number = 42,
+        mission_type = "BCNM",
         steps = {
             "At the Nyzul Isle staging point, examine " .. ACTOR.NYZUL_BLANK.text .. " at (J-9).",
             "Choose to proceed.",
@@ -489,6 +637,10 @@ M.STEPS = {
 
     [42] = {
         name = "Fangs of the Lion",
+        uid = 1240057633,
+        number = 43,
+        mission_type = "Cutscene",
+        reward = "Key Item: Mythril mirror",
         steps = {
             "Return to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.NAJA.text .. ".",
@@ -498,6 +650,9 @@ M.STEPS = {
 
     [43] = {
         name = "Nashmeira's Plea",
+        uid = 1068395770,
+        number = 44,
+        mission_type = "BCNM",
         steps = {
             "Travel to the Nyzul Isle staging point.",
             "Examine " .. ACTOR.NYZUL_BLANK.text .. " for the opening event.",
@@ -510,6 +665,9 @@ M.STEPS = {
 
     [44] = {
         name = "Ragnarok",
+        uid = 1644766257,
+        number = 45,
+        mission_type = "Cutscene",
         steps = {
             "Return to Aht Urhgan Whitegate.",
             "Approach " .. ACTOR.NAJA.text .. ".",
@@ -519,6 +677,9 @@ M.STEPS = {
 
     [45] = {
         name = "Imperial Coronation",
+        uid = 887369260,
+        number = 46,
+        mission_type = "Cutscene",
         steps = {
             "Equip one of the accepted chest pieces for the imperial ceremony.",
             "Equip gloves, leg armor, and boots.",
@@ -530,6 +691,10 @@ M.STEPS = {
 
     [46] = {
         name = "The Empress Crowned",
+        uid = 1213275600,
+        number = 47,
+        mission_type = "Cutscene",
+        reward = "Imperial Standard; one of: Balrahn's Ring, Jalzahn's Ring, Ulthalam's Ring",
         steps = {
             "Complete the coronation event.",
             "Choose one of the three rings: Balrahn's Ring, Jalzahn's Ring, or Ulthalam's Ring.",
@@ -539,6 +704,10 @@ M.STEPS = {
 
     [47] = {
         name = "Eternal Mercenary",
+        uid = 255734425,
+        number = 48,
+        mission_type = "Cutscene - Finale",
+        reward = "Glory Crown",
         steps = {
             "Return to Aht Urhgan Whitegate.",
             "Speak with " .. ACTOR.NAJA.text .. ".",

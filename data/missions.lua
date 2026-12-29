@@ -10,6 +10,8 @@ local M = {}
 -- name = '...', 
 -- steps = { ... }, -- }
 
+local clean = require('data.clean')
+
 local function normalize_mission_module(module)
     if type(module) ~= 'table' then
         return {}
@@ -55,6 +57,12 @@ local function normalize_mission_module(module)
                         or step_list[numeric_id]
                         or step_list[tostring(numeric_id)]
 
+                    -- Some files count the walkthroughs from another number: the
+                    -- one with the name of the mission wins over the one with its id.
+                    if type(step_data) == 'table' and step_data.name ~= name then
+                        step_data = steps_by_name[tostring(name)] or step_data
+                    end
+
                     if type(step_data) == 'table' then
                         mission_steps = step_data.steps
                     end
@@ -69,9 +77,18 @@ local function normalize_mission_module(module)
                     end
                 end
 
+                -- Rank, number and reward can sit on the mission itself
+                -- or on its walkthrough entry.
+                local own = type(mission_data) == 'table' and mission_data or {}
+                local walk = type(step_data) == 'table' and step_data or {}
+
                 result[numeric_id] = {
                     name = name,
-                    steps = mission_steps,
+                    steps = clean.steps(mission_steps),
+                    rank = own.rank or walk.rank,
+                    number = own.number or walk.number,
+                    reward = own.reward or walk.reward,
+                    mission_type = own.mission_type or walk.mission_type,
                 }
             end
         end
@@ -89,7 +106,11 @@ local function normalize_mission_module(module)
             if numeric_id ~= nil then
                 result[numeric_id] = {
                     name = mission_data.name,
-                    steps = mission_data.steps,
+                    steps = clean.steps(mission_data.steps),
+                    rank = mission_data.rank,
+                    number = mission_data.number,
+                    reward = mission_data.reward,
+                    mission_type = mission_data.mission_type,
                 }
             end
         elseif numeric_id ~= nil then

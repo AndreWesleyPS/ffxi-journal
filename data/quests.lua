@@ -26,6 +26,8 @@ local function copy_quest(quest, category, zone_name)
     return result
 end
 
+local clean = require('data.clean')
+
 local function load_step_file(module_name)
     local data = require(module_name)
 
@@ -56,6 +58,8 @@ local function apply_steps(quest, step_data)
     if steps ~= nil then
         quest.steps = steps
     end
+
+    quest.steps = clean.steps(quest.steps)
 end
 
 local function load_quest_file(module_name, category)
@@ -157,15 +161,5 @@ M.QUESTS = {
     whitegate = load_quest_file('data/quests/whitegate', 'whitegate'),
     crystal_war = load_quest_file('data/quests/crystal', 'crystal_war'),
 }
-
-function M.GetCategoryCounts()
-    local counts = {}
-
-    for category, quests in pairs(M.QUESTS) do
-        counts[category] = #quests
-    end
-
-    return counts
-end
 
 return M

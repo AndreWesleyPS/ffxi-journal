@@ -89,6 +89,7 @@ M.STEPS = {
 
     [0] = {
         name = "Cavernous Maws",
+        uid = 961594440,
         steps = {
             "Examine one of the three Cavernous Maws:",
             "Batallia Downs: " .. ACTOR.MAW_BATALLIA.text .. ".",
@@ -102,6 +103,7 @@ M.STEPS = {
 
     [1] = {
         name = "Back to the Beginning",
+        uid = 79898199,
         steps = {
             "Travel to Garlaige Citadel [S], Crawlers' Nest [S], or The Eldieme Necropolis [S].",
             "Obtain a recommendation letter from the Allied fortress.",
@@ -117,6 +119,7 @@ M.STEPS = {
 
     [2] = {
         name = "Cait Sith",
+        uid = 994158378,
         steps = {
             "San d'Oria: complete Boy and the Beast and Wrath of the Griffon.",
             "Bastok: complete Light in the Darkness and Burden of Suspicion.",
@@ -127,6 +130,7 @@ M.STEPS = {
 
     [3] = {
         name = "The Queen of the Dance",
+        uid = 1650116236,
         steps = {
             "Travel to Southern San d'Oria [S].",
             "Examine " .. ACTOR.LION_SPRINGS_DOOR.text .. " at the Lion Springs Tavern.",
@@ -137,6 +141,7 @@ M.STEPS = {
 
     [4] = {
         name = "While the Cat is Away",
+        uid = 565336901,
         steps = {
             "Travel from Southern San d'Oria [S] to East Ronfaure [S].",
             "Enter East Ronfaure [S].",
@@ -145,6 +150,7 @@ M.STEPS = {
 
     [5] = {
         name = "A Timeswept Butterfly",
+        uid = 1774259406,
         steps = {
             "Travel to Jugner Forest [S].",
             "Enter La Vaule [S] at (G-11).",
@@ -153,6 +159,7 @@ M.STEPS = {
 
     [6] = {
         name = "Purple, The New Black",
+        uid = 905001148,
         steps = {
             "Travel to La Vaule [S].",
             "Reach the Reinforced Gateway at (F-9).",
@@ -165,6 +172,7 @@ M.STEPS = {
 
     [7] = {
         name = "In the Name of the Father",
+        uid = 1557042719,
         steps = {
             "Bastok: complete Storm on the Horizon and Fire in the Hole.",
             "San d'Oria: complete Perils of the Griffon and In a Haze of Glory.",
@@ -180,6 +188,7 @@ M.STEPS = {
 
     [8] = {
         name = "Dancers in Distress",
+        uid = 1170827127,
         steps = {
             "Travel to Southern San d'Oria [S] and speak with " .. ACTOR.RAUSTIGNE.text .. ".",
             "Travel to Jugner Forest [S] and examine " .. ACTOR.JUGNER_ELEGANT_FOOTPRINTS_I6.text .. ".",
@@ -192,6 +201,7 @@ M.STEPS = {
 
     [9] = {
         name = "Daughter of a Knight",
+        uid = 578691016,
         steps = {
             "Travel to Southern San d'Oria [S] and speak with " .. ACTOR.AMAURA.text .. ".",
             "Obtain a Cernunnos Bulb from Wandering Saplings in Jugner Forest [S] if necessary.",
@@ -207,6 +217,7 @@ M.STEPS = {
 
     [10] = {
         name = "A Spoonful of Sugar",
+        uid = 1123940192,
         steps = {
             "Travel to Southern San d'Oria [S].",
             "Speak with " .. ACTOR.RAUSTIGNE.text .. ".",
@@ -215,6 +226,7 @@ M.STEPS = {
 
     [11] = {
         name = "Affairs of State",
+        uid = 1148636909,
         steps = {
             "Travel to Bastok Markets [S].",
             "Speak with Radford near the Metalworks.",
@@ -225,6 +237,7 @@ M.STEPS = {
 
     [12] = {
         name = "Borne by the Wind",
+        uid = 139533776,
         steps = {
             "Travel to Sauromugue Champaign [S].",
             "Examine " .. ACTOR.BULWARK_GATE.text .. ".",
@@ -235,6 +248,7 @@ M.STEPS = {
 
     [13] = {
         name = "A Nation on the Brink",
+        uid = 570801139,
         steps = {
             "Travel to Batallia Downs [S].",
             "Examine " .. ACTOR.UNDERPASS_HATCH.text .. ".",
@@ -248,6 +262,7 @@ M.STEPS = {
 
     [14] = {
         name = "Crossroads of Time",
+        uid = 1240057633,
         steps = {
             "Complete the required national storyline for your nation.",
             "Enter Southern San d'Oria [S] by walking from East Ronfaure [S].",
@@ -256,6 +271,7 @@ M.STEPS = {
 
     [15] = {
         name = "Sandswept Memories",
+        uid = 1555084365,
         steps = {
             "Travel to Southern San d'Oria [S].",
             "Examine " .. ACTOR.LION_SPRINGS_DOOR.text .. " at the Lion Springs Tavern.",
@@ -264,6 +280,7 @@ M.STEPS = {
 
     [16] = {
         name = "Northland Exposure",
+        uid = 1816009371,
         steps = {
             "Enter Beaucedine Glacier [S].",
             "A Campaign Arbiter provides a convenient route to the area.",
@@ -272,6 +289,7 @@ M.STEPS = {
 
     [17] = {
         name = "Traitor in the Midst",
+        uid = 1844757642,
         steps = {
             "Travel to Beaucedine Glacier [S].",
             "Visit the five northernmost Pso'Xja towers and examine their Regal Pawprints.",
@@ -290,6 +308,7 @@ M.STEPS = {
 
     [18] = {
         name = "Betrayal at Beaucedine",
+        uid = 1252530378,
         steps = {
             "Examine " .. ACTOR.BEAUCEDINE_REGAL_PAWPRINTS_H9.text .. ".",
             "Examine it again to spawn Count Halphas and four Dark Demons.",
@@ -300,6 +319,7 @@ M.STEPS = {
 
     [19] = {
         name = "On Thin Ice",
+        uid = 1364855107,
         steps = {
             "Travel to Southern San d'Oria [S].",
             "Speak with " .. ACTOR.RAUSTIGNE.text .. ".",
@@ -308,6 +328,7 @@ M.STEPS = {
 
     [20] = {
         name = "Proof of Valor",
+        uid = 975274703,
         steps = {
             "Collect the required signatures from NPCs throughout Southern San d'Oria [S].",
             "Complete the question-and-answer requirements at the appropriate NPCs.",
@@ -317,6 +338,7 @@ M.STEPS = {
 
     [21] = {
         name = "A Sanguinary Prelude",
+        uid = 1969767180,
         steps = {
             "Enter Beaucedine Glacier [S].",
         },
@@ -324,6 +346,7 @@ M.STEPS = {
 
     [22] = {
         name = "Dungeons and Dancers",
+        uid = 2077715083,
         steps = {
             "Travel to Beaucedine Glacier [S] and examine " .. ACTOR.BEAUCEDINE_REGAL_PAWPRINTS_G9.text .. ".",
             "Examine the Regal Pawprints again to enter the Everbloom Hollow battlefield.",
@@ -347,6 +370,7 @@ M.STEPS = {
 
     [23] = {
         name = "Distorter of Time",
+        uid = 1032859341,
         steps = {
             "Travel north from the Beaucedine Glacier [S] Campaign Arbiter.",
             "Enter the hole in the ground on the southeast side of the area.",
@@ -358,6 +382,7 @@ M.STEPS = {
 
     [24] = {
         name = "The Will of the World",
+        uid = 76621705,
         steps = {
             "Travel to Southern San d'Oria [S].",
             "Speak with " .. ACTOR.RAUSTIGNE.text .. ".",
@@ -366,6 +391,7 @@ M.STEPS = {
 
     [25] = {
         name = "Fate in Haze",
+        uid = 1068395770,
         steps = {
             "Complete the required national storyline for your nation.",
             "Travel to Southern San d'Oria [S].",
@@ -375,6 +401,7 @@ M.STEPS = {
 
     [26] = {
         name = "The Scent of Battle",
+        uid = 1127888377,
         steps = {
             "Travel to Sauromugue Champaign [S].",
             "Examine " .. ACTOR.BULWARK_GATE.text .. ".",
@@ -383,6 +410,7 @@ M.STEPS = {
 
     [27] = {
         name = "Another World",
+        uid = 662610121,
         steps = {
             "Enter Southern San d'Oria [S] from East Ronfaure [S].",
             "Travel to Chateau d'Oraguille and speak with " .. ACTOR.HALVER.text .. ".",
@@ -396,6 +424,7 @@ M.STEPS = {
 
     [28] = {
         name = "A Hawk in Repose",
+        uid = 1306253697,
         steps = {
             "Travel to Batallia Downs.",
             "Trade a Lilac to " .. ACTOR.WEATHERED_GRAVESTONE.text .. ".",
@@ -404,6 +433,7 @@ M.STEPS = {
 
     [29] = {
         name = "The Battle of Xarcabard",
+        uid = 2026383468,
         steps = {
             "Enter Xarcabard [S].",
             "Proceed to " .. ACTOR.RALLY_RED.text .. ".",
@@ -412,6 +442,7 @@ M.STEPS = {
 
     [30] = {
         name = "Prelude to a Storm",
+        uid = 1775548900,
         steps = {
             "Proceed to " .. ACTOR.RALLY_GREEN.text .. ".",
             "Examine " .. ACTOR.SPELL_WORKED_SNOW.text .. ".",
@@ -423,6 +454,7 @@ M.STEPS = {
 
     [31] = {
         name = "Storm's Crescendo",
+        uid = 1379942449,
         steps = {
             "Proceed to " .. ACTOR.RALLY_BLUE.text .. ".",
             "Speak with Antje at " .. ACTOR.EXCAVATED_SNOW.text .. ".",
@@ -435,6 +467,7 @@ M.STEPS = {
 
     [32] = {
         name = "Into the Beast's Maw",
+        uid = 917663747,
         steps = {
             "Proceed from " .. ACTOR.RALLY_RED.text .. " and enter Castle Zvahl Baileys [S].",
             "Examine " .. ACTOR.PECULIAR_GLINT.text .. ".",
@@ -445,6 +478,7 @@ M.STEPS = {
 
     [33] = {
         name = "The Hunter Ensnared",
+        uid = 1814472601,
         steps = {
             "Proceed to " .. ACTOR.RALLY_RED.text .. ".",
             "Examine the Rally Point.",
@@ -453,6 +487,7 @@ M.STEPS = {
 
     [34] = {
         name = "Flight of the Lion",
+        uid = 1393332263,
         steps = {
             "Travel to Sauromugue Champaign [S].",
             "Examine " .. ACTOR.BULWARK_GATE.text .. ".",
@@ -461,6 +496,7 @@ M.STEPS = {
 
     [35] = {
         name = "Fall of the Hawk",
+        uid = 1040453545,
         steps = {
             "Enter Castle Zvahl Baileys [S].",
         },
@@ -468,6 +504,7 @@ M.STEPS = {
 
     [36] = {
         name = "Darkness Descends",
+        uid = 418851211,
         steps = {
             "Travel through Castle Zvahl Baileys [S] and Castle Zvahl Keep [S].",
             "Enter Throne Room [S].",
@@ -479,6 +516,7 @@ M.STEPS = {
 
     [37] = {
         name = "Adieu, Lilisette",
+        uid = 1492722791,
         steps = {
             "Complete the required national objectives for your nation.",
             "Travel to Southern San d'Oria [S].",
@@ -492,6 +530,7 @@ M.STEPS = {
 
     [38] = {
         name = "By the Fading Light",
+        uid = 651333328,
         steps = {
             "Proceed to " .. ACTOR.RALLY_RED.text .. ".",
         },
@@ -499,6 +538,7 @@ M.STEPS = {
 
     [39] = {
         name = "Edge of Existence",
+        uid = 124037970,
         steps = {
             "Examine one of the Cavernous Maws:",
             "Batallia Downs: " .. ACTOR.MAW_BATALLIA.text .. ".",
@@ -510,6 +550,7 @@ M.STEPS = {
 
     [40] = {
         name = "Her Memories",
+        uid = 1700941582,
         steps = {
             "Complete Her Memories: Homecoming Queen to obtain the first Large Memory Fragment.",
             "Complete Her Memories: Of Malign Maladies to obtain the second Large Memory Fragment.",
@@ -521,6 +562,7 @@ M.STEPS = {
 
     [41] = {
         name = "Forget Me Not",
+        uid = 784722959,
         steps = {
             "Examine one of the Cavernous Maws:",
             "Batallia Downs: " .. ACTOR.MAW_BATALLIA.text .. ".",
@@ -532,6 +574,7 @@ M.STEPS = {
 
     [42] = {
         name = "Pillar of Hope",
+        uid = 1976351219,
         steps = {
             "Unequip all weapons and your shield.",
             "Examine " .. ACTOR.VERIDICAL_CONFLUX_WOTG.text .. ".",
@@ -540,6 +583,7 @@ M.STEPS = {
 
     [43] = {
         name = "Glimmer of Life",
+        uid = 125940935,
         steps = {
             "After the required time has passed, change zones.",
             "Return to " .. ACTOR.VERIDICAL_CONFLUX_WOTG.text .. ".",
@@ -550,6 +594,7 @@ M.STEPS = {
 
     [44] = {
         name = "Time Slips Away",
+        uid = 1529000455,
         steps = {
             "Obtain a Punch Bug from Lou Carcolhs, Ancient Quadavs, Vajra Quadavs, or Gold Quadavs in Pashhow Marshlands [S] or Beadeaux [S].",
             "Trade the Punch Bug to " .. ACTOR.VERIDICAL_CONFLUX_WOTG.text .. " in Grauberg [S].",
@@ -559,6 +604,7 @@ M.STEPS = {
 
     [45] = {
         name = "When Wills Collide",
+        uid = 667159164,
         steps = {
             "Examine " .. ACTOR.VERIDICAL_CONFLUX_WOTG.text .. " to enter the Walk of Echoes.",
             "Examine " .. ACTOR.WALK_ORNATE_DOOR.text .. " north of the Veridical Conflux.",
@@ -570,6 +616,7 @@ M.STEPS = {
 
     [46] = {
         name = "Whispers of Dawn",
+        uid = 275413517,
         steps = {
             "Unequip all weapons and your shield.",
             "Examine " .. ACTOR.VERIDICAL_CONFLUX_WOTG.text .. ".",
@@ -579,6 +626,7 @@ M.STEPS = {
 
     [47] = {
         name = "A Dreamy Interlude",
+        uid = 814514949,
         steps = {
             "After the required time has passed, change zones.",
             "Return to " .. ACTOR.VERIDICAL_CONFLUX_WOTG.text .. ".",
@@ -592,6 +640,7 @@ M.STEPS = {
 
     [48] = {
         name = "Cait in the Woods",
+        uid = 151863661,
         steps = {
             "Travel to East Ronfaure [S].",
             "Examine " .. ACTOR.BLACK_TARGET_EAST_RONFAURE.text .. " to obtain the Ronfaure dawndrop.",
@@ -600,6 +649,7 @@ M.STEPS = {
 
     [49] = {
         name = "Fork in the Road",
+        uid = 703186721,
         steps = {
             "The Ronfaure dawndrop is obtained automatically.",
             "Collect the remaining dawndrops:",
@@ -616,6 +666,7 @@ M.STEPS = {
 
     [50] = {
         name = "Maiden of the Dusk",
+        uid = 952641644,
         steps = {
             "Examine " .. ACTOR.VERIDICAL_CONFLUX_WOTG.text .. " to enter the Walk of Echoes.",
             "Examine " .. ACTOR.WALK_ORNATE_DOOR.text .. " north of the Veridical Conflux.",
@@ -627,6 +678,7 @@ M.STEPS = {
 
     [51] = {
         name = "Where It All Began",
+        uid = 515098213,
         steps = {
             "Travel to Southern San d'Oria [S].",
             "Examine " .. ACTOR.LION_SPRINGS_DOOR.text .. " to receive the Wedding Invitation key item.",
@@ -635,6 +687,7 @@ M.STEPS = {
 
     [52] = {
         name = "A Token of Troth",
+        uid = 660908882,
         steps = {
             "Unequip your weapons and shield.",
             "Travel to Sauromugue Champaign [S].",
@@ -645,6 +698,7 @@ M.STEPS = {
 
     [53] = {
         name = "Lest We Forget",
+        uid = 255734425,
         steps = {
             "Examine " .. ACTOR.VERIDICAL_CONFLUX_WOTG.text .. ".",
             "Receive the mission rewards.",

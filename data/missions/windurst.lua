@@ -24,10 +24,79 @@ M.MISSIONS = {
     [3] = 'Lost for Words',
     [4] = 'A Testing Time',
     [5] = 'The Three Kingdoms',
-    [6] = 'The Three Kingdoms (San d\'Oria)',
-    [7] = 'The Three Kingdoms (Bastok)',
-    [8] = 'The Three Kingdoms (San d\'Oria)',
-    [9] = 'The Three Kingdoms (Bastok)',
+
+    -- The Three Kingdoms is split into legs by the game. The step text
+    -- is the matching half of walkthrough 2-3, embedded here because
+    -- two of the names repeat and cannot be matched by name.
+    --
+    -- 6 = San d'Oria visited first, 7 = Bastok visited first,
+    -- 8 = San d'Oria visited second, 9 = Bastok visited second.
+
+    [6] = {
+        name = 'The Three Kingdoms (San d\'Oria)',
+        uid = 2071063439,
+        rank = 2,
+        number = '2-3',
+        mission_type = 'BCNM',
+        reward = "Rank 3, 3,000 gil, Adventurer's Certificate",
+        steps = {
+            "Travel to Northern San d'Oria and speak with Heruze-Moruze, then Helaku at (K-10).",
+            "Speak with Halver (I-9) when directed.",
+            "Travel to Ghelsba Outpost and defeat Warchief Vatgit.",
+            "Return to Northern San d'Oria and speak with Kasaroro.",
+            "Travel to Bastok to continue with the second leg.",
+        },
+    },
+
+    [7] = {
+        name = 'The Three Kingdoms (Bastok)',
+        uid = 386967809,
+        rank = 2,
+        number = '2-3',
+        mission_type = 'BCNM',
+        reward = "Rank 3, 3,000 gil, Adventurer's Certificate",
+        steps = {
+            "Travel to Bastok and speak with " .. ACTOR.PATT_POTT.text,
+            "Speak with Pius at (J-8), then Grohm at (G-9).",
+            "Travel to Palborough Mines and obtain Mine Gravel from a Mythril Seam at (F-7) or (I-8).",
+            "Place the Gravel in the Refiner, operate the levers as required, and obtain Mythril Sand.",
+            "Return to Metalworks and trade the Mythril Sand to " .. ACTOR.PATT_POTT.text,
+            "Travel to Northern San d'Oria to continue with the second leg.",
+        },
+    },
+
+    [8] = {
+        name = 'The Three Kingdoms (San d\'Oria)',
+        uid = 615621646,
+        rank = 2,
+        number = '2-3',
+        mission_type = 'BCNM',
+        reward = "Rank 3, 3,000 gil, Adventurer's Certificate",
+        steps = {
+            "Travel to Northern San d'Oria and speak with Kasaroro at (H-9).",
+            "Speak with " .. ACTOR.HALVER.text,
+            "Enter Horlais Peak and complete the required battlefield.",
+            "Return to Northern San d'Oria and speak with Kasaroro again.",
+            "Return to Kupipi in Heavens Tower to complete the mission.",
+        },
+    },
+
+    [9] = {
+        name = 'The Three Kingdoms (Bastok)',
+        uid = 1970739793,
+        rank = 2,
+        number = '2-3',
+        mission_type = 'BCNM',
+        reward = "Rank 3, 3,000 gil, Adventurer's Certificate",
+        steps = {
+            "Return to Bastok and speak with " .. ACTOR.PATT_POTT.text,
+            "Speak with Pius at (J-8), then Grohm at (G-9).",
+            "Travel to Palborough Mines and enter Waughroon Shrine from the upper level at (H-10).",
+            "Complete the required battlefield.",
+            "Return to Patt-Pott (I-7) in Metalworks.",
+            "Return to Kupipi in Heavens Tower to complete the mission.",
+        },
+    },
     [10] = 'To Each His Own Right',
     [11] = 'Written in the Stars',
     [12] = 'A New Journey',
@@ -56,8 +125,13 @@ M.STEPS = {
 
     ['1-1'] = {
         name = "The Horutoto Ruins Experiment",
+        uid = 1387315212,
+        rank = 1,
+        number = '1-1',
+        mission_type = 'Quest',
+        reward = "Rank Points",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Travel to the Orastery in Port Windurst and speak with " .. ACTOR.HAKKURU_RINKURU.text .. ".",
             "Travel to East Sarutabaruta and enter Inner Horutoto Ruins through the eastern magic tower.",
             "Proceed to the Cracked Wall at (H-9) and examine it to enter the passage.",
@@ -69,8 +143,13 @@ M.STEPS = {
 
     ['1-2'] = {
         name = "The Heart of the Matter",
+        uid = 1310311477,
+        rank = 1,
+        number = '1-2',
+        mission_type = 'Quest',
+        reward = "Rank Points",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Travel to the Manustery in Windurst Woods and speak with " .. ACTOR.APURURU.text .. ".",
             "Travel to East Sarutabaruta and enter the southeastern magic tower of Outer Horutoto Ruins.",
             "Place the six Dark Mana Orbs on the corresponding pedestals.",
@@ -83,13 +162,18 @@ M.STEPS = {
 
     ['1-3'] = {
         name = "The Price of Peace",
+        uid = 1321106916,
+        rank = 1,
+        number = '1-3',
+        mission_type = 'Quest',
+        reward = "Rank 2, 1,000 gil",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Travel to the roof of the Rhinostery in Windurst Waters and speak with " .. ACTOR.LEEPE_HOPPE.text .. ".",
             "Travel to Giddeus and deliver the Food Offering to " .. ACTOR.LAA_MOZI.text .. " at (H-7).",
             "Deliver the Drink Offering to " .. ACTOR.GHOO_PAKYA.text .. " at (G-7).",
             "Return to the Rhinostery and speak with " .. ACTOR.LEEPE_HOPPE.text .. ".",
-            "Return to " .. ACTOR.GATE_GUARD.text .. ".",
+            "Return to " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
         },
     },
 
@@ -99,8 +183,13 @@ M.STEPS = {
 
     ['2-1'] = {
         name = "Lost for Words",
+        uid = 268784873,
+        rank = 2,
+        number = '2-1',
+        mission_type = 'Quest',
+        reward = "Rank Points",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Travel to the Optistery in Windurst Waters and speak with " .. ACTOR.TOSUKA_PORUKA.text .. ".",
             "Speak with " .. ACTOR.NANAA_MIHGO.text .. ".",
             "Travel through Maze of Shakhrami to the Fossil Rocks around (G-6).",
@@ -115,8 +204,13 @@ M.STEPS = {
 
     ['2-2'] = {
         name = "A Testing Time",
+        uid = 1609167832,
+        rank = 2,
+        number = '2-2',
+        mission_type = 'Repeatable',
+        reward = "Rank Points",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.MORENO_TOENO.text .. " in the Aurastery at (L-6).",
             "Travel to Tahrongi Canyon.",
             "Defeat at least 30 monsters before the trial ends.",
@@ -126,8 +220,13 @@ M.STEPS = {
 
     ['2-3'] = {
         name = "The Three Kingdoms",
+        uid = 2041150157,
+        rank = 2,
+        number = '2-3',
+        mission_type = 'BCNM',
+        reward = "Rank 3, 3,000 gil, Adventurer's Certificate",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.KUPIPI.text .. " in Heavens Tower.",
 
             "Bastok Path:",
@@ -161,8 +260,13 @@ M.STEPS = {
 
     ['3-1'] = {
         name = "To Each His Own Right",
+        uid = 62318975,
+        rank = 3,
+        number = '3-1',
+        mission_type = 'Quest',
+        reward = "Rank Points, Starway Stairway bauble",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.KUPIPI.text .. " in Heavens Tower.",
             "Proceed to the upper portion of Heavens Tower and speak with " .. ACTOR.RYH_EPOCAN.text .. ".",
             "Speak with " .. ACTOR.HAKKURU_RINKURU.text .. ".",
@@ -173,8 +277,13 @@ M.STEPS = {
 
     ['3-2'] = {
         name = "Written in the Stars",
+        uid = 95513820,
+        rank = 3,
+        number = '3-2',
+        mission_type = 'Repeatable',
+        reward = "Rank Points, Portal charm",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.ZUBABA.text .. ".",
             "Travel to East Sarutabaruta and enter Inner Horutoto Ruins.",
             "Pass through the Three Mages Gate and proceed to the small room around (G-7).",
@@ -185,8 +294,13 @@ M.STEPS = {
 
     ['3-3'] = {
         name = "A New Journey",
+        uid = 1667073549,
+        rank = 3,
+        number = '3-3',
+        mission_type = 'Fight',
+        reward = "Rank 4, 5,000 gil",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Enter the Vestal Chamber at the top of Heavens Tower.",
             "Speak with " .. ACTOR.PAKH_JATALFIH.text .. ".",
             "Use Delkfutt's Key to enter the Cermet Door at (L-7) in the basement of Delkfutt's Tower.",
@@ -201,6 +315,11 @@ M.STEPS = {
 
     ['4-1'] = {
         name = "Magicite",
+        uid = 1622340979,
+        rank = 4,
+        number = '4-1',
+        mission_type = 'Quest',
+        reward = "Rank 5, 10,000 gil, Airship Pass",
         steps = {
             "Speak with " .. ACTOR.PAKH_JATALFIH.text .. " in the Windurstian Embassy and enter the Ambassador's room.",
             "Examine the Audience Chamber door.",
@@ -227,8 +346,13 @@ M.STEPS = {
 
     ['5-1'] = {
         name = "The Final Seal",
+        uid = 655911483,
+        rank = 5,
+        number = '5-1',
+        mission_type = 'BCNM',
+        reward = "Rank Points",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Enter the Vestal Chamber at the top of Heavens Tower.",
             "Travel to Fei'Yin and enter the ruins.",
             "Proceed to Qu'Bia Arena and complete the Rank 5 battlefield.",
@@ -238,6 +362,11 @@ M.STEPS = {
 
     ['5-2'] = {
         name = "The Shadow Awaits",
+        uid = 1506678542,
+        rank = 5,
+        number = '5-2',
+        mission_type = 'BCNM',
+        reward = "Rank 6, 20,000 gil, Unlock Zilart Missions, Unlock Dynamis",
         steps = {
             "Enter the Vestal Chamber at the top of Heavens Tower.",
             "Travel to Castle Zvahl Keep and enter the Throne Room.",
@@ -252,8 +381,13 @@ M.STEPS = {
 
     ['6-1'] = {
         name = "Full Moon Fountain",
+        uid = 1329476249,
+        rank = 6,
+        number = '6-1',
+        mission_type = 'Fight',
+        reward = "Rank Points",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.HAKKURU_RINKURU.text .. " in the Orastery.",
             "Travel to West Sarutabaruta and enter the southwestern tower of Outer Horutoto Ruins.",
             "Examine the Cracked Wall at (I-8).",
@@ -267,8 +401,13 @@ M.STEPS = {
 
     ['6-2'] = {
         name = "Saintly Invitation",
+        uid = 1961111084,
+        rank = 6,
+        number = '6-2',
+        mission_type = 'BCNM',
+        reward = "Rank 7, 40,000 gil, Ashura Necklace",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Enter the Vestal Chamber at the top of Heavens Tower.",
             "Travel to Balga's Dais in Giddeus and complete the Saintly Invitation battlefield.",
             "Travel to Castle Oztroja and obtain the Judgment Key from the Flagellants around (H-5).",
@@ -285,8 +424,13 @@ M.STEPS = {
 
     ['7-1'] = {
         name = "The Sixth Ministry",
+        uid = 1051329377,
+        rank = 7,
+        number = '7-1',
+        mission_type = 'Fight',
+        reward = "Rank Points",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.TOSUKA_PORUKA.text .. " in the Optistery.",
             "Enter Toraimarai Canal.",
             "Reach Map 2 around (G-8).",
@@ -298,8 +442,13 @@ M.STEPS = {
 
     ['7-2'] = {
         name = "Awakening of the Gods",
+        uid = 102703336,
+        rank = 7,
+        number = '7-2',
+        mission_type = 'Fight',
+        reward = "Rank 8, 60,000 gil",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.LEEPE_HOPPE.text .. " on the roof of the Rhinostery in Windurst Waters.",
             "Speak with " .. ACTOR.KERUTOTO.text .. " in the northern Rhinostery building.",
             "Travel to Kazham and speak with " .. ACTOR.ROMAA_MIHGO.text .. " at (H-11) in Mihgo's Residence.",
@@ -318,8 +467,13 @@ M.STEPS = {
 
     ['8-1'] = {
         name = "Vain",
+        uid = 1588840037,
+        rank = 8,
+        number = '8-1',
+        mission_type = 'Fight',
+        reward = "Rank Points",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.MORENO_TOENO.text .. " in the Aurastery at (L-6).",
             "Travel to Ro'Maeve and examine Gu'Hau Spring.",
             "Travel to Davoi and enter Monastic Cavern through the second entrance.",
@@ -332,8 +486,13 @@ M.STEPS = {
 
     ['8-2'] = {
         name = "The Jester Who'd Be King",
+        uid = 1027949814,
+        rank = 8,
+        number = '8-2',
+        mission_type = 'Fight',
+        reward = "Rank 9, 80,000 gil",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.APURURU.text .. " in Windurst Woods.",
             "Speak with " .. ACTOR.TOSUKA_PORUKA.text .. " in Windurst Waters.",
             "Travel to Fei'Yin and speak with Rukususu at (F-6) on Map 2 through the Cermet Door.",
@@ -362,8 +521,13 @@ M.STEPS = {
 
     ['9-1'] = {
         name = "Doll of the Dead",
+        uid = 93324243,
+        rank = 9,
+        number = '9-1',
+        mission_type = 'Quest',
+        reward = "Rank Points",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Speak with " .. ACTOR.APURURU.text .. " in Windurst Woods.",
             "Enter the Vestal Chamber at the top of Heavens Tower.",
             "Return to " .. ACTOR.APURURU.text .. ".",
@@ -376,8 +540,13 @@ M.STEPS = {
 
     ['9-2'] = {
         name = "Moon Reading",
+        uid = 476091754,
+        rank = 9,
+        number = '9-2',
+        mission_type = 'BCNM',
+        reward = "Rank 10, 100,000 gil, Windurstian Flag, Ability to buy Atma of the Full Moon",
         steps = {
-            "Speak with " .. ACTOR.GATE_GUARD.text .. ".",
+            "Speak with " .. ACTOR.WINDURST_GATE_GUARD.text .. ".",
             "Enter the Vestal Chamber at the top of Heavens Tower.",
 
             "Visit Qu'Hua Spring in Ro'Maeve and obtain the Ancient Verse of Ro'Maeve.",

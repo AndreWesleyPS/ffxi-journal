@@ -49,6 +49,7 @@ M.STEPS = {
 
     [0] = {
         name = "A Shantotto Ascension",
+        uid = 1644766257,
         steps = {
             "Reach level 10.",
             "Enter Windurst Walls from Windurst Woods or Windurst Waters.",
@@ -61,6 +62,7 @@ M.STEPS = {
 
     [1] = {
         name = "Burgeoning Dread",
+        uid = 1018213453,
         steps = {
             "Enter East Sarutabaruta or West Sarutabaruta through one of Windurst's gates.",
             "Complete the cutscene and note which Enfeeblement Kit you are instructed to create.",
@@ -73,6 +75,7 @@ M.STEPS = {
 
     [2] = {
         name = "That Which Curdles Blood",
+        uid = 769382785,
         steps = {
             "Create the Enfeeblement Kit requested during Burgeoning Dread. The required kit is one of Silence, Sleep, Poison, or Blindness.",
             "If you need the recipe, speak with " .. ACTOR.KUROIDO_MOIDO.text .. " in Port Windurst, or with Faulpie in Southern San d'Oria or Abd-al-Raziq in Bastok Mines.",
@@ -87,6 +90,7 @@ M.STEPS = {
 
     [3] = {
         name = "Sugar-coated Directive",
+        uid = 1176445160,
         steps = {
             "After the Qufim Island event, receive six seals.",
             "Take the seals to their corresponding protocrystals and defeat the avatars.",
@@ -110,6 +114,7 @@ M.STEPS = {
 
     [4] = {
         name = "Enemy of the Empire (I)",
+        uid = 1130202637,
         steps = {
             "Travel to Norg.",
             "Speak with " .. ACTOR.ANDRAUSE.text .. " to receive the Black Book.",
@@ -124,6 +129,7 @@ M.STEPS = {
 
     [5] = {
         name = "Enemy of the Empire (II)",
+        uid = 2067900202,
         steps = {
             "Return to " .. ACTOR.GUSTAV_OUTCROPPING.text .. " at (F-10).",
             "Examine the Outcropping again to begin the battle.",
@@ -140,6 +146,7 @@ M.STEPS = {
 
     [6] = {
         name = "Sugar-coated Subterfuge",
+        uid = 1088685412,
         steps = {
             "Travel to Lower Jeuno.",
             "Enter Tenshodo Headquarters and speak with " .. ACTOR.ALDO_TENSHODO.text .. " at (J-8).",
@@ -152,6 +159,7 @@ M.STEPS = {
 
     [7] = {
         name = "Shantotto in Chains",
+        uid = 1639078725,
         steps = {
             "Travel to Ro'Maeve.",
             "Examine " .. ACTOR.RO_MAEVE_ENSORCELLED_DOOR.text .. " at (B-10) to learn about the hexagonal depression.",
@@ -174,6 +182,7 @@ M.STEPS = {
 
     [8] = {
         name = "Fountain of Trouble",
+        uid = 503582633,
         steps = {
             "Travel to Toraimarai Canal through Inner Horutoto Ruins or Windurst Walls.",
             "Collect at least one elemental Sap Key Item.",
@@ -199,6 +208,7 @@ M.STEPS = {
 
     [9] = {
         name = "Battaru Royale",
+        uid = 1164070670,
         steps = {
             "After the Fountain of Trouble event, examine " .. ACTOR.MOON_SPIRAL.text .. " again while possessing at least one elemental Sap.",
             "Enter the Battaru Royale battlefield.",
@@ -215,6 +225,7 @@ M.STEPS = {
 
     [10] = {
         name = "Romancing the Clone",
+        uid = 54146553,
         steps = {
             "Return to Tenshodo Headquarters in Lower Jeuno.",
             "Speak with " .. ACTOR.ALDO_TENSHODO.text .. " at (J-8).",
@@ -227,6 +238,7 @@ M.STEPS = {
 
     [11] = {
         name = "Sisters in Arms",
+        uid = 1136060799,
         steps = {
             "Travel through the Temple of Uggalepih to the Den of Rancor and reach the Sacrificial Chamber.",
             "Obtain at least one Tablet of Hexes to receive credit for the following battlefield. Collecting all 16 grants the full set of battle enhancements.",
@@ -259,6 +271,7 @@ M.STEPS = {
 
     [12] = {
         name = "Project: Shantottofication",
+        uid = 630195155,
         steps = {
             "After the event at " .. ACTOR.SACRIFICIAL_CHAMBER_MAHOGANY_DOOR.text .. ", examine the door again.",
             "Enter the Project: Shantottofication battlefield.",
@@ -274,6 +287,7 @@ M.STEPS = {
 
     [13] = {
         name = "An Uneasy Peace",
+        uid = 1454534659,
         steps = {
             "Zone into Windurst Walls from an adjacent area.",
             "Complete the event with " .. ACTOR.SHANTOTTO.text .. ".",
@@ -287,6 +301,7 @@ M.STEPS = {
 
     [14] = {
         name = "A Shantotto Ascension (Fin)",
+        uid = 2026383468,
         steps = {
             "Travel to Tenshodo Headquarters in Lower Jeuno.",
             "Redeem the Behemoth key for your final reward.",
