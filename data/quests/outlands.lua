@@ -21,12 +21,14 @@ M.zones = {
 
     {
         name = 'Kazham',
+        uid = 1277601689,
 
         quests = {
 
             {
                 id = 'out_kaz_firebloom_tree',
                 name = 'The Firebloom Tree',
+                uid = 78750734,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (H-9)',
@@ -39,6 +41,7 @@ M.zones = {
             {
                 id = 'out_kaz_guardian',
                 name = 'Greetings to the Guardian',
+                uid = 1424240172,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (I-11)',
@@ -46,28 +49,34 @@ M.zones = {
                 req = '',
                 prereq = '',
                 reward = '',
+                repeatable = true,
             },
 
             {
                 id = 'out_kaz_question_of_taste',
                 name = 'A Question of Taste',
+                uid = 1123940192,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (J-9)',
                 npc = 'Jakoh Wahcondalo',
-                req = '',
+                req = 'Fame 6 (Windurst)',
+                fame_area = 'windurst',
                 prereq = '',
                 reward = '',
+                repeatable = true,
             },
 
             {
                 id = 'out_kaz_grudging',
                 name = "Everyone's Grudging",
+                uid = 1970739793,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (J-9)',
                 npc = 'Jakoh Wahcondalo',
-                req = '',
+                req = 'Fame 7 (Windurst)',
+                fame_area = 'windurst',
                 prereq = '',
                 reward = '',
             },
@@ -75,11 +84,13 @@ M.zones = {
             {
                 id = 'out_kaz_knife',
                 name = 'You Call That a Knife?',
+                uid = 897341172,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (I-10)',
                 npc = 'Mhebi Juhbily',
-                req = '',
+                req = 'Fame 6 (Windurst)',
+                fame_area = 'windurst',
                 prereq = '',
                 reward = '',
                 items = 'Sandfish, Tonberry Board',
@@ -88,6 +99,7 @@ M.zones = {
             {
                 id = 'out_kaz_missionary_man',
                 name = 'Missionary Man',
+                uid = 1588840037,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (G-9)',
@@ -100,6 +112,7 @@ M.zones = {
             {
                 id = 'out_kaz_gullibles_travels',
                 name = "Gullible's Travels",
+                uid = 1351385861,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (I-7)',
@@ -112,18 +125,20 @@ M.zones = {
             {
                 id = 'out_kaz_even_more_gullibles',
                 name = "Even More Gullible's Travels",
+                uid = 41820104,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (I-7)',
                 npc = 'Magriffon',
                 req = '',
                 prereq = "Gullible's Travels",
-                reward = '',
+                reward = 'Rafflesia Nectar x3',
             },
 
             {
                 id = 'out_kaz_personal_hygiene',
                 name = 'Personal Hygiene',
+                uid = 905001148,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (I-8)',
@@ -136,6 +151,7 @@ M.zones = {
             {
                 id = 'out_kaz_opo_opo_and_i',
                 name = 'The Opo-opo and I',
+                uid = 39503500,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (G-7)',
@@ -148,18 +164,22 @@ M.zones = {
             {
                 id = 'out_kaz_trial_by_fire',
                 name = 'Trial by Fire',
+                uid = 1102207813,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (J-9)',
                 npc = 'Ronta-Onta',
-                req = '',
+                req = 'Fame 6 (Windurst)',
+                fame_area = 'windurst',
                 prereq = '',
                 reward = '',
+                repeatable = true,
             },
 
             {
                 id = 'out_kaz_cloak_and_dagger',
                 name = 'Cloak and Dagger',
+                uid = 1020171807,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (J-9)',
@@ -172,6 +192,7 @@ M.zones = {
             {
                 id = 'out_kaz_discerning_eye',
                 name = 'A Discerning Eye (Kazham)',
+                uid = 1032859341,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (H-7)',
@@ -184,6 +205,7 @@ M.zones = {
             {
                 id = 'out_kaz_trial_size_fire',
                 name = 'Trial-Size Trial by Fire',
+                uid = 102703336,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (J-9)',
@@ -196,6 +218,7 @@ M.zones = {
             {
                 id = 'out_kaz_elshimo_list',
                 name = 'VW Op. 054: Elshimo List',
+                uid = 2026383468,
                 area = 'outlands',
                 zone = 'Kazham',
                 loc = 'Kazham (F-8)',
@@ -213,12 +236,14 @@ M.zones = {
 
     {
         name = 'Norg',
+        uid = 1199481033,
 
         quests = {
 
             {
                 id = 'out_nrg_forge_your_destiny',
                 name = 'Forge Your Destiny',
+                uid = 1644766257,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (K-8)',
@@ -231,6 +256,7 @@ M.zones = {
             {
                 id = 'out_nrg_black_market',
                 name = 'Black Market',
+                uid = 1321106916,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (I-8)',
@@ -238,11 +264,13 @@ M.zones = {
                 req = '',
                 prereq = '',
                 reward = '',
+                repeatable = true,
             },
 
             {
                 id = 'out_nrg_mama_mia',
                 name = 'Mama Mia',
+                uid = 742267547,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (G-6)',
@@ -250,16 +278,19 @@ M.zones = {
                 req = '',
                 prereq = '',
                 reward = '',
+                repeatable = true,
             },
 
             {
                 id = 'out_nrg_stop_your_whining',
                 name = 'Stop Your Whining',
+                uid = 1454534659,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (J-8)',
                 npc = 'Washu',
-                req = '',
+                req = 'Fame 4 (Norg)',
+                fame_area = 'norg',
                 prereq = '',
                 reward = '',
             },
@@ -267,6 +298,7 @@ M.zones = {
             {
                 id = 'out_nrg_trial_by_water',
                 name = 'Trial by Water',
+                uid = 1707698039,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-9)',
@@ -274,11 +306,13 @@ M.zones = {
                 req = '',
                 prereq = '',
                 reward = '',
+                repeatable = true,
             },
 
             {
                 id = 'out_nrg_everyones_grudge',
                 name = "Everyone's Grudge",
+                uid = 1130202637,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (I-8)',
@@ -291,11 +325,13 @@ M.zones = {
             {
                 id = 'out_nrg_damp_scroll',
                 name = 'Secret of the Damp Scroll',
+                uid = 1498465352,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (J-8)',
                 npc = 'Shivivi',
-                req = '',
+                req = 'Fame 3 (Norg)',
+                fame_area = 'norg',
                 prereq = '',
                 reward = '',
                 items = 'Damp Scroll',
@@ -304,11 +340,13 @@ M.zones = {
             {
                 id = 'out_nrg_sahagins_stash',
                 name = "The Sahagin's Stash",
+                uid = 771015818,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-7)',
                 npc = 'Laisrean',
-                req = '',
+                req = 'Fame 4 (Norg)',
+                fame_area = 'norg',
                 prereq = '',
                 reward = '',
             },
@@ -316,11 +354,13 @@ M.zones = {
             {
                 id = 'out_nrg_not_your_vault',
                 name = "It's Not Your Vault",
+                uid = 1164070670,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-8)',
                 npc = 'Keal',
-                req = '',
+                req = 'Fame 3 (Norg)',
+                fame_area = 'norg',
                 prereq = '',
                 reward = '',
             },
@@ -328,6 +368,7 @@ M.zones = {
             {
                 id = 'out_nrg_shining_subligar',
                 name = 'Like a Shining Subligar',
+                uid = 1622340979,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (I-7)',
@@ -340,11 +381,13 @@ M.zones = {
             {
                 id = 'out_nrg_shining_leggings',
                 name = 'Like Shining Leggings',
+                uid = 1625556324,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (I-7)',
                 npc = 'Heizo',
-                req = '',
+                req = 'Fame 3 (Norg)',
+                fame_area = 'norg',
                 prereq = '',
                 reward = '',
             },
@@ -352,6 +395,7 @@ M.zones = {
             {
                 id = 'out_nrg_sacred_katana',
                 name = 'The Sacred Katana',
+                uid = 531524858,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (K-8)',
@@ -359,12 +403,14 @@ M.zones = {
                 req = 'SAM AF1',
                 prereq = '',
                 reward = '',
+                repeatable = true,
                 items = 'Sack of Fish Bait',
             },
 
             {
                 id = 'out_nrg_yomi_okuri',
                 name = 'Yomi Okuri',
+                uid = 33930227,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (K-8)',
@@ -372,12 +418,14 @@ M.zones = {
                 req = 'SAM AF2',
                 prereq = 'The Sacred Katana',
                 reward = '',
+                repeatable = true,
                 items = 'Bastore Sardine, Frost Turnip, Hecteyes Eye, Giant Sheep Meat',
             },
 
             {
                 id = 'out_nrg_thief_in_norg',
                 name = 'A Thief in Norg!?',
+                uid = 1734650706,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (K-8)',
@@ -391,6 +439,7 @@ M.zones = {
             {
                 id = 'out_nrg_pirate_years',
                 name = '20 in Pirate Years',
+                uid = 415770732,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-8)',
@@ -403,6 +452,7 @@ M.zones = {
             {
                 id = 'out_nrg_big_box',
                 name = "I'll Take the Big Box",
+                uid = 1379942449,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-8)',
@@ -410,11 +460,13 @@ M.zones = {
                 req = '',
                 prereq = '',
                 reward = '',
+                repeatable = true,
             },
 
             {
                 id = 'out_nrg_true_will',
                 name = 'True Will',
+                uid = 1588840037,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-8)',
@@ -422,11 +474,13 @@ M.zones = {
                 req = '',
                 prereq = '',
                 reward = '',
+                repeatable = true,
             },
 
             {
                 id = 'out_nrg_potential_within',
                 name = 'The Potential Within',
+                uid = 476091754,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (K-8)',
@@ -439,6 +493,7 @@ M.zones = {
             {
                 id = 'out_nrg_bugi_soden',
                 name = 'Bugi Soden',
+                uid = 812284429,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-8)',
@@ -451,6 +506,7 @@ M.zones = {
             {
                 id = 'out_nrg_trial_size_water',
                 name = 'Trial-Size Trial by Water',
+                uid = 827984195,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-9)',
@@ -463,6 +519,7 @@ M.zones = {
             {
                 id = 'out_nrg_undying_pledge',
                 name = 'An Undying Pledge',
+                uid = 599189887,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-9)',
@@ -475,6 +532,7 @@ M.zones = {
             {
                 id = 'out_nrg_border_crossing',
                 name = 'Voidwatch Ops: Border Crossing',
+                uid = 1127888377,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (I-8)',
@@ -487,6 +545,7 @@ M.zones = {
             {
                 id = 'out_nrg_li_telor_variant',
                 name = "VW Op. 115: Li'Telor Variant",
+                uid = 1997580545,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg',
@@ -499,6 +558,7 @@ M.zones = {
             {
                 id = 'out_nrg_skyward_ho',
                 name = 'Skyward Ho, Voidwatcher!',
+                uid = 1924186124,
                 area = 'outlands',
                 zone = 'Norg',
                 loc = 'Norg (H-8)',
@@ -516,12 +576,14 @@ M.zones = {
 
     {
         name = 'Rabao',
+        uid = 1032859341,
 
         quests = {
 
             {
                 id = 'out_rab_chasing_dreams',
                 name = 'Chasing Dreams',
+                uid = 613492617,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (F-6)',
@@ -535,6 +597,7 @@ M.zones = {
             {
                 id = 'out_rab_antidote',
                 name = "Don't Forget the Antidote",
+                uid = 114462416,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (F-9)',
@@ -542,11 +605,13 @@ M.zones = {
                 req = '',
                 prereq = '',
                 reward = 'Dotanuki',
+                repeatable = true,
             },
 
             {
                 id = 'out_rab_indomitable_spirit',
                 name = 'Indomitable Spirit',
+                uid = 969807630,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (G-7)',
@@ -559,6 +624,7 @@ M.zones = {
             {
                 id = 'out_rab_immortal_lu_shang',
                 name = 'The Immortal Lu Shang',
+                uid = 95513820,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (G-7)',
@@ -566,16 +632,19 @@ M.zones = {
                 req = '',
                 prereq = '',
                 reward = "Lu Shang's Fishing Rod",
+                repeatable = true,
             },
 
             {
                 id = 'out_rab_kuftal_tour',
                 name = 'The Kuftal Tour',
+                uid = 667159164,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (F-7)',
                 npc = 'Datta',
-                req = '',
+                req = 'Fame 3 (Selbina/Rabao)',
+                fame_area = 'selbina_rabao',
                 prereq = '',
                 reward = '8,000 gil, Rabao Fame 4',
             },
@@ -583,11 +652,13 @@ M.zones = {
             {
                 id = 'out_rab_missing_piece',
                 name = 'The Missing Piece',
+                uid = 1736351945,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (H-7)',
                 npc = 'Alfesar',
-                req = '',
+                req = 'Fame 4 (Selbina/Rabao)',
+                fame_area = 'selbina_rabao',
                 prereq = '',
                 reward = 'Teleport-Altep Scroll',
             },
@@ -595,6 +666,7 @@ M.zones = {
             {
                 id = 'out_rab_search_for_goldmane',
                 name = 'The Search for Goldmane',
+                uid = 630195155,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (F-6)',
@@ -607,6 +679,7 @@ M.zones = {
             {
                 id = 'out_rab_trial_by_wind',
                 name = 'Trial by Wind',
+                uid = 234144906,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (G-9)',
@@ -614,11 +687,13 @@ M.zones = {
                 req = '',
                 prereq = '',
                 reward = 'Rabao Fame 2',
+                repeatable = true,
             },
 
             {
                 id = 'out_rab_trial_size_wind',
                 name = 'Trial-Size Trial by Wind',
+                uid = 139533776,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (G-9)',
@@ -631,6 +706,7 @@ M.zones = {
             {
                 id = 'out_rab_fish_favors_bold',
                 name = 'Fish Favors the Bold',
+                uid = 424723528,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (G-7)',
@@ -644,6 +720,7 @@ M.zones = {
             {
                 id = 'out_rab_thanks_for_fish',
                 name = 'Thanks for All the Fish',
+                uid = 1689363470,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (F-8)',
@@ -657,6 +734,7 @@ M.zones = {
             {
                 id = 'out_rab_detour_to_zepwell',
                 name = 'VW Op. 101: Detour to Zepwell',
+                uid = 365738483,
                 area = 'outlands',
                 zone = 'Rabao',
                 loc = 'Rabao (G-8)',
@@ -674,12 +752,14 @@ M.zones = {
 
     {
         name = 'Eastern Altepa Desert',
+        uid = 2029593703,
 
         quests = {
 
             {
                 id = 'out_ead_open_sesame',
                 name = 'Open Sesame',
+                uid = 350498348,
                 area = 'outlands',
                 zone = 'Eastern Altepa Desert',
                 loc = 'Eastern Altepa Desert (G-7)',
@@ -697,12 +777,14 @@ M.zones = {
 
     {
         name = 'Yuhtunga Jungle',
+        uid = 1843124609,
 
         quests = {
 
             {
                 id = 'out_yut_wrath_of_opo_opos',
                 name = 'Wrath of the Opo-opos',
+                uid = 2077715083,
                 area = 'outlands',
                 zone = 'Yuhtunga Jungle',
                 loc = 'Yuhtunga Jungle (L-7)',
@@ -721,12 +803,14 @@ M.zones = {
 
     {
         name = 'Cape Teriggan',
+        uid = 28465989,
 
         quests = {
 
             {
                 id = 'out_cap_wandering_souls',
                 name = 'Wandering Souls',
+                uid = 1176445160,
                 area = 'outlands',
                 zone = 'Cape Teriggan',
                 loc = 'Cape Teriggan (H-5)',
@@ -745,12 +829,14 @@ M.zones = {
 
     {
         name = "Sanctuary of Zi'Tah",
+        uid = 1040453545,
 
         quests = {
 
             {
                 id = 'out_zit_soul_searching',
                 name = 'Soul Searching',
+                uid = 1130202637,
                 area = 'outlands',
                 zone = "Sanctuary of Zi'Tah",
                 loc = "Sanctuary of Zi'Tah (I-7)",
@@ -768,12 +854,14 @@ M.zones = {
 
     {
         name = "Shrine of Ru'Avitau",
+        uid = 578691016,
 
         quests = {
 
             {
                 id = 'out_sra_divine_might',
                 name = 'Divine Might',
+                uid = 1660811104,
                 area = 'outlands',
                 zone = "Shrine of Ru'Avitau",
                 loc = "Shrine of Ru'Avitau (G/H-11)",
@@ -781,6 +869,7 @@ M.zones = {
                 req = 'Zilart Mission 13',
                 prereq = 'Zilart Mission 13',
                 reward = "Choice of earring (Abyssal/Beastly/Bushinomimi/Knight's/Suppanomimi)",
+                repeatable = true,
                 items = 'Illuminink, Parchment',
             },
         },
@@ -860,6 +949,21 @@ local tracker_data = {
     out_kaz_trial_size_fire = {
         area = 'outlands',
         bit = 15,
+    },
+
+    out_kaz_firebloom_tree = {
+        area = 'outlands',
+        bit = 1,
+    },
+
+    out_kaz_discerning_eye = {
+        area = 'outlands',
+        bit = 14,
+    },
+
+    out_kaz_elshimo_list = {
+        area = 'outlands',
+        bit = 101,
     },
 
     -- --------------------------------------------------------
@@ -971,6 +1075,21 @@ local tracker_data = {
         bit = 149,
     },
 
+    out_nrg_border_crossing = {
+        area = 'outlands',
+        bit = 100,
+    },
+
+    out_nrg_li_telor_variant = {
+        area = 'outlands',
+        bit = 103,
+    },
+
+    out_nrg_skyward_ho = {
+        area = 'outlands',
+        bit = 104,
+    },
+
     -- --------------------------------------------------------
     -- RABAO
     -- --------------------------------------------------------
@@ -1013,6 +1132,16 @@ local tracker_data = {
     out_rab_indomitable_spirit = {
         area = 'outlands',
         bit = 201,
+    },
+
+    out_rab_search_for_goldmane = {
+        area = 'outlands',
+        bit = 200,
+    },
+
+    out_rab_detour_to_zepwell = {
+        area = 'outlands',
+        bit = 102,
     },
 
     -- --------------------------------------------------------
@@ -1081,9 +1210,7 @@ local function apply_tracker_data(
                     quest.tracker_area
                     or quest.area
 
-                quest.tracker_id =
-                    quest.tracker_id
-                    or quest.id
+                -- tracker_id se deja en nil: el quest no es rastreable
 
                 quest.trackable = false
             end

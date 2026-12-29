@@ -54,6 +54,10 @@ M.STEPS = {
 
     ['0'] = {
         name = "The New Frontier",
+        uid = 1307886730,
+        number = 1,
+        mission_type = "Cutscene",
+        reward = "Key Item: Map of Norg",
         steps = {
             "Reach Rank 6 in your home nation.",
             "Enter Norg.",
@@ -62,6 +66,7 @@ M.STEPS = {
 
     ['2'] = {
         name = "The Outlands",
+        uid = 1888256773,
         steps = {
             "Continue to Norg after reaching Rank 6 in your home nation.",
             "Enter " .. ACTOR.NORG_OAKEN_DOOR_L8.text .. " in Norg.",
@@ -70,6 +75,9 @@ M.STEPS = {
 
     ['4'] = {
         name = "Welcome t'Norg",
+        uid = 1197779794,
+        number = 2,
+        mission_type = "Cutscene",
         steps = {
             "Travel to Norg.",
             "Enter " .. ACTOR.NORG_OAKEN_DOOR_L8.text .. ".",
@@ -78,6 +86,10 @@ M.STEPS = {
 
     ['6'] = {
         name = "Kazham's Chieftainness",
+        uid = 1650116236,
+        number = 3,
+        mission_type = "Cutscene",
+        reward = "Key Item: Sacrificial Chamber key",
         steps = {
             "Travel to Kazham.",
             "Speak with " .. ACTOR.JAKOH.text .. " at (J-9) to receive the Sacrificial Chamber key.",
@@ -86,6 +98,10 @@ M.STEPS = {
 
     ['8'] = {
         name = "The Temple of Uggalepih",
+        uid = 1454534659,
+        number = 4,
+        mission_type = "Dungeon/BCNM",
+        reward = "Key Item: Dark fragment",
         steps = {
             "Travel to the Temple of Uggalepih and make your way to the Den of Rancor.",
             "Use the Den of Rancor Home Point or Unity Warp if available. Otherwise, enter through the Temple of Uggalepih and use the Paintbrush of Souls route.",
@@ -98,6 +114,10 @@ M.STEPS = {
 
     ['10'] = {
         name = "Headstone Pilgrimage",
+        uid = 14943588,
+        number = 5,
+        mission_type = "Quest/Fight",
+        reward = "Key Items: Earth fragment, Fire fragment, Ice fragment, Light fragment, Lightning fragment, Water fragment, Wind fragment",
         steps = {
             "Examine the seven required Cermet Headstones in any order.",
 
@@ -114,6 +134,9 @@ M.STEPS = {
 
     ['12'] = {
         name = "Through the Quicksand Caves",
+        uid = 773440565,
+        number = 6,
+        mission_type = "Dungeon/BCNM",
         steps = {
             "Obtain the Loadstone from the Open Sesame quest if entering the weight doors solo.",
             "Enter Quicksand Caves from Western Altepa Desert through the southern entrance around (C/D-11).",
@@ -127,6 +150,10 @@ M.STEPS = {
 
     ['14'] = {
         name = "The Chamber of Oracles",
+        uid = 1762476397,
+        number = 7,
+        mission_type = "Cutscene",
+        reward = "Key Item: Prismatic fragment",
         steps = {
             "Examine all eight sections of " .. ACTOR.CHAMBER_OF_ORACLES.text .. " to place the eight fragments.",
         },
@@ -134,6 +161,9 @@ M.STEPS = {
 
     ['16'] = {
         name = "Return to Delkfutt's Tower",
+        uid = 2029463947,
+        number = 8,
+        mission_type = "Dungeon/BCNM",
         steps = {
             "Zone into Lower Delkfutt's Tower from Qufim Island.",
             "If you have a Delkfutt's Key, go to (E-8), pass through the Cermet Door, and continue to the next Cermet Door at (J-8).",
@@ -148,6 +178,9 @@ M.STEPS = {
 
     ['18'] = {
         name = "Ro'Maeve",
+        uid = 93324243,
+        number = 9,
+        mission_type = "Quest",
         steps = {
             "Travel to Norg.",
             "Speak with " .. ACTOR.GILGAMESH.text .. " and choose the option to open the Oaken Door.",
@@ -156,6 +189,9 @@ M.STEPS = {
 
     ['20'] = {
         name = "The Temple of Desolation",
+        uid = 1866347161,
+        number = 10,
+        mission_type = "Cutscene",
         steps = {
             "Travel to Ro'Maeve.",
             "Reach the Hall of the Gods at (H-5) and examine the Cermet Grate twice.",
@@ -164,6 +200,9 @@ M.STEPS = {
 
     ['22'] = {
         name = "The Hall of the Gods",
+        uid = 34153521,
+        number = 11,
+        mission_type = "Quest",
         steps = {
             "Return to Norg after reaching the sealed grate in the Hall of the Gods.",
             "Open " .. ACTOR.NORG_OAKEN_DOOR.text .. " and speak with " .. ACTOR.GILGAMESH.text .. " about the Mithra carrying a mysterious crystal.",
@@ -172,6 +211,10 @@ M.STEPS = {
 
     ['23'] = {
         name = "The Mithra and the Crystal",
+        uid = 1504279245,
+        number = 12,
+        mission_type = "Dungeon/Fight",
+        reward = "Key Item: Cerulean crystal",
         steps = {
             "Travel to Rabao.",
             "Speak with " .. ACTOR.MARYOH_COMYUJAH.text .. " at (G-7) and choose the top dialogue option.",
@@ -189,6 +232,10 @@ M.STEPS = {
 
     ['24'] = {
         name = "The Gate of the Gods",
+        uid = 1976351219,
+        number = 13,
+        mission_type = "Cutscene",
+        reward = "Access to Tu'Lia",
         steps = {
             "Return to the Hall of the Gods and examine " .. ACTOR.HALL_OF_GODS_CERMET_GATE.text .. " again.",
             "Pass through the gate and continue to the shimmering light at the far end.",
@@ -199,6 +246,10 @@ M.STEPS = {
 
     ['26'] = {
         name = "Ark Angels",
+        uid = 76621705,
+        number = 14,
+        mission_type = "BCNM",
+        reward = "Key Items: Shard of Apathy, Shard of Arrogance, Shard of Cowardice, Shard of Envy, Shard of Rage; one of: Abyssal Earring, Beastly Earring, Bushinomimi, Knight's Earring, Suppanomimi",
         steps = {
             "Zone into Ru'Aun Gardens.",
             "Enter the Shrine of Ru'Avitau.",
@@ -211,6 +262,9 @@ M.STEPS = {
 
     ['27'] = {
         name = "The Sealed Shrine",
+        uid = 2026383468,
+        number = 15,
+        mission_type = "Cutscene",
         steps = {
             "Travel to Norg.",
             "Speak with " .. ACTOR.GILGAMESH.text .. ".",
@@ -221,6 +275,9 @@ M.STEPS = {
 
     ['28'] = {
         name = "The Celestial Nexus",
+        uid = 667159164,
+        number = 16,
+        mission_type = "Dungeon/BCNM",
         steps = {
             "Enter " .. ACTOR.SHRINE_RUAVITAU.text .. " from Ru'Aun Gardens at (I-6).",
             "Pass through the first yellow door at (J-7), then continue west through the second yellow door to reach the room with the two Monoliths at (H-7).",
@@ -232,6 +289,9 @@ M.STEPS = {
 
     ['30'] = {
         name = "Awakening",
+        uid = 1349155341,
+        number = 17,
+        mission_type = "Cutscene - Finale",
         steps = {
             "Enter Norg and speak with " .. ACTOR.GILGAMESH.text .. ".",
             "If the opening dialogue does not occur, proceed to the Captain's Chamber and speak with " .. ACTOR.GILGAMESH.text .. " there.",
@@ -242,6 +302,9 @@ M.STEPS = {
 
     ['31'] = {
         name = "The Last Verse",
+        uid = 856461351,
+        number = 18,
+        mission_type = "Finale",
         steps = {
             "The Last Verse is recorded after completing Apocalypse Nigh.",
         },

@@ -47,6 +47,7 @@ M.STEPS = {
 
     ['1'] = {
         name = "A Crystalline Prophecy",
+        uid = 1306253697,
         steps = {
             "Reach level 10.",
             "Enter Lower Jeuno.",
@@ -60,6 +61,7 @@ M.STEPS = {
 
     ['2'] = {
         name = "The Echo Awakens",
+        uid = 531524858,
         steps = {
             "Collect Seedspall Lux from Orcs in Jugner Forest around (G-11).",
             "Collect Seedspall Luna from Quadavs in Pashhow Marshlands around (K-10).",
@@ -74,6 +76,7 @@ M.STEPS = {
 
     ['3'] = {
         name = "Gatherer of Light (I)",
+        uid = 114462416,
         steps = {
             "Obtain the Bowl of bland Goblin salad from Goblins in Batallia Downs.",
             "Examine " .. ACTOR.BATALLIA_ACP_QQ.text .. " to face Vegnix Greenthumb.",
@@ -98,6 +101,7 @@ M.STEPS = {
 
     ['4'] = {
         name = "Gatherer of Light (II)",
+        uid = 2071063439,
         steps = {
             "Prepare for battle; you must fight without Trusts.",
             "Examine " .. ACTOR.QUFIM_ACP_QQ.text .. " to begin the battle.",
@@ -113,6 +117,7 @@ M.STEPS = {
 
     ['5'] = {
         name = "Those Who Lurk in Shadows (I)",
+        uid = 1540844171,
         steps = {
             "Travel to Fei'Yin.",
             "Enter Fei'Yin from Beaucedine Glacier.",
@@ -125,6 +130,7 @@ M.STEPS = {
 
     ['6'] = {
         name = "Those Who Lurk in Shadows (II)",
+        uid = 418980967,
         steps = {
             "Collect the nine Seed Afterglows in Fei'Yin:",
             ACTOR.FEIYIN_AFTERGLOW_RED.text,
@@ -149,6 +155,7 @@ M.STEPS = {
 
     ['7'] = {
         name = "Those Who Lurk in Shadows (III)",
+        uid = 1393332263,
         steps = {
             "Examine " .. ACTOR.QUBIA_BURNING_CIRCLE.text .. " once.",
             "Examine it again to enter the battlefield.",
@@ -164,6 +171,7 @@ M.STEPS = {
 
     ['8'] = {
         name = "Remember Me in Your Dreams",
+        uid = 1130202637,
         steps = {
             "Travel to Ro'Maeve.",
             "Enter the Hall of the Gods through " .. ACTOR.HALL_OF_GODS_ENTRANCE.text .. ".",
@@ -177,6 +185,7 @@ M.STEPS = {
 
     ['9'] = {
         name = "Born of Her Nightmares",
+        uid = 1277601689,
         steps = {
             "Travel to Lower Delkfutt's Tower.",
             "Enter Lower Delkfutt's Tower.",
@@ -189,6 +198,7 @@ M.STEPS = {
 
     ['10'] = {
         name = "Banishing the Echo",
+        uid = 1387315212,
         steps = {
             "Examine each Seed Fragment to receive the level 30 restriction before collecting the Seed Afterglows in its tower section.",
 
@@ -220,6 +230,7 @@ M.STEPS = {
 
     ['11'] = {
         name = "Ode of Life Bestowing",
+        uid = 1713316072,
         steps = {
             "Examine " .. ACTOR.STELLAR_FULCRUM_QEIOV_GATE.text .. ", then examine it again to enter the battlefield.",
             "Defeat the Seed Crystal.",
@@ -233,6 +244,7 @@ M.STEPS = {
 
     ['12'] = {
         name = "A Crystalline Prophecy (Fin.)",
+        uid = 896025356,
         steps = {
             "Return to Lower Jeuno.",
             "Examine " .. ACTOR.TENSHODO_TREASURE_CHEST.text .. " to select your reward.",

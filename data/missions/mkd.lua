@@ -24,14 +24,14 @@ M.MISSIONS = {
     [3] = 'Welcome! To My Decrepit Domicile',
     [4] = 'Curses! A Horrifically Harrowing Hex',
     [5] = 'An Errand! The Professor\'s Price',
-    [6] = 'Enemy of the Empire (I)',
-    [7] = 'Enemy of the Empire (II)',
-    [8] = 'Lender Beware! Read the Fine Print',
-    [9] = 'Rescue! A Moogle\'s Labor of Love',
-    [10] = 'Roar! A Cat Burglar Bares Her Fangs',
-    [11] = 'Relief! A Triumphant Return',
-    [12] = 'Joy! Summoned to a Fabulous Fete',
-    [13] = 'A Challenge! You Could Be a Winner',
+    [6] = 'Shock! Arrant Abuse of Authority',
+    [7] = 'Lender Beware! Read the Fine Print',
+    [8] = 'Rescue! A Moogle\'s Labor of Love',
+    [9] = 'Roar! A Cat Burglar Bares Her Fangs',
+    [10] = 'Relief! A Triumphant Return',
+    [11] = 'Joy! Summoned to a Fabulous Fete',
+    [12] = 'A Challenge! You Could Be a Winner',
+    [13] = 'Smash! A Malevolent Menace',
     [14] = 'A Moogle Kupo d\'Etat (Fin.)',
 }
 
@@ -47,6 +47,7 @@ M.STEPS = {
 
     [0] = {
         name = "A Moogle Kupo d'Etat",
+        uid = 1307886730,
         steps = {
             "Reach level 10.",
             "Enter your home nation Mog House and speak with " .. ACTOR.HOME_MOG_HOUSE_MOOGLE.text .. ".",
@@ -59,6 +60,7 @@ M.STEPS = {
 
     [1] = {
         name = "Drenched! It Began with a Raindrop",
+        uid = 896997969,
         steps = {
             "Speak with " .. ACTOR.HOME_MOG_HOUSE_MOOGLE.text .. " in your home nation Mog House.",
             "Obtain an Orcish Armor Plate from Orcs in Yughott Grotto or King Ranperre's Tomb.",
@@ -74,6 +76,7 @@ M.STEPS = {
 
     [2] = {
         name = "Hasten! In a Jam in Jeuno?",
+        uid = 969807630,
         steps = {
             "Travel to Upper Jeuno.",
             "Examine " .. ACTOR.INCONSPICUOUS_DOOR.text .. " at (H-8).",
@@ -86,6 +89,7 @@ M.STEPS = {
 
     [3] = {
         name = "Welcome! To My Decrepit Domicile",
+        uid = 700517582,
         steps = {
             "Examine " .. ACTOR.INCONSPICUOUS_DOOR.text .. " in Upper Jeuno.",
             "Obtain a Sturdy Metal Strip through mining.",
@@ -103,6 +107,7 @@ M.STEPS = {
 
     [4] = {
         name = "Curses! A Horrifically Harrowing Hex",
+        uid = 917663747,
         steps = {
             "Travel to Windurst Walls and speak with " .. ACTOR.SHANTOTTO.text .. ".",
             "Learn that Shantotto requires a Ripe Starfruit.",
@@ -116,6 +121,7 @@ M.STEPS = {
 
     [5] = {
         name = "An Errand! The Professor's Price",
+        uid = 1750146512,
         steps = {
             "Obtain one or more Orb Key Items from the required Cardians in Outer Horutoto Ruins.",
             "The available Orbs are Orb of Batons, Orb of Cups, Orb of Coins, and Orb of Swords.",
@@ -137,6 +143,7 @@ M.STEPS = {
 
     [6] = {
         name = "Shock! Arrant Abuse of Authority",
+        uid = 2125710949,
         steps = {
             "Return to Upper Jeuno and examine " .. ACTOR.INCONSPICUOUS_DOOR.text .. ".",
             "Learn which zone contains the Moldy, worm-eaten chest.",
@@ -153,6 +160,7 @@ M.STEPS = {
 
     [7] = {
         name = "Lender Beware! Read the Fine Print",
+        uid = 975274703,
         steps = {
             "Return to Upper Jeuno and examine " .. ACTOR.INCONSPICUOUS_DOOR.text .. ".",
             "Obtain a Sahagin Key.",
@@ -170,6 +178,7 @@ M.STEPS = {
 
     [8] = {
         name = "Rescue! A Moogle's Labor of Love",
+        uid = 1660811104,
         steps = {
             "Obtain the Map of the Quicksand Caves.",
             "Enter Quicksand Caves through the hidden southern entrance from Western Altepa Desert at (D-12).",
@@ -196,6 +205,7 @@ M.STEPS = {
 
     [9] = {
         name = "Roar! A Cat Burglar Bares Her Fangs",
+        uid = 1321106916,
         steps = {
             "Travel to the Chamber of Oracles and examine " .. ACTOR.CHAMBER_OF_ORACLES_SHIMMERING_CIRCLE.text .. ".",
             "Enter the battlefield and face Nanaa Mihgo, Goblin Repossessor, Goblin Intimidator, and Goblin Enforcer.",
@@ -211,6 +221,7 @@ M.STEPS = {
 
     [10] = {
         name = "Relief! A Triumphant Return",
+        uid = 812284429,
         steps = {
             "Return to Upper Jeuno.",
             "Examine " .. ACTOR.INCONSPICUOUS_DOOR.text .. " at (H-8).",
@@ -223,6 +234,7 @@ M.STEPS = {
 
     [11] = {
         name = "Joy! Summoned to a Fabulous Fete",
+        uid = 1329476249,
         steps = {
             "Travel to Castle Zvahl Baileys.",
             "Enter Castle Zvahl Baileys.",
@@ -235,6 +247,7 @@ M.STEPS = {
 
     [12] = {
         name = "A Challenge! You Could Be a Winner",
+        uid = 1689363470,
         steps = {
             "Travel to Castle Zvahl Baileys and examine " .. ACTOR.SHADOWY_PILLAR.text .. " at (J-8).",
             "Travel to Beaucedine Glacier and examine " .. ACTOR.LONELY_EVERGREEN.text .. " at (G-7).",
@@ -264,6 +277,7 @@ M.STEPS = {
 
     [13] = {
         name = "Smash! A Malevolent Menace",
+        uid = 1498465352,
         steps = {
             "Travel to Castle Zvahl Keep and examine " .. ACTOR.THRONE_ROOM_DOOR.text .. ".",
             "Examine " .. ACTOR.THRONE_ROOM_DOOR.text .. " again to enter the battlefield.",
@@ -281,6 +295,7 @@ M.STEPS = {
 
     [14] = {
         name = "A Moogle Kupo d'Etat (Fin.)",
+        uid = 660908882,
         steps = {
             "Travel to Lower Jeuno and enter Tenshodo Headquarters.",
             "Examine the Treasure Coffer at (J-8).",

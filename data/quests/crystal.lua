@@ -7,6 +7,7 @@ local M = {
     {
         id = 'cw_bat_lost_in_translocation',
         name = 'Lost in Translocation',
+        uid = 1018213453,
         area = 'crystal_war',
         zone = 'Batallia Downs (S)',
         loc = 'Batallia Downs (S) (J-10)',
@@ -22,6 +23,7 @@ local M = {
     {
         id = 'cw_bat_message_on_the_wind',
         name = 'Message on the Wind',
+        uid = 827984195,
         area = 'crystal_war',
         zone = 'Batallia Downs (S)',
         loc = 'Batallia Downs (S) (I-7)',
@@ -37,6 +39,7 @@ local M = {
     {
         id = 'cw_bat_face_of_the_future',
         name = 'Face of the Future',
+        uid = 95513820,
         area = 'crystal_war',
         zone = 'Batallia Downs (S)',
         loc = 'Batallia Downs (S)',
@@ -52,6 +55,7 @@ local M = {
     {
         id = 'cw_bat_grave_resolve',
         name = 'Her Memories: Grave Resolve',
+        uid = 2101691638,
         area = 'crystal_war',
         zone = 'Batallia Downs (S)',
         loc = 'Batallia Downs (S) (I-10), Weathered Gravestone',
@@ -72,6 +76,7 @@ local M = {
     {
         id = 'cw_crn_weekly_adventurer',
         name = 'The Weekly Adventurer',
+        uid = 975274703,
         area = 'crystal_war',
         zone = "Crawlers' Nest (S)",
         loc = "Crawlers' Nest (S) (L-8)",
@@ -87,6 +92,7 @@ local M = {
     {
         id = 'cw_crn_evil_at_inlet',
         name = 'Evil at the Inlet',
+        uid = 1504279245,
         area = 'crystal_war',
         zone = "Crawlers' Nest (S)",
         loc = "Crawlers' Nest (S)",
@@ -106,6 +112,7 @@ local M = {
     {
         id = 'cw_wwt_dawn_of_delectability',
         name = 'The Dawn of Delectability',
+        uid = 1176445160,
         area = 'crystal_war',
         zone = 'Windurst Waters (S)',
         loc = 'Windurst Waters (S) (E-9)',
@@ -122,6 +129,7 @@ local M = {
     {
         id = 'cw_wwt_redeeming_rocks',
         name = 'Redeeming Rocks',
+        uid = 178788554,
         area = 'crystal_war',
         zone = 'Windurst Waters (S)',
         loc = 'Windurst Waters (S)',
@@ -137,6 +145,7 @@ local M = {
     {
         id = 'cw_wwt_snake_on_the_plains',
         name = 'Snake on the Plains',
+        uid = 1971082996,
         area = 'crystal_war',
         zone = 'Windurst Waters (S)',
         loc = 'Windurst Waters (S) (H-9)',
@@ -153,6 +162,7 @@ local M = {
     {
         id = 'cw_wwt_tigress_stirs',
         name = 'The Tigress Stirs',
+        uid = 1687234441,
         area = 'crystal_war',
         zone = 'Windurst Waters (S)',
         loc = 'Windurst Waters (S) (H-10)',
@@ -168,6 +178,7 @@ local M = {
     {
         id = 'cw_wwt_tigress_strikes',
         name = 'The Tigress Strikes',
+        uid = 1492722791,
         area = 'crystal_war',
         zone = 'Windurst Waters (S)',
         loc = 'Windurst Waters (S) (H-10)',
@@ -183,6 +194,7 @@ local M = {
     {
         id = 'cw_wwt_lost_book',
         name = 'The Lost Book',
+        uid = 551814500,
         area = 'crystal_war',
         zone = 'Windurst Waters (S)',
         loc = 'Windurst Waters (S) (J-9), Rhinostery',
@@ -199,6 +211,7 @@ local M = {
     {
         id = 'cw_wwt_knot_quite_there',
         name = 'Knot Quite There',
+        uid = 495988429,
         area = 'crystal_war',
         zone = 'Windurst Waters (S)',
         loc = 'Windurst Waters (S) (G-11)',
@@ -215,6 +228,7 @@ local M = {
     {
         id = 'cw_wwt_handbag',
         name = 'Say It with a Handbag',
+        uid = 1857977828,
         area = 'crystal_war',
         zone = 'Windurst Waters (S)',
         loc = 'Windurst Waters (S) (G-8)',
@@ -235,6 +249,7 @@ local M = {
     {
         id = 'cw_eld_little_knowledge',
         name = 'A Little Knowledge',
+        uid = 1844757642,
         area = 'crystal_war',
         zone = 'The Eldieme Necropolis (S)',
         loc = 'The Eldieme Necropolis (S) (J-8)',
@@ -251,6 +266,7 @@ local M = {
     {
         id = 'cw_eld_requiem_departed',
         name = 'Requiem for the Departed',
+        uid = 232511873,
         area = 'crystal_war',
         zone = 'The Eldieme Necropolis (S)',
         loc = 'The Eldieme Necropolis (S)',
@@ -266,6 +282,7 @@ local M = {
     {
         id = 'cw_eld_on_sabbatical',
         name = 'On Sabbatical',
+        uid = 1460709633,
         area = 'crystal_war',
         zone = 'The Eldieme Necropolis (S)',
         loc = 'The Eldieme Necropolis (S) (J-8)',
@@ -281,6 +298,7 @@ local M = {
     {
         id = 'cw_eld_downward_helix',
         name = 'Downward Helix',
+        uid = 50198368,
         area = 'crystal_war',
         zone = 'The Eldieme Necropolis (S)',
         loc = 'The Eldieme Necropolis (S) (J-8)',
@@ -300,6 +318,7 @@ local M = {
     {
         id = 'cw_bmk_fighting_fourth',
         name = 'The Fighting Fourth',
+        uid = 2026383468,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (E-9)',
@@ -315,6 +334,7 @@ local M = {
     {
         id = 'cw_bmk_burden_of_suspicion',
         name = 'Burden of Suspicion',
+        uid = 814514949,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S)',
@@ -330,6 +350,7 @@ local M = {
     {
         id = 'cw_bmk_storm_on_horizon',
         name = 'Storm on the Horizon',
+        uid = 856461351,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S)',
@@ -345,6 +366,7 @@ local M = {
     {
         id = 'cw_bmk_azure_footfalls',
         name = 'Her Memories: Azure Footfalls',
+        uid = 742267547,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S)',
@@ -360,6 +382,7 @@ local M = {
     {
         id = 'cw_bmk_better_part_of_valor',
         name = 'Better Part of Valor',
+        uid = 1740900988,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (H-4)',
@@ -376,6 +399,7 @@ local M = {
     {
         id = 'cw_bmk_fires_of_discontent',
         name = 'Fires of Discontent',
+        uid = 79898199,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (K-10)',
@@ -391,6 +415,7 @@ local M = {
     {
         id = 'cw_bmk_hammering_hearts',
         name = 'Hammering Hearts',
+        uid = 1068395770,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (G-5)',
@@ -407,6 +432,7 @@ local M = {
     {
         id = 'cw_bmk_light_in_darkness',
         name = 'Light in the Darkness',
+        uid = 1639078725,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (H-6)',
@@ -423,6 +449,7 @@ local M = {
     {
         id = 'cw_bmk_fire_in_the_hole',
         name = 'Fire in the Hole',
+        uid = 1107672051,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (H-6)',
@@ -438,6 +465,7 @@ local M = {
     {
         id = 'cw_bmk_quelling_the_storm',
         name = 'Quelling the Storm',
+        uid = 1750146512,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (H-6)',
@@ -454,6 +482,7 @@ local M = {
     {
         id = 'cw_bmk_honor_under_fire',
         name = 'Honor Under Fire',
+        uid = 1700941582,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (H-6)',
@@ -469,6 +498,7 @@ local M = {
     {
         id = 'cw_bmk_beneath_the_mask',
         name = 'Beneath the Mask',
+        uid = 651333328,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (H-6)',
@@ -485,6 +515,7 @@ local M = {
     {
         id = 'cw_bmk_what_price_loyalty',
         name = 'What Price Loyalty',
+        uid = 1387315212,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (H-6)',
@@ -500,6 +531,7 @@ local M = {
     {
         id = 'cw_bmk_truth_lies_hid',
         name = 'The Truth Lies Hid',
+        uid = 2125071201,
         area = 'crystal_war',
         zone = 'Bastok Markets (S)',
         loc = 'Bastok Markets (S) (H-6)',
@@ -520,6 +552,7 @@ local M = {
     {
         id = 'cw_ssd_steamed_rams',
         name = 'Steamed Rams',
+        uid = 11728243,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (I-9)",
@@ -536,6 +569,7 @@ local M = {
     {
         id = 'cw_ssd_seeing_spots',
         name = 'Seeing Spots',
+        uid = 1439480307,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (L-6)",
@@ -552,6 +586,7 @@ local M = {
     {
         id = 'cw_ssd_gifts_of_griffon',
         name = 'Gifts of the Griffon',
+        uid = 2043549454,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (G-7)",
@@ -568,6 +603,7 @@ local M = {
     {
         id = 'cw_ssd_claws_of_griffon',
         name = 'Claws of the Griffon',
+        uid = 1978742972,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (E-7)",
@@ -583,6 +619,7 @@ local M = {
     {
         id = 'cw_ssd_boy_and_the_beast',
         name = 'Boy and the Beast',
+        uid = 457287466,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (I-7)",
@@ -598,6 +635,7 @@ local M = {
     {
         id = 'cw_ssd_wrath_of_griffon',
         name = 'Wrath of the Griffon',
+        uid = 78750734,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (E-7)",
@@ -613,6 +651,7 @@ local M = {
     {
         id = 'cw_ssd_beans_ahoy',
         name = 'Beans Ahoy!',
+        uid = 1775548900,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (F-8)",
@@ -629,6 +668,7 @@ local M = {
     {
         id = 'cw_ssd_perils_of_griffon',
         name = 'Perils of the Griffon',
+        uid = 593331725,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (E-7)",
@@ -644,6 +684,7 @@ local M = {
     {
         id = 'cw_ssd_songbirds_snowstorm',
         name = 'Songbirds in a Snowstorm',
+        uid = 630195155,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (E-7)",
@@ -660,6 +701,7 @@ local M = {
     {
         id = 'cw_ssd_chasing_shadows',
         name = 'Chasing Shadows',
+        uid = 255734425,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (I-9)",
@@ -675,6 +717,7 @@ local M = {
     {
         id = 'cw_ssd_homecoming_queen',
         name = 'Her Memories: Homecoming Queen',
+        uid = 1277601689,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S)",
@@ -691,6 +734,7 @@ local M = {
     {
         id = 'cw_ssd_carnelian_footfalls',
         name = 'Her Memories: Carnelian Footfalls',
+        uid = 773440565,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (I-9)",
@@ -706,6 +750,7 @@ local M = {
     {
         id = 'cw_ssd_malign_maladies',
         name = 'Her Memories: Of Malign Maladies',
+        uid = 467102347,
         area = 'crystal_war',
         zone = "Southern San d'Oria (S)",
         loc = "Southern San d'Oria (S) (G-6)",
@@ -726,6 +771,7 @@ local M = {
     {
         id = 'cw_gar_flipside_of_things',
         name = 'The Flipside of Things',
+        uid = 1707698039,
         area = 'crystal_war',
         zone = 'Garlaige Citadel (S)',
         loc = 'Garlaige Citadel (S) (J-6)',
@@ -741,6 +787,7 @@ local M = {
     {
         id = 'cw_gar_fumbling_friar',
         name = 'The Fumbling Friar',
+        uid = 887369260,
         area = 'crystal_war',
         zone = 'Garlaige Citadel (S)',
         loc = 'Garlaige Citadel (S) (I-6)',
@@ -756,6 +803,7 @@ local M = {
     {
         id = 'cw_gar_haze_of_glory',
         name = 'In a Haze of Glory',
+        uid = 1534192527,
         area = 'crystal_war',
         zone = 'Garlaige Citadel (S)',
         loc = 'Garlaige Citadel (S) (I-6)',
@@ -775,6 +823,7 @@ local M = {
     {
         id = 'cw_jug_price_of_valor',
         name = 'The Price of Valor',
+        uid = 1433868881,
         area = 'crystal_war',
         zone = 'Jugner Forest (S)',
         loc = 'Jugner Forest (S)',
@@ -795,6 +844,7 @@ local M = {
     {
         id = 'cw_pas_bonds_never_die',
         name = 'Bonds That Never Die',
+        uid = 1652432840,
         area = 'crystal_war',
         zone = 'Pashhow Marshlands (S)',
         loc = 'Pashhow Marshlands (S) (G-6)',
@@ -815,6 +865,7 @@ local M = {
     {
         id = 'cw_xar_blood_of_heroes',
         name = 'Blood of Heroes',
+        uid = 1136060799,
         area = 'crystal_war',
         zone = 'Xarcabard (S)',
         loc = 'Xarcabard (S) (J-9)',
@@ -834,6 +885,7 @@ local M = {
     {
         id = 'cw_zvb_bonds_of_mythril',
         name = 'Bonds of Mythril',
+        uid = 1685507821,
         area = 'crystal_war',
         zone = 'Castle Zvahl Baileys (S)',
         loc = 'Castle Zvahl Baileys (S)',
@@ -853,6 +905,7 @@ local M = {
     {
         id = 'cw_psd_old_bean',
         name = 'Her Memories: Old Bean',
+        uid = 2065871367,
         area = 'crystal_war',
         zone = "Port San d'Oria",
         loc = "Port San d'Oria (G-7), Rusty Anchor Pub",
@@ -872,6 +925,7 @@ local M = {
     {
         id = 'cw_nsd_faux_pas',
         name = 'Her Memories: The Faux Pas',
+        uid = 1432896268,
         area = 'crystal_war',
         zone = "Northern San d'Oria",
         loc = "Northern San d'Oria, Cathedral (M-7)",
@@ -891,6 +945,7 @@ local M = {
     {
         id = 'cw_sau_operation_cupid',
         name = 'Her Memories: Operation Cupid',
+        uid = 1609167832,
         area = 'crystal_war',
         zone = 'Sauromugue Champaign (S)',
         loc = 'Sauromugue Champaign (S) (E-6)',

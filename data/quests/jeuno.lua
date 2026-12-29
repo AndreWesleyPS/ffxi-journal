@@ -21,12 +21,14 @@ M.zones = {
 
     {
         name = 'Lower Jeuno',
+        uid = 1252530378,
 
         quests = {
 
             {
                 id = 'jeu_lj_path_of_the_bard',
                 name = 'Path of the Bard',
+                uid = 897341172,
                 area = 'jeuno',
                 zone = 'Lower Jeuno',
                 loc = 'Lower Jeuno (I-8)',
@@ -39,6 +41,7 @@ M.zones = {
             {
                 id = 'jeu_lj_save_my_son',
                 name = 'Save My Son',
+                uid = 1349155341,
                 area = 'jeuno',
                 zone = 'Lower Jeuno',
                 loc = 'Lower Jeuno (G-11)',
@@ -56,12 +59,14 @@ M.zones = {
 
     {
         name = 'Upper Jeuno',
+        uid = 1978742972,
 
         quests = {
 
             {
                 id = 'jeu_uj_axe_the_competition',
                 name = 'Axe the Competition',
+                uid = 2077715083,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (G-7)',
@@ -74,6 +79,7 @@ M.zones = {
             {
                 id = 'jeu_uj_chocobo_on_the_loose',
                 name = 'Chocobo on the Loose!',
+                uid = 2125710949,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (G-7)',
@@ -86,6 +92,7 @@ M.zones = {
             {
                 id = 'jeu_uj_chocobos_wounds',
                 name = "Chocobo's Wounds",
+                uid = 247852047,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (G-7)',
@@ -99,6 +106,7 @@ M.zones = {
             {
                 id = 'jeu_uj_path_of_the_beastmaster',
                 name = 'Path of the Beastmaster',
+                uid = 827984195,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (G-7)',
@@ -111,6 +119,7 @@ M.zones = {
             {
                 id = 'jeu_uj_wings_of_gold',
                 name = 'Wings of Gold',
+                uid = 2101691638,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (G-7)',
@@ -123,6 +132,7 @@ M.zones = {
             {
                 id = 'jeu_uj_scattered_into_shadow',
                 name = 'Scattered Into Shadow',
+                uid = 1153640023,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (G-7)',
@@ -136,6 +146,7 @@ M.zones = {
             {
                 id = 'jeu_uj_borghertz_calling_hands',
                 name = "Borghertz's Calling Hands",
+                uid = 1393332263,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -148,6 +159,7 @@ M.zones = {
             {
                 id = 'jeu_uj_borghertz_chasing_hands',
                 name = "Borghertz's Chasing Hands",
+                uid = 1847182389,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -155,11 +167,13 @@ M.zones = {
                 req = 'Lv.50+ RNG',
                 prereq = 'Fire and Brimstone',
                 reward = "Hunter's Bracers",
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_dragon_hands',
                 name = "Borghertz's Dragon Hands",
+                uid = 1213275600,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -167,11 +181,13 @@ M.zones = {
                 req = 'Lv.50+ DRG, Rise of Zilart required',
                 prereq = 'Chasing Quotas',
                 reward = 'Drachen Finger Gauntlets',
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_harmonious_hands',
                 name = "Borghertz's Harmonious Hands",
+                uid = 1240057633,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -184,6 +200,7 @@ M.zones = {
             {
                 id = 'jeu_uj_borghertz_healing_hands',
                 name = "Borghertz's Healing Hands",
+                uid = 1032859341,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -196,6 +213,7 @@ M.zones = {
             {
                 id = 'jeu_uj_borghertz_loyal_hands',
                 name = "Borghertz's Loyal Hands",
+                uid = 1148636909,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -208,6 +226,7 @@ M.zones = {
             {
                 id = 'jeu_uj_borghertz_lurking_hands',
                 name = "Borghertz's Lurking Hands",
+                uid = 1379942449,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -215,11 +234,13 @@ M.zones = {
                 req = "Lv.50+ NIN, Rise of Zilart required",
                 prereq = "I'll Take the Big Box",
                 reward = 'Ninja Tekko',
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_shadowy_hands',
                 name = "Borghertz's Shadowy Hands",
+                uid = 2125071201,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -227,11 +248,13 @@ M.zones = {
                 req = 'Lv.50+ DRK',
                 prereq = 'Dark Puppet',
                 reward = 'Chaos Gauntlets',
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_sneaky_hands',
                 name = "Borghertz's Sneaky Hands",
+                uid = 688734573,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -239,11 +262,13 @@ M.zones = {
                 req = 'Lv.50+ THF',
                 prereq = 'As Thick as Thieves',
                 reward = "Rogue's Armlets",
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_sorcerous_hands',
                 name = "Borghertz's Sorcerous Hands",
+                uid = 1529000455,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -251,11 +276,13 @@ M.zones = {
                 req = 'Lv.50+ BLM',
                 prereq = 'Recollections',
                 reward = "Wizard's Gloves",
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_stalwart_hands',
                 name = "Borghertz's Stalwart Hands",
+                uid = 1279138459,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -263,11 +290,13 @@ M.zones = {
                 req = 'Lv.50+ PLD, Rise of Zilart required',
                 prereq = "A Boy's Dream",
                 reward = 'Gallant Gauntlets',
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_striking_hands',
                 name = "Borghertz's Striking Hands",
+                uid = 483300895,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -275,11 +304,13 @@ M.zones = {
                 req = 'Lv.50+ MNK',
                 prereq = 'The First Meeting',
                 reward = 'Temple Gloves',
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_vermillion_hands',
                 name = "Borghertz's Vermillion Hands",
+                uid = 850444300,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -287,11 +318,13 @@ M.zones = {
                 req = 'Lv.50+ RDM',
                 prereq = 'Enveloped in Darkness',
                 reward = "Warlock's Gloves",
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_warring_hands',
                 name = "Borghertz's Warring Hands",
+                uid = 1113245324,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -299,11 +332,13 @@ M.zones = {
                 req = 'Lv.50+ WAR',
                 prereq = "The Talekeeper's Truth",
                 reward = "Fighter's Mufflers",
+                repeatable = true,
             },
 
             {
                 id = 'jeu_uj_borghertz_wild_hands',
                 name = "Borghertz's Wild Hands",
+                uid = 2035336264,
                 area = 'jeuno',
                 zone = 'Upper Jeuno',
                 loc = 'Upper Jeuno (H-8)',
@@ -311,7 +346,55 @@ M.zones = {
                 req = 'Lv.50+ BST',
                 prereq = 'Scattered Into Shadow',
                 reward = 'Beast Gloves',
+                repeatable = true,
                 no_chain_indent = true,
+            },
+
+            -- Data: BG-Wiki (Unlisted Qualities); quest log id 77 of
+            -- Jeuno from LandSandBoat (scripts/globals/quests.lua).
+            {
+                id = 'jeu_uj_unlisted_qualities',
+                name = 'Unlisted Qualities',
+                uid = 1040453545,
+                area = 'jeuno',
+                zone = 'Upper Jeuno',
+                loc = 'Upper Jeuno (G-8)',
+                npc = 'Luto Mewrilah',
+                req = 'Fame 1',
+                prereq = '',
+                reward = 'Silver Ingot',
+            },
+
+            -- Data: BG-Wiki (Girl in the Looking Glass); quest log id 78
+            -- of Jeuno from LandSandBoat. BG-Wiki lists no fame and no
+            -- reward for it.
+            {
+                id = 'jeu_uj_girl_in_the_looking_glass',
+                name = 'Girl in the Looking Glass',
+                uid = 93324243,
+                area = 'jeuno',
+                zone = 'Upper Jeuno',
+                loc = 'Upper Jeuno (G-8)',
+                npc = 'Luto Mewrilah',
+                req = '',
+                prereq = 'Unlisted Qualities',
+                reward = '',
+            },
+
+            -- Data: BG-Wiki (Mirror, Mirror); quest log id 79 of Jeuno
+            -- from LandSandBoat. The next quest, Past Reflections, is not
+            -- in the data yet.
+            {
+                id = 'jeu_uj_mirror_mirror',
+                name = 'Mirror, Mirror',
+                uid = 1072296920,
+                area = 'jeuno',
+                zone = 'Upper Jeuno',
+                loc = 'Upper Jeuno (G-8)',
+                npc = 'Luto Mewrilah',
+                req = '',
+                prereq = 'Girl in the Looking Glass',
+                reward = 'title: Destined Fellow',
             },
         },
     },
@@ -322,12 +405,14 @@ M.zones = {
 
     {
         name = 'Port Jeuno',
+        uid = 805655785,
 
         quests = {
 
             {
                 id = 'jeu_pj_circle_of_time',
                 name = 'The Circle of Time',
+                uid = 1115561928,
                 area = 'jeuno',
                 zone = 'Port Jeuno',
                 loc = 'Port Jeuno (E-6)',
@@ -335,11 +420,13 @@ M.zones = {
                 req = 'Lv.50+ BRD, Rise of Zilart required',
                 prereq = 'The Requiem',
                 reward = 'Choral Justaucorps',
+                repeatable = true,
             },
 
             {
                 id = 'jeu_pj_antique_collector',
                 name = 'The Antique Collector',
+                uid = 90328846,
                 area = 'jeuno',
                 zone = 'Port Jeuno',
                 loc = 'Port Jeuno (E-6)',
@@ -348,6 +435,24 @@ M.zones = {
                 prereq = '',
                 reward = "Map of Delkfutt's Tower",
                 items = 'Kaiser Sword',
+            },
+
+            -- Not in the quest log of the game (so it has no tracker id):
+            -- done_key_item makes logic.lua mark it completed while the
+            -- character has that key item (M.KeyQuestSync).
+            {
+                id = 'jeu_pj_airship_pass_for_kazham',
+                name = 'Airship pass for Kazham',
+                uid = 1707698039,
+                area = 'jeuno',
+                zone = 'Port Jeuno',
+                loc = 'Port Jeuno (I-7)',
+                npc = 'Guddal',
+                req = '',
+                prereq = '',
+                reward = 'Airship pass for Kazham',
+                items = 'Ghelsba Chest Key, Giddeus Chest Key, Palborough Chest Key',
+                done_key_item = 'Airship pass for Kazham',
             },
         },
     },
@@ -358,12 +463,14 @@ M.zones = {
 
     {
         name = "Ru'Lude Gardens",
+        uid = 1018213453,
 
         quests = {
 
             {
                 id = 'jeu_rg_northward',
                 name = 'Northward',
+                uid = 34153521,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (H-9)",
@@ -377,6 +484,7 @@ M.zones = {
             {
                 id = 'jeu_rg_defiant_challenge',
                 name = 'In Defiant Challenge',
+                uid = 1660811104,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (H-5)",
@@ -390,6 +498,7 @@ M.zones = {
             {
                 id = 'jeu_rg_highest_mountains',
                 name = 'Atop the Highest Mountains',
+                uid = 125940935,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (H-5)",
@@ -402,6 +511,7 @@ M.zones = {
             {
                 id = 'jeu_rg_whence_blows_wind',
                 name = 'Whence Blows the Wind',
+                uid = 591017465,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (H-5)",
@@ -414,6 +524,7 @@ M.zones = {
             {
                 id = 'jeu_rg_riding_on_clouds',
                 name = 'Riding on the Clouds',
+                uid = 1667073549,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (H-5)",
@@ -427,6 +538,7 @@ M.zones = {
             {
                 id = 'jeu_rg_shattering_stars',
                 name = 'Shattering Stars',
+                uid = 952641644,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (H-5)",
@@ -439,6 +551,7 @@ M.zones = {
             {
                 id = 'jeu_rg_beyond_the_sun',
                 name = 'Beyond the Sun',
+                uid = 1152492558,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (H-5)",
@@ -451,6 +564,7 @@ M.zones = {
             {
                 id = 'jeu_rg_storms_of_fate',
                 name = 'Storms of Fate',
+                uid = 62318975,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (walk toward the Ducal Chamber)",
@@ -463,6 +577,7 @@ M.zones = {
             {
                 id = 'jeu_rg_shadows_of_the_departed',
                 name = 'Shadows of the Departed',
+                uid = 438403791,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (walk toward the Ducal Chamber)",
@@ -475,6 +590,7 @@ M.zones = {
             {
                 id = 'jeu_rg_apocalypse_nigh',
                 name = 'Apocalypse Nigh',
+                uid = 432936718,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (walk toward the Ducal Chamber)",
@@ -482,23 +598,27 @@ M.zones = {
                 req = 'Zilart Mission 17 and Promathia Mission 8-4 required',
                 prereq = 'Shadows of the Departed',
                 reward = 'Ethereal/Hollow/Magnetic/Static Earring (choice)',
+                repeatable = true,
             },
 
             {
                 id = 'jeu_rg_ducal_hospitality',
                 name = 'Ducal Hospitality',
+                uid = 701807076,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (I-7)",
                 npc = 'Taillegeas',
-                req = 'Promathia Mission 3-2 required',
+                req = 'Promathia Mission 3-2 required, Fame 4',
                 prereq = '',
                 reward = '4,000 gil (repeatable turn-in)',
+                repeatable = true,
             },
 
             {
                 id = 'jeu_rg_empty_memories',
                 name = 'Empty Memories',
+                uid = 234144906,
                 area = 'jeuno',
                 zone = "Ru'Lude Gardens",
                 loc = "Ru'Lude Gardens (H-5)",
@@ -506,6 +626,7 @@ M.zones = {
                 req = '',
                 prereq = 'Six Recollection quests (Pain, Fear, Guilt, Suffering, Anxiety, Animosity)',
                 reward = 'Anima or weapon/accessory (repeatable trade-in)',
+                repeatable = true,
             },
         },
     },
@@ -722,6 +843,23 @@ local tracker_data = {
         area = 'jeuno',
         bit = 70,
     },
+
+    -- Upper Jeuno (LandSandBoat: xi.quest.id.jeuno.UNLISTED_QUALITIES = 77).
+    jeu_uj_unlisted_qualities = {
+        area = 'jeuno',
+        bit = 77,
+    },
+
+    -- LandSandBoat: GIRL_IN_THE_LOOKING_GLASS = 78, MIRROR_MIRROR = 79.
+    jeu_uj_girl_in_the_looking_glass = {
+        area = 'jeuno',
+        bit = 78,
+    },
+
+    jeu_uj_mirror_mirror = {
+        area = 'jeuno',
+        bit = 79,
+    },
 }
 
 -- ============================================================
@@ -760,9 +898,7 @@ local function apply_tracker_data(
                     quest.tracker_area
                     or quest.area
 
-                quest.tracker_id =
-                    quest.tracker_id
-                    or quest.id
+                -- tracker_id se deja en nil: el quest no es rastreable
 
                 quest.trackable = false
             end

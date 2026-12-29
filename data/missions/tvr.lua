@@ -82,6 +82,7 @@ M.STEPS = {
 
     [0] = {
         name = 'The Voracious Resurgence',
+        uid = 997321615,
         steps = {
             "Speak with " .. ACTOR.GUMBAH.text .. " in Bastok Mines.",
         },
@@ -89,6 +90,7 @@ M.STEPS = {
 
     [110] = {
         name = "The Gloom Phantom's Approach",
+        uid = 700517582,
         steps = {
             "Enter Zeruhn Mines from Bastok Mines.",
             "Examine " .. ACTOR.DISTURBED_DIRT.text .. " at (K-9).",
@@ -100,6 +102,7 @@ M.STEPS = {
 
     [118] = {
         name = 'The Brygid Cup',
+        uid = 1167066067,
         steps = {
             "Speak with " .. ACTOR.GUMBAH.text .. " in Bastok Mines.",
             "Travel to Bastok Markets and speak with " .. ACTOR.BRYGID.text .. " twice.",
@@ -111,6 +114,7 @@ M.STEPS = {
 
     [128] = {
         name = 'The Destiny Destroyers',
+        uid = 1969767180,
         steps = {
             "Speak with " .. ACTOR.GUMBAH.text .. " in Bastok Mines.",
             "Travel through Zeruhn Mines to Korroloka Tunnel.",
@@ -128,6 +132,7 @@ M.STEPS = {
 
     [138] = {
         name = "Kupipi's Dilemma",
+        uid = 769382785,
         steps = {
             "Speak with " .. ACTOR.KUPIPI.text .. ".",
             "Trade Red Grass Cloth to " .. ACTOR.SASSA_KOTASSA.text .. ".",
@@ -140,6 +145,7 @@ M.STEPS = {
 
     [146] = {
         name = "The Cardians' Duty",
+        uid = 2093913631,
         steps = {
             "Speak with " .. ACTOR.SHANTOTTO.text .. " and continue to " .. ACTOR.KUPIPI.text .. ".",
             "Speak with " .. ACTOR.SASSA_KOTASSA.text .. " and follow his instructions.",
@@ -151,6 +157,7 @@ M.STEPS = {
 
     [158] = {
         name = "Zhuu Buxu's Gambit",
+        uid = 615621646,
         steps = {
             "Speak with " .. ACTOR.KUPIPI.text .. " and continue to " .. ACTOR.TOSUKA_PORUKA.text .. ".",
             "Travel to Giddeus and reach the storage room on the second map.",
@@ -163,6 +170,7 @@ M.STEPS = {
 
     [168] = {
         name = 'Star Onion Fortune',
+        uid = 992129543,
         steps = {
             "Speak with " .. ACTOR.TOSUKA_PORUKA.text .. " for the next part of the doll investigation.",
             "Travel to Port Windurst and speak with Kohlo-Lakolo near the waterfront.",
@@ -173,6 +181,7 @@ M.STEPS = {
 
     [178] = {
         name = 'The Doll Whisperer',
+        uid = 1639078725,
         steps = {
             "Continue the investigation into the Magicked Doll.",
             "Travel to the required locations in Windurst and recover the information needed to identify the doll.",
@@ -187,6 +196,7 @@ M.STEPS = {
 
     [192] = {
         name = 'Dancing Prince',
+        uid = 548599155,
         steps = {
             "Speak with " .. ACTOR.HALVER.text .. " and continue the San d'Orian investigation.",
             "Follow the royal investigation concerning Excenmille.",
@@ -197,6 +207,7 @@ M.STEPS = {
 
     [202] = {
         name = "Claidie's Concern",
+        uid = 1588840037,
         steps = {
             "Speak with " .. ACTOR.HALVER.text .. " and continue the San d'Orian investigation.",
             "Approach " .. ACTOR.QUEEN_GARDEN.text .. " for the royal sequence.",
@@ -208,6 +219,7 @@ M.STEPS = {
 
     [210] = {
         name = "Curilla Unleashed",
+        uid = 62318975,
         steps = {
             "Speak with " .. ACTOR.HALVER.text .. " and obtain the Missive to Altennia.",
             "Travel to Ranguemont Pass and continue toward Bostaunieux Oubliette.",
@@ -218,6 +230,7 @@ M.STEPS = {
 
     [228] = {
         name = 'Run, Excenmille, Run!',
+        uid = 639574248,
         steps = {
             "Wait until the next Vana'diel day after Curilla Unleashed.",
             "Speak with " .. ACTOR.HALVER.text .. " to begin the mission.",
@@ -229,6 +242,7 @@ M.STEPS = {
 
     [240] = {
         name = 'Of Knights and Orcs',
+        uid = 236569653,
         steps = {
             "Zone into Fei'Yin from Beaucedine Glacier.",
             "Obtain a Doll Gizmo.",
@@ -243,6 +257,7 @@ M.STEPS = {
 
     [256] = {
         name = 'Best Served Cold',
+        uid = 969807630,
         steps = {
             "Speak with " .. ACTOR.GUMBAH.text .. " in Bastok Mines.",
             "Speak with " .. ACTOR.DRANGORD.text .. " near the entrance to Zeruhn Mines.",
@@ -257,6 +272,7 @@ M.STEPS = {
 
     [270] = {
         name = "Cornelia's Call to Action",
+        uid = 627199758,
         steps = {
             "Speak with " .. ACTOR.IRON_EATER.text .. " and enter Palborough Mines.",
             "Examine " .. ACTOR.PERVERSION_REFUGE.text .. " for the investigation cutscene.",
@@ -269,6 +285,7 @@ M.STEPS = {
 
     [286] = {
         name = 'Naja the Ambitious',
+        uid = 2125071201,
         steps = {
             "Speak with " .. ACTOR.NAJA.text .. " in Aht Urhgan Whitegate.",
             "Travel to Wajaom Woodlands.",
@@ -282,6 +299,7 @@ M.STEPS = {
 
     [298] = {
         name = 'Raubahn the Blue',
+        uid = 306200625,
         steps = {
             "Examine " .. ACTOR.IMPERIAL_WHITEGATE.text .. " at Aht Urhgan Whitegate.",
             "Travel to Caedarva Mire and reach Hediva Isle.",
@@ -299,6 +317,7 @@ M.STEPS = {
 
     [310] = {
         name = "Ghatsad's Quandary",
+        uid = 587069280,
         steps = {
             "Speak with Ghatsad in the Automaton Workshop in Aht Urhgan Whitegate.",
             "Travel to Mount Zhayolm and reach the Acid-eaten Door at (I-9).",
@@ -315,6 +334,7 @@ M.STEPS = {
 
     [326] = {
         name = 'The Revelation',
+        uid = 1650116236,
         steps = {
             "Speak with Abda-Lurabda in the Automaton Workshop in Aht Urhgan Whitegate.",
             "Enter Aydeewa Subterrane from Wajaom Woodlands (I-6).",
@@ -331,6 +351,7 @@ M.STEPS = {
 
     [338] = {
         name = "Tateeya's Worries",
+        uid = 1531029290,
         steps = {
             "Speak with Tateeya in the Automaton Workshop in Aht Urhgan Whitegate.",
             "Speak with Ghatsad.",
@@ -344,6 +365,7 @@ M.STEPS = {
 
     [352] = {
         name = 'The Seagull Phratrie',
+        uid = 771015818,
         steps = {
             "Obtain a Hamsi.",
             "Travel to Arrapago Reef and speak with the Apkallu Guide on Map 3.",
@@ -354,6 +376,7 @@ M.STEPS = {
 
     [362] = {
         name = 'The Sea Sage',
+        uid = 14943588,
         steps = {
             "Return to Arrapago Reef and speak with the Apkallu Guide on Map 3.",
             "Travel to Wajaom Woodlands and examine " .. ACTOR.LEYPOINT.text .. " at (G-8).",
@@ -368,6 +391,7 @@ M.STEPS = {
 
     [380] = {
         name = 'Sky, Moon, Incantrix',
+        uid = 1569730253,
         steps = {
             "Speak with " .. ACTOR.REIKUU.text .. " and consult " .. ACTOR.INCANTRIX.text .. ".",
             "Examine " .. ACTOR.SUSPICIOUS_OVERGROWTH.text .. " and trade three Hoptoad and one Eastern Ginger.",
@@ -377,6 +401,7 @@ M.STEPS = {
 
     [392] = {
         name = "Nii's Last Stand",
+        uid = 203859865,
         steps = {
             "Speak with " .. ACTOR.REIKUU.text .. " and continue to " .. ACTOR.INCANTRIX.text .. ".",
             "Investigate " .. ACTOR.BABBLING_BROOK.text .. ".",
@@ -389,6 +414,7 @@ M.STEPS = {
 
     [414] = {
         name = 'Dance of the Tengu',
+        uid = 1130202637,
         steps = {
             "Speak with " .. ACTOR.REIKUU.text .. ".",
             "Examine " .. ACTOR.BABBLING_BROOK.text .. " to enter the first battlefield.",
@@ -404,6 +430,7 @@ M.STEPS = {
 
     [430] = {
         name = "Raebrimm's Rebirth",
+        uid = 616769111,
         steps = {
             "Speak with " .. ACTOR.GUMBAH.text .. " in Bastok Mines.",
             "Travel to Rabao and speak with Dancing Wolf.",
@@ -417,6 +444,7 @@ M.STEPS = {
 
     [440] = {
         name = 'Uran-Mafran of the Maelstrom',
+        uid = 205396635,
         steps = {
             "Speak with Dancing Wolf in Rabao.",
             "Enter Quicksand Caves through the Altepa Gate.",
@@ -429,6 +457,7 @@ M.STEPS = {
 
     [452] = {
         name = "Koru-Moru's Hypothesis",
+        uid = 1351385861,
         steps = {
             "Speak with Koru-Moru and obtain Luminicloth, Spectral Goldenrod, and Spectral Crimson.",
             "Return to Koru-Moru and trade all three items.",
@@ -438,6 +467,7 @@ M.STEPS = {
 
     [460] = {
         name = 'Altennia Burns Bright',
+        uid = 2026383468,
         steps = {
             "Speak with " .. ACTOR.HALVER.text .. " and continue to " .. ACTOR.RAHAL.text .. ".",
             "Travel to Ifrit's Cauldron.",
@@ -452,6 +482,7 @@ M.STEPS = {
 
     [468] = {
         name = 'Maat on the Rampage',
+        uid = 1169255644,
         steps = {
             "Speak with Maat in Ru'Lude Gardens.",
             "Speak with Muckvix in Lower Jeuno.",
@@ -465,6 +496,7 @@ M.STEPS = {
 
     [484] = {
         name = 'Not Just a Pretty Face',
+        uid = 975274703,
         steps = {
             "Continue the investigation into Maat's pursuit.",
             "Travel to the required battlefield.",
@@ -474,6 +506,7 @@ M.STEPS = {
 
     [494] = {
         name = 'Delkfutt the Great',
+        uid = 812284429,
         steps = {
             "Speak with Shami in Port Jeuno.",
             "Speak with Valaineral in Southern San d'Oria (S).",
@@ -488,6 +521,7 @@ M.STEPS = {
 
     [508] = {
         name = 'Oshasha Violation',
+        uid = 715659466,
         steps = {
             "Speak with " .. ACTOR.ANDREINE.text .. " in the Celennia Memorial Library.",
             "Travel to Marjami Ravine.",
@@ -500,6 +534,7 @@ M.STEPS = {
 
     [516] = {
         name = 'Phantasmic Heroes',
+        uid = 1342526697,
         steps = {
             "Speak with Marjoirelle in Western Adoulin.",
             "Travel to Leafallia and examine " .. ACTOR.ODYSSEAN_PASSAGE.text .. ".",
@@ -512,6 +547,7 @@ M.STEPS = {
 
     [530] = {
         name = "Skokkr Undrborn's Temptation",
+        uid = 633956215,
         steps = {
             "Continue the investigation in Leafallia.",
             "Speak with the individuals involved in Skokkr Undrborn's scheme.",
@@ -522,6 +558,7 @@ M.STEPS = {
 
     [542] = {
         name = 'The Prime Weapons',
+        uid = 1072296920,
         steps = {
             "Speak with " .. ACTOR.ANDREINE.text .. " in the Celennia Memorial Library.",
             "Travel to Leafallia.",
@@ -537,6 +574,7 @@ M.STEPS = {
 
     [552] = {
         name = 'To Movalpolos!',
+        uid = 124037970,
         steps = {
             "Speak with " .. ACTOR.GUMBAH.text .. " in Bastok Mines.",
             "Travel to Oldton Movalpolos and speak with " .. ACTOR.TARNOTIK.text .. ".",
@@ -548,6 +586,7 @@ M.STEPS = {
 
     [562] = {
         name = 'Magh Bihu on the Prowl',
+        uid = 613492617,
         steps = {
             "Speak with " .. ACTOR.MANDRAGORA_WARDEN.text .. " and trade Acidic Humus.",
             "Complete the Magh Bihu event.",
@@ -558,6 +597,7 @@ M.STEPS = {
 
     [574] = {
         name = '101 Dazbogs',
+        uid = 418851211,
         steps = {
             "Obtain six Fat Worm Meat.",
             "Trade all six pieces to " .. ACTOR.HEDROV.text .. ".",
@@ -567,6 +607,7 @@ M.STEPS = {
 
     [580] = {
         name = 'Kipdrix the Faithful',
+        uid = 667159164,
         steps = {
             "Speak with " .. ACTOR.TARNOTIK.text .. " and continue to " .. ACTOR.MINE_SHAFT_2716.text .. ".",
             "Enter the battlefield and complete the required Destiny Destroyers encounter.",
@@ -575,6 +616,7 @@ M.STEPS = {
 
     [592] = {
         name = "Duke Alloces's Decision",
+        uid = 54146553,
         steps = {
             "Equip a Stage 2 Prime Weapon with a damage attribute. Instruments and shields do not qualify.",
             "Examine " .. ACTOR.HEROES_GAMBIT.text .. " in Xarcabard.",
@@ -587,6 +629,7 @@ M.STEPS = {
 
     [602] = {
         name = "Odin's Eye",
+        uid = 1736553671,
         steps = {
             "Change areas after completing the previous mission.",
             "Examine " .. ACTOR.HEROES_GAMBIT.text .. " in Xarcabard.",
@@ -603,6 +646,7 @@ M.STEPS = {
 
     [612] = {
         name = 'Moglesse Oblige',
+        uid = 571024433,
         steps = {
             "Speak with your Mog House Moogle.",
             "Travel to the Stone Circle in La Theine Plateau at (G-6).",
@@ -615,6 +659,7 @@ M.STEPS = {
 
     [624] = {
         name = 'The Voracious Beast',
+        uid = 1971082996,
         steps = {
             "Examine " .. ACTOR.HEROES_GAMBIT.text .. " in Xarcabard.",
             "Travel to Castle Zvahl Keep and examine " .. ACTOR.VALHALLAN_RIFT.text .. ".",
@@ -627,6 +672,7 @@ M.STEPS = {
 
     [642] = {
         name = 'Your Decision',
+        uid = 1088685412,
         steps = {
             "Continue through the epilogue after The Voracious Beast.",
             "Speak with Elijah after the final events to begin the remaining Prime Weapon progression.",

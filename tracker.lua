@@ -5,19 +5,12 @@ local quest_data = require('data.quests')
 
 -- Static data
 
-local missions = mission_data.MISSIONS or {}
-local quests = quest_data.QUESTS or {}
+local missions = require('expansions').FilterMissions(mission_data.MISSIONS)
+local quests = require('expansions').FilterQuests(quest_data.QUESTS)
 
-local quest_categories = {
-    'sandoria',
-    'bastok',
-    'windurst',
-    'jeuno',
-    'outlands',
-    'other',
-    'whitegate',
-    'crystal_war',
-}
+local quest_categories = { 'sandoria', 'bastok', 'windurst', 'jeuno', 'outlands', 'other', 'whitegate' }
+
+if not require('expansions').LIMITED then quest_categories[#quest_categories + 1] = 'crystal_war' end
 
 local quest_category_names = {
     sandoria = "San d'Oria",
@@ -45,10 +38,7 @@ local quest_tracker_categories = {
 }
 
 local function get_quest_category_from_tracker_area(area)
-    if area == nil then
-        return nil
-    end
-
+    if area == nil then return nil end
     return quest_tracker_categories[area] or area
 end
 
@@ -58,10 +48,7 @@ local state = {
     loaded = false,
     ready = false,
 
-    quest = {
-        current = {},
-        completed = {},
-    },
+    quest = { current = {}, completed = {} },
 
     mission = {
         current = {},
@@ -79,24 +66,14 @@ local mission_area_cache = {}
 local mission_status_cache = {}
 
 local quest_area_cache = {}
-local quest_status_cache = {}
 
 -- Dirty state
 
-local dirty = {
-    mission = false,
-    quest = false,
-}
+local dirty = { mission = false, quest = false }
 
-local revisions = {
-    mission = 0,
-    quest = 0,
-}
+local revisions = { mission = 0, quest = 0 }
 
-local last_touch = {
-    mission = 0,
-    quest = 0,
-}
+local last_touch = { mission = 0, quest = 0 }
 
 local function mark_mission_dirty()
     dirty.mission = true
@@ -124,19 +101,15 @@ end
 
 local function invalidate_quest_category(category)
     quest_area_cache[category] = nil
-    quest_status_cache[category] = nil
 end
 
 local function invalidate_quest_tracker_area(area)
     local category = get_quest_category_from_tracker_area(area)
-    if category ~= nil then
-        invalidate_quest_category(category)
-    end
+    if category ~= nil then invalidate_quest_category(category) end
 end
 
 local function invalidate_all_quest_categories()
     quest_area_cache = {}
-    quest_status_cache = {}
 end
 
 -- Story logs
@@ -170,17 +143,9 @@ local story_logs = {
     [0x0128] = { cat = 'quest', type = 'completed', area = 'mkd' },
     [0x0138] = { cat = 'quest', type = 'completed', area = 'asa' },
 
-    [0x0030] = {
-        cat = 'mission',
-        type = 'completed',
-        area = 'campaign',
-    },
+    [0x0030] = { cat = 'mission', type = 'completed', area = 'campaign' },
 
-    [0x0038] = {
-        cat = 'mission',
-        type = 'completed',
-        area = 'campaign_2',
-    },
+    [0x0038] = { cat = 'mission', type = 'completed', area = 'campaign_2' },
 }
 
 -- Data access
@@ -189,29 +154,13 @@ local function get_mission_list(area)
     return missions[area]
 end
 
-local function get_mission_data(area, id)
-    local mission_list = get_mission_list(area)
-    if mission_list == nil then
-        return nil
-    end
-
-    local numeric_id = tonumber(id)
-    if numeric_id ~= nil then
-        return mission_list[numeric_id] or mission_list[tostring(numeric_id)]
-    end
-
-    return mission_list[id]
-end
-
 local function get_quest_list(category)
     return quests[category] or {}
 end
 
 local function get_sorted_mission_ids(area)
     local cached = sorted_mission_ids_cache[area]
-    if cached ~= nil then
-        return cached
-    end
+    if cached ~= nil then return cached end
 
     local mission_list = get_mission_list(area)
     local ids = {}
@@ -219,9 +168,7 @@ local function get_sorted_mission_ids(area)
     if mission_list ~= nil then
         for id in pairs(mission_list) do
             local numeric_id = tonumber(id)
-            if numeric_id ~= nil then
-                ids[#ids + 1] = numeric_id
-            end
+            if numeric_id ~= nil then ids[#ids + 1] = numeric_id end
         end
     end
 
@@ -234,23 +181,15 @@ end
 
 local function read_u32(data, offset)
     local b1, b2, b3, b4 = data:byte(offset + 1, offset + 4)
-    if not b1 or not b2 or not b3 or not b4 then
-        return nil
-    end
-
+    if not b1 or not b2 or not b3 or not b4 then return nil end
     return b1 + b2 * 0x100 + b3 * 0x10000 + b4 * 0x1000000
 end
 
 local function read_i32(data, offset)
     local value = read_u32(data, offset)
-    if value == nil then
-        return nil
-    end
+    if value == nil then return nil end
 
-    if value >= 0x80000000 then
-        return value - 0x100000000
-    end
-
+    if value >= 0x80000000 then return value - 0x100000000 end
     return value
 end
 
@@ -263,56 +202,38 @@ local function bytes_to_set(data, offset, length)
             local bit = i % 8
             local mask = 2 ^ bit
 
-            if byte % (mask * 2) >= mask then
-                result[i + 1] = true
-            end
+            if byte % (mask * 2) >= mask then result[i + 1] = true end
         end
     end
-
     return result
 end
 
 local function numeric_to_set(value)
-    if type(value) == 'table' then
-        return value
-    end
+    if type(value) == 'table' then return value end
 
     local result = {}
 
-    if type(value) ~= 'number' then
-        return result
-    end
+    if type(value) ~= 'number' then return result end
 
     for bit_index = 0, 31 do
         local mask = 2 ^ bit_index
 
-        if value % (mask * 2) >= mask then
-            result[bit_index + 1] = true
-        end
+        if value % (mask * 2) >= mask then result[bit_index + 1] = true end
     end
-
     return result
 end
 
 -- Mission data sources
 
-local quest_backed_mission_areas = {
-    abyssea = true,
-}
+local quest_backed_mission_areas = { abyssea = true }
 
 local function get_mission_current_data(area)
-    if quest_backed_mission_areas[area] then
-        return state.quest.current[area]
-    end
-
+    if quest_backed_mission_areas[area] then return state.quest.current[area] end
     return state.mission.current[area]
 end
 
 local function get_mission_completed_data(area)
-    if quest_backed_mission_areas[area] then
-        return state.quest.completed[area]
-    end
-
+    if quest_backed_mission_areas[area] then return state.quest.completed[area] end
     return state.mission.completed[area]
 end
 
@@ -381,9 +302,7 @@ end
 
 local function parse_fffe(data)
     local value = read_i32(data, 0x04)
-    if value == nil then
-        return
-    end
+    if value == nil then return end
 
     state.mission.current.tvr = value
     state.mission.fields.tvr_has_active_mission = value >= 0
@@ -410,23 +329,15 @@ local function parse_ffff(data)
         state.mission.current.mkd = math.floor(acp_mkd_byte / 16)
     end
 
-    if asa_byte ~= nil then
-        state.mission.current.asa = asa_byte % 16
-    end
+    if asa_byte ~= nil then state.mission.current.asa = asa_byte % 16 end
 
     state.mission.current.adoulin = read_i32(data, 0x1C)
     state.mission.current.rov = read_i32(data, 0x20)
 
-    local nation_map = {
-        [0] = 'sandoria',
-        [1] = 'bastok',
-        [2] = 'windurst',
-    }
+    local nation_map = { [0] = 'sandoria', [1] = 'bastok', [2] = 'windurst' }
 
     local nation_area = nation_map[state.mission.fields.nation]
-    if nation_area then
-        state.mission.current[nation_area .. '_current_mission'] = state.mission.current.nation
-    end
+    if nation_area then state.mission.current[nation_area .. '_current_mission'] = state.mission.current.nation end
 
     invalidate_mission_area('sandoria')
     invalidate_mission_area('bastok')
@@ -455,14 +366,10 @@ local packet_parsers = {
 }
 
 local function parse_packet(e)
-    if e.id ~= 0x056 or e.data == nil or e.size < 40 then
-        return
-    end
+    if e.id ~= 0x056 or e.data == nil or e.size < 40 then return end
 
     local packet_type = read_u32(e.data, 0x24)
-    if packet_type == nil then
-        return
-    end
+    if packet_type == nil then return end
 
     local log = story_logs[packet_type]
     if log ~= nil then
@@ -476,9 +383,7 @@ local function parse_packet(e)
             else
                 invalidate_mission_area(log.area)
 
-                if log.area == 'abyssea' then
-                    invalidate_mission_area('abyssea')
-                end
+                if log.area == 'abyssea' then invalidate_mission_area('abyssea') end
             end
 
             mark_mission_dirty()
@@ -498,9 +403,7 @@ local function parse_packet(e)
     end
 
     local parser = packet_parsers[packet_type]
-    if parser ~= nil then
-        parser(e.data)
-    end
+    if parser ~= nil then parser(e.data) end
 end
 
 -- Status helpers
@@ -516,11 +419,11 @@ local linear_mission_areas = {
     assault = true,
 }
 
-local function active_means_completed(is_completed, is_current)
-    if is_completed or is_current then
-        return 'completed', false
-    end
+-- The server sends the number of the current mission of these (65535: none), not a set of bits.
+local numbered_mission_areas = { zilart = true, toau = true, wotg = true }
 
+local function active_means_completed(is_completed, is_current)
+    if is_completed or is_current then return 'completed', false end
     return 'not_started', false
 end
 
@@ -528,21 +431,29 @@ local function skip_override()
     return nil, true
 end
 
-local function nation_main_override(id, is_completed, is_current, completed_set)
+-- Rank 2-3 of each nation (The Emissary, Journey Abroad, The Three Kingdoms)
+-- is split by the server into legs 6 to 9. Finishing a leg sets that leg's
+-- completed bit, but the main mission (id 5) is only completed when the
+-- player reports back at the end, so a leg bit alone must NOT mean
+-- "completed". The next mission of the nation is id 10.
+local function nation_main_override(id, is_completed, is_current, ctx)
+    local completed_set = ctx.completed_set or {}
+    local nation_current = tonumber(ctx.nation_current)
+
+    if is_completed then return 'completed', false end
+
+    -- The player has already moved on to the next mission.
+    if completed_set[10 + 1] or (nation_current ~= nil and nation_current >= 10) then return 'completed', false end
+
+    if is_current then return 'active', false end
+
+    -- Doing one of the legs (current mission 6 to 9).
+    if nation_current ~= nil and nation_current >= 6 and nation_current <= 9 then return 'active', false end
+
+    -- A leg is done but the mission has not been reported yet.
     for _, sub_id in ipairs({ 6, 7, 8, 9 }) do
-        if completed_set[sub_id + 1] then
-            return 'completed', false
-        end
+        if completed_set[sub_id + 1] then return 'active', false end
     end
-
-    if is_completed then
-        return 'completed', false
-    end
-
-    if is_current then
-        return 'active', false
-    end
-
     return 'not_started', false
 end
 
@@ -551,7 +462,7 @@ end
 local mission_overrides = {
     sandoria = {
         [5] = function(id, is_completed, is_current, ctx)
-            return nation_main_override(id, is_completed, is_current, ctx.completed_set)
+            return nation_main_override(id, is_completed, is_current, ctx)
         end,
 
         [6] = skip_override,
@@ -562,7 +473,7 @@ local mission_overrides = {
 
     bastok = {
         [5] = function(id, is_completed, is_current, ctx)
-            return nation_main_override(id, is_completed, is_current, ctx.completed_set)
+            return nation_main_override(id, is_completed, is_current, ctx)
         end,
 
         [6] = skip_override,
@@ -573,7 +484,7 @@ local mission_overrides = {
 
     windurst = {
         [5] = function(id, is_completed, is_current, ctx)
-            return nation_main_override(id, is_completed, is_current, ctx.completed_set)
+            return nation_main_override(id, is_completed, is_current, ctx)
         end,
 
         [6] = skip_override,
@@ -586,18 +497,11 @@ local mission_overrides = {
         [2] = skip_override,
 
         [31] = function(id, is_completed, is_current, ctx)
-            if is_completed then
-                return 'completed', false
-            end
+            if is_completed then return 'completed', false end
 
-            if ctx.cop_current and ctx.cop_current >= 850 then
-                return 'completed', false
-            end
+            if ctx.cop_current and ctx.cop_current >= 850 then return 'completed', false end
 
-            if is_current then
-                return 'active', false
-            end
-
+            if is_current then return 'active', false end
             return 'not_started', false
         end,
     },
@@ -639,9 +543,7 @@ local mission_overrides = {
         end,
     },
 
-    wotg = {
-        [53] = skip_override,
-    },
+    wotg = { [53] = skip_override },
 
     acp = {
         [11] = function(id, is_completed, is_current)
@@ -692,9 +594,7 @@ local mission_overrides = {
 
 local function get_linear_active_id(area)
     local current_value = tonumber(state.mission.current[area])
-    if current_value == nil then
-        return nil, false
-    end
+    if current_value == nil then return nil, false end
 
     local no_active_flag = false
 
@@ -714,7 +614,6 @@ local function get_linear_active_id(area)
             end
         end
     end
-
     return active_id, no_active_flag
 end
 
@@ -747,7 +646,7 @@ local function build_mission_status_context(area)
 
     local current_value = get_mission_current_data(area)
 
-    if area == 'toau' or area == 'wotg' then
+    if numbered_mission_areas[area] then
         if type(current_value) == 'number' then
             context.current_set = nil
         else
@@ -765,18 +664,11 @@ end
 
 local function get_campaign_completed(id, context)
     local numeric_id = tonumber(id)
-    if numeric_id == nil then
-        return false
-    end
+    if numeric_id == nil then return false end
 
-    if numeric_id >= 256 then
-        return context.current_set[(numeric_id - 256) + 1] == true
-    end
+    if numeric_id >= 256 then return context.current_set[(numeric_id - 256) + 1] == true end
 
-    if numeric_id >= 1 then
-        return context.completed_set[numeric_id + 1] == true
-    end
-
+    if numeric_id >= 1 then return context.completed_set[numeric_id + 1] == true end
     return false
 end
 
@@ -784,9 +676,7 @@ end
 
 local function get_mission_status_from_context(area, id, context)
     local numeric_id = tonumber(id)
-    if numeric_id == nil then
-        return 'not_started'
-    end
+    if numeric_id == nil then return 'not_started' end
 
     local area_overrides = mission_overrides[area]
 
@@ -797,14 +687,10 @@ local function get_mission_status_from_context(area, id, context)
         if context.active_id ~= nil then
             is_completed = numeric_id < context.active_id
 
-            if not context.no_active then
-                is_current = numeric_id == context.active_id
-            end
+            if not context.no_active then is_current = numeric_id == context.active_id end
         end
 
-        if context.completed_set[numeric_id + 1] then
-            is_completed = true
-        end
+        if context.completed_set[numeric_id + 1] then is_completed = true end
 
         local override = area_overrides and area_overrides[numeric_id]
 
@@ -813,43 +699,28 @@ local function get_mission_status_from_context(area, id, context)
                 numeric_id,
                 is_completed,
                 is_current,
-                {
-                    completed_set = context.completed_set,
-                    cop_current = context.cop_current,
-                }
+                { completed_set = context.completed_set, cop_current = context.cop_current }
             )
 
-            if skip then
-                return 'hidden'
-            end
+            if skip then return 'hidden' end
 
-            if status_override ~= nil then
-                return status_override
-            end
+            if status_override ~= nil then return status_override end
         end
 
-        if is_completed then
-            return 'completed'
-        end
+        if is_completed then return 'completed' end
 
-        if is_current then
-            return 'active'
-        end
-
+        if is_current then return 'active' end
         return 'not_started'
     end
 
     if area == 'campaign' then
-        if get_campaign_completed(numeric_id, context) then
-            return 'completed'
-        end
-
+        if get_campaign_completed(numeric_id, context) then return 'completed' end
         return 'not_started'
     end
 
     local is_current = false
 
-    if area == 'toau' or area == 'wotg' then
+    if numbered_mission_areas[area] then
         if context.current_set == nil then
             is_current = tonumber(state.mission.current[area]) == numeric_id
         else
@@ -859,43 +730,27 @@ local function get_mission_status_from_context(area, id, context)
         is_current = context.current_set[numeric_id + 1] == true
     end
 
-    if context.nation_current ~= nil
-        and tonumber(context.nation_current) == numeric_id then
-        is_current = true
-    end
+    if context.nation_current ~= nil and tonumber(context.nation_current) == numeric_id then is_current = true end
 
     local is_completed = context.completed_set[numeric_id + 1] == true
     local override = area_overrides and area_overrides[numeric_id]
 
     if override ~= nil then
-        local status_override, skip = override(
-            numeric_id,
-            is_completed,
-            is_current,
-            {
-                completed_set = context.completed_set,
-                current_set = context.current_set,
-                cop_current = context.cop_current,
-            }
-        )
+        local status_override, skip = override(numeric_id, is_completed, is_current, {
+            completed_set = context.completed_set,
+            current_set = context.current_set,
+            cop_current = context.cop_current,
+            nation_current = context.nation_current,
+        })
 
-        if skip then
-            return 'hidden'
-        end
+        if skip then return 'hidden' end
 
-        if status_override ~= nil then
-            return status_override
-        end
+        if status_override ~= nil then return status_override end
     end
 
-    if is_completed then
-        return 'completed'
-    end
+    if is_completed then return 'completed' end
 
-    if is_current then
-        return 'active'
-    end
-
+    if is_current then return 'active' end
     return 'not_started'
 end
 
@@ -903,9 +758,7 @@ end
 
 local function build_mission_area_cache(area)
     local cached = mission_area_cache[area]
-    if cached ~= nil then
-        return cached
-    end
+    if cached ~= nil then return cached end
 
     local mission_list = get_mission_list(area)
 
@@ -925,19 +778,23 @@ local function build_mission_area_cache(area)
         if numeric_id ~= nil then
             local name
             local steps
+            local rank
+            local number
+            local reward
+            local mission_type
 
             if type(data) == 'table' then
                 name = data.name
                 steps = data.steps
+                rank = data.rank
+                number = data.number
+                reward = data.reward
+                mission_type = data.mission_type
             else
                 name = data
             end
 
-            local status = get_mission_status_from_context(
-                area,
-                numeric_id,
-                context
-            )
+            local status = get_mission_status_from_context(area, numeric_id, context)
 
             status_map[numeric_id] = status
 
@@ -947,6 +804,10 @@ local function build_mission_area_cache(area)
                     area = area,
                     name = name,
                     steps = steps,
+                    rank = rank,
+                    number = number,
+                    reward = reward,
+                    mission_type = mission_type,
                     status = status,
                 }
             end
@@ -959,7 +820,6 @@ local function build_mission_area_cache(area)
 
     mission_area_cache[area] = result
     mission_status_cache[area] = status_map
-
     return result
 end
 
@@ -967,22 +827,17 @@ end
 
 local function build_quest_area_cache(category)
     local cached = quest_area_cache[category]
-    if cached ~= nil then
-        return cached
-    end
+    if cached ~= nil then return cached end
 
     local quest_list = get_quest_list(category)
     local result = {}
-    local status_map = {}
 
     for _, quest in ipairs(quest_list) do
         local tracker_area = quest.tracker_area
         local tracker_id = quest.tracker_id
         local status = 'not_started'
 
-        if quest.trackable ~= false
-            and tracker_area ~= nil
-            and tracker_id ~= nil then
+        if quest.trackable ~= false and tracker_area ~= nil and tracker_id ~= nil then
             status = M.GetQuestStatus(tracker_area, tracker_id)
         end
 
@@ -995,15 +850,9 @@ local function build_quest_area_cache(category)
         object.category = quest.category or category
         object.status = status
         result[#result + 1] = object
-
-        if tracker_id ~= nil then
-            status_map[tostring(tracker_id)] = status
-        end
     end
 
     quest_area_cache[category] = result
-    quest_status_cache[category] = status_map
-
     return result
 end
 
@@ -1011,27 +860,17 @@ end
 
 function M.GetMissionStatus(area, id)
     local numeric_id = tonumber(id)
-    if numeric_id == nil then
-        return nil
-    end
+    if numeric_id == nil then return nil end
 
     local mission_list = get_mission_list(area)
-    if mission_list == nil then
-        return nil
-    end
+    if mission_list == nil then return nil end
 
-    if mission_list[numeric_id] == nil
-        and mission_list[tostring(numeric_id)] == nil then
-        return nil
-    end
+    if mission_list[numeric_id] == nil and mission_list[tostring(numeric_id)] == nil then return nil end
 
     build_mission_area_cache(area)
 
     local status_map = mission_status_cache[area]
-    if status_map == nil then
-        return nil
-    end
-
+    if status_map == nil then return nil end
     return status_map[numeric_id]
 end
 
@@ -1039,37 +878,18 @@ end
 
 function M.GetQuestStatus(area, id)
     local numeric_id = tonumber(id)
-    if numeric_id == nil then
-        return 'not_started'
-    end
+    if numeric_id == nil then return 'not_started' end
 
     local completed = numeric_to_set(state.quest.completed[area])
     local current = numeric_to_set(state.quest.current[area])
 
-    if completed[numeric_id + 1] then
-        return 'completed'
-    end
+    if completed[numeric_id + 1] then return 'completed' end
 
-    if current[numeric_id + 1] then
-        return 'active'
-    end
-
+    if current[numeric_id + 1] then return 'active' end
     return 'not_started'
 end
 
 -- Quest API
-
-function M.GetQuest(category, id)
-    local target_id = tostring(id)
-
-    for _, quest in ipairs(build_quest_area_cache(category)) do
-        if tostring(quest.id) == target_id then
-            return quest
-        end
-    end
-
-    return nil
-end
 
 function M.GetQuestArea(category)
     return build_quest_area_cache(category)
@@ -1083,7 +903,6 @@ function M.GetQuestList()
             result[#result + 1] = quest
         end
     end
-
     return result
 end
 
@@ -1096,24 +915,6 @@ function M.GetQuestCategoryNames()
 end
 
 -- Mission API
-
-function M.GetMission(area, id)
-    local data = get_mission_data(area, id)
-
-    if data == nil then
-        return nil
-    end
-
-    local numeric_id = tonumber(id)
-
-    return {
-        id = numeric_id or id,
-        area = area,
-        name = type(data) == 'table' and data.name or data,
-        steps = type(data) == 'table' and data.steps or nil,
-        status = M.GetMissionStatus(area, numeric_id or id),
-    }
-end
 
 function M.GetMissionArea(area)
     return build_mission_area_cache(area)
@@ -1128,10 +929,6 @@ function M.GetMissionAreas()
 
     table.sort(result)
     return result
-end
-
-function M.GetQuestAreas()
-    return quest_categories
 end
 
 -- State API
@@ -1160,14 +957,6 @@ function M.ClearQuestDirty()
     dirty.quest = false
 end
 
-function M.GetMissionRevision()
-    return revisions.mission
-end
-
-function M.GetQuestRevision()
-    return revisions.quest
-end
-
 function M.GetMissionLastTouch()
     return last_touch.mission
 end
@@ -1180,15 +969,144 @@ function M.GetState()
     return state
 end
 
--- Initialize
+-- The last state the server sent -----------------------------------------------
 
-function M.Initialize()
-    if initialized then
-        return
+-- The server sends the quest and mission logs when the player enters a zone
+-- and only the changed part after that, so after a reload of the addon the
+-- state would be empty until the next zone. It is kept in the settings (see
+-- logic.lua) as the last known state and replaced by the real one as soon as
+-- the server sends it.
+
+local function set_to_list(set)
+    local list = {}
+
+    for index, value in pairs(set) do
+        if value == true and type(index) == 'number' then list[#list + 1] = index end
     end
 
+    table.sort(list)
+    return list
+end
+
+local function list_to_set(list)
+    local set = {}
+
+    if type(list) ~= 'table' then return set end
+
+    for _, index in ipairs(list) do
+        index = tonumber(index)
+
+        if index ~= nil and index >= 1 and index <= 4096 and index == math.floor(index) then set[index] = true end
+    end
+    return set
+end
+
+-- The state to keep, or nil while nothing has been read.
+function M.Serialize()
+    if not state.loaded then return nil end
+
+    local out = {
+        quest = { current = {}, completed = {} },
+        mission = { current = {}, completed = {}, fields = {} },
+    }
+
+    for _, kind in ipairs({ 'current', 'completed' }) do
+        for area, set in pairs(state.quest[kind]) do
+            if type(set) == 'table' then out.quest[kind][area] = set_to_list(set) end
+        end
+    end
+
+    for area, set in pairs(state.mission.completed) do
+        if type(set) == 'table' then out.mission.completed[area] = set_to_list(set) end
+    end
+
+    for key, value in pairs(state.mission.current) do
+        if type(value) == 'number' then out.mission.current[key] = value end
+    end
+
+    for key, value in pairs(state.mission.fields) do
+        if type(value) == 'number' or type(value) == 'boolean' then out.mission.fields[key] = value end
+    end
+    return out
+end
+
+-- Takes back what Serialize returned. Does nothing when the server has
+-- already sent something. Returns true when the state was restored.
+function M.Restore(saved)
+    if state.loaded or type(saved) ~= 'table' then return false end
+
+    local quest = type(saved.quest) == 'table' and saved.quest or {}
+    local mission = type(saved.mission) == 'table' and saved.mission or {}
+    local restored = false
+
+    for _, kind in ipairs({ 'current', 'completed' }) do
+        if type(quest[kind]) == 'table' then
+            for area, list in pairs(quest[kind]) do
+                if type(area) == 'string' and type(list) == 'table' then
+                    state.quest[kind][area] = list_to_set(list)
+                    restored = true
+                end
+            end
+        end
+    end
+
+    if type(mission.completed) == 'table' then
+        for area, list in pairs(mission.completed) do
+            if type(area) == 'string' and type(list) == 'table' then
+                state.mission.completed[area] = list_to_set(list)
+                restored = true
+            end
+        end
+    end
+
+    if type(mission.current) == 'table' then
+        for key, value in pairs(mission.current) do
+            if type(key) == 'string' and type(value) == 'number' then
+                state.mission.current[key] = value
+                restored = true
+            end
+        end
+    end
+
+    if type(mission.fields) == 'table' then
+        for key, value in pairs(mission.fields) do
+            if type(key) == 'string' and (type(value) == 'number' or type(value) == 'boolean') then
+                state.mission.fields[key] = value
+                restored = true
+            end
+        end
+    end
+
+    if not restored then return false end
+
+    invalidate_all_mission_areas()
+    invalidate_all_quest_categories()
+    mark_mission_dirty()
+    mark_quest_dirty()
+    mark_loaded()
+    return true
+end
+
+-- Initialize
+
+-- Un paquete inesperado no debe tumbar el addon: se captura el error
+-- y se avisa una sola vez en el chat.
+local parse_error_reported = false
+
+local function safe_parse_packet(e)
+    local ok, err = pcall(parse_packet, e)
+
+    if not ok and not parse_error_reported then
+        parse_error_reported = true
+        print('[Journal] Error leyendo paquete 0x056: ' .. tostring(err))
+    end
+end
+
+function M.Initialize()
+    if initialized then return end
+
     initialized = true
-    ashita.events.register('packet_in', 'mission_tracker_packet_in', parse_packet)
+    ashita.events.register('packet_in', 'mission_tracker_packet_in', safe_parse_packet)
 end
 
 return M

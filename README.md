@@ -1,23 +1,123 @@
+<div align="center">
+
 # FFXI Journal
 
-FFXI Journal is an Ashita addon for **Final Fantasy XI** focused on providing a unified in-game journal for missions and quests.
+**Every mission and quest of Final Fantasy XI in one window, in the style of the game and made for a controller.**
 
-It includes mission and quest progression tracking, organized quest categories, objective lists, detailed quest information, Mission and Quest Logs, and controller/keyboard navigation.
+![Version](https://img.shields.io/badge/version-1.0.0-c9a24b)
+![Ashita v4](https://img.shields.io/badge/Ashita-v4-2b2560)
+![License](https://img.shields.io/badge/license-GPL--3.0-2b2560)
+![Languages](https://img.shields.io/badge/languages-English%20%7C%20Spanish-2b2560)
+
+<img src="docs/screenshots/missions.png" alt="The Journal with a mission open: list, cover, reward and objectives" width="820">
+
+[Install](#install) · [What is new](#what-is-new-in-100) · [Features](#features) · [Controller](#controller) · [Credits](#credits) · [Forks](#forks-keep-the-credits)
+
+</div>
+
+## What is new in 1.0.0
+
+This version joins the original Journal with the work of the extended version by Kxteel, and adds:
+
+- **FFXI theme:** windows, colors and frames in the style of the game's own menus.
+- **Covers and banners:** each mission shows its cover, and each expansion its banner or its name, always in the same space.
+- **Everything with the controller:** every window can be opened, used and closed without a mouse. A strip shows what each button does.
+- **Scroll with the right stick** in the objectives and in every window.
+- **Cleaner windows:** they open centered over the Journal, solid, with a title bar.
+- **Minimap and world map** (only on XI on Anything): `/minimapa` sets up the round map, and `/mapa` or **Select** opens Vana'diel, its regions and zones, with the missions and quests of each one. The right stick is the cursor.
+- **Show on map:** opens the map at the place of the step you are on.
+- **No spoilers:** a mission or quest shows only the steps done and the current one. An option in the settings shows them all.
+- **Steps that advance by themselves** when you talk, trade, defeat, find or travel as the step asks.
+- **Expansions setting:** show every expansion, or only up to Treasures of Aht Urhgan.
+- **Quit** in the menu: log out or leave the game from the Journal.
+- **Fixed:** Rise of the Zilart no longer shows all its missions as active.
+- **One list of people:** names, colors and places are all in `data/actors.lua`, so the compass, the minimap and the map agree, also for those who live in several zones or eras.
+- **Lighter code:** about 8,000 lines less, with unused code removed.
+
+## Features
+
+| | |
+|---|---|
+| **Missions and quests** | By questline and region, with status, requirements, reward and a checklist of objectives |
+| **Tracker** | Pin missions and quests and see your current step on the screen |
+| **Compass** | Points to the NPC of the current step, and shows the route between zones |
+| **Alerts** | New and completed quests, and quests that start near you |
+| **Characters** | Fame, artifact armor, achievements and camps for your level |
+| **Vana'dex** (beta) | Monsters, where they live, what they drop and a 3D view |
+| **Item catalog** (beta) | Search any item and see its details |
+| **Notes and search** | Your own notes, favorites, and a search by name, NPC, zone or reward |
+| **Three themes** | FFXI, Original and Legacy |
+
+<details>
+<summary><b>Who made what</b></summary>
+
+- **AndreWesleyPS:** the original addon, with the journal, mission and quest lists, covers, tracker and controller navigation, and everything in [What is new](#what-is-new-in-100).
+- **Kxteel:** home page, compass, alerts, arrows over the NPCs, fame, notes, camps, artifact armor, achievements, Vana'dex, item catalog, chat, Legacy theme and Spanish texts. See [its changelog](docs/CHANGELOG-Kxteel.md).
+
+</details>
+
+## Install
+
+1. Download this repository (**Code > Download ZIP**) and unzip it.
+2. Put the folder in the `addons` folder of Ashita, with the name `journal`.
+3. In the game, type `/addon load journal`.
+4. Change zones once, so that the game sends your missions and quests.
+
+Open it with **Start** or `/journal`. `/journal help` lists all the commands.
+
+> [!NOTE]
+> If you already have another version of the Journal, remove its folder first. Only one can be loaded.
+
+## Controller
+
+| Button | In the list | In the other windows |
+|---|---|---|
+| **Start** | Opens and closes the Journal | Closes everything |
+| **D-pad** | Mission or quest / region | Moves the cursor |
+| **Right stick** | Scrolls the objectives | Scrolls the text |
+| **Cross (A)** | Opens | Selects |
+| **Circle (B)** | Closes | Goes back |
+| **Square (X)** | Pins to the Tracker | |
+| **Triangle (Y)** | Menu | Menu |
+| **L1 / R1** | Switches between Missions and Quests | One page up or down |
+
+> [!IMPORTANT]
+> While the addon is loaded, Start opens the Journal and not the game's logout menu. Use **Quit**, in the Triangle menu.
+
+## Good to know
+
+- The chat uses a public IRC network. It is off until you press Connect, and nothing in it is encrypted.
+- Some fonts are not included because of their licenses. The addon uses others in their place.
+- Monster and drop data come from LandSandBoat and may differ from your server.
 
 ## Credits
 
-**Mission / XiQlog — Lexia**
-Used as references for mission organization, quest organization, logging concepts, and presentation.
+| | |
+|---|---|
+| **[AndreWesleyPS](https://github.com/AndreWesleyPS)** | Original addon and design, and this version |
+| **[Kxteel](https://github.com/Kxteel/ffxi-journal)** | Extended version 0.4.7, which this one is built on |
+| **[vekien](https://github.com/vekien/xi-model-viewer)** | xi-model-viewer, the base of the 3D view (GPL-3.0) |
+| **[LandSandBoat](https://github.com/LandSandBoat/server)** | NPC, zone, monster and item data (GPL-3.0) |
+| **Lexia** | Mission and XiQlog, references for the organization of missions and quests |
+| **[Jintawk](https://github.com/jintawk/ffxi-chronicle)** | Chronicle, reference for the tracker |
+| **BG-Wiki** and the **Phoenix Wiki** | Reference for missions, quests and guides |
 
-**Chronicle — Jintawk**
-Used as a reference for mission and quest tracking, progression state handling, and tracker architecture.
-https://github.com/jintawk/ffxi-chronicle
+Fonts and the full list of licenses are in [NOTICE.md](NOTICE.md). AI tools were used during development.
 
-**BG-Wiki**
-Used as a factual reference for FFXI missions, quests, NPCs, items, locations, requirements, objectives, and related gameplay information.
+## Forks: keep the credits
 
-FFXI Journal is an independent project and is not affiliated with Square Enix.
+Forks are welcome, and you may add your own name. In return, **every fork, copy or modified version must keep the credits**:
 
-## Status
+- the credits at the bottom of the Settings window;
+- [NOTICE.md](NOTICE.md), [LICENSE](LICENSE) and the notices in `journal.lua`.
 
-**Alpha** — the addon is actively being developed and tested.
+> [!WARNING]
+> Removing, hiding or replacing the credits breaks the license, and with it the right to share the addon. The author of the copy will be asked to restore them. If that does not happen, **its removal will be requested from GitHub with a DMCA notice**.
+
+The full terms are in [NOTICE.md](NOTICE.md#attribution-that-must-be-kept-forks-and-copies).
+
+## License
+
+[GNU GPL v3](LICENSE), with the attribution term of [NOTICE.md](NOTICE.md). The first versions of the original addon were published under the [MIT license](LICENSES/MIT-AndreWesleyPS.txt).
+
+<sub>FINAL FANTASY XI and its images belong to Square Enix. This is an independent fan project, not affiliated with Square Enix.</sub>

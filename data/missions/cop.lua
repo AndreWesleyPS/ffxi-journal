@@ -96,16 +96,24 @@ M.STEPS = {
 
     ['1-1'] = {
         name = "The Rites of Life",
+        uid = 2086704490,
+        number = "1-1",
+        mission_type = "Cutscene",
+        reward = "Key Item: Mysterious amulet",
         steps = {
-            "Enter Lower Delkfutt's Tower in Qufim Island.",
-            "Travel to Upper Jeuno.",
-            "Speak with " .. ACTOR.MONBERAUX.text .. " in the Infirmary at (G-10).",
+            "Enter Lower Delkfutt's Tower from Qufim Island for a cutscene. If you postponed the start, use the Tales' Beginning book at (H-10).",
+            "Zone into Upper Jeuno for another cutscene.",
+            "Speak with " .. ACTOR.MONBERAUX.text .. " in the Infirmary for the final cutscenes.",
             "Receive the Mysterious Amulet.",
         },
     },
 
     ['1-2'] = {
         name = "Below the Arks",
+        uid = 1729653307,
+        number = "1-2",
+        mission_type = "Dungeon/BCNM",
+        reward = "Access to Promyvions",
         steps = {
             "Travel to Ru'Lude Gardens and speak with " .. ACTOR.PHERIMOCIEL.text .. " at (G-6) in the Grand Duke's Palace.",
             "Visit the three Halls of Transference and enter Promyvion-Dem, Promyvion-Mea, and Promyvion-Holla in any order.",
@@ -117,6 +125,10 @@ M.STEPS = {
 
     ['1-3'] = {
         name = "The Mothercrystals",
+        uid = 415770732,
+        number = "1-3",
+        mission_type = "Dungeon/BCNM",
+        reward = "Key Items: Light of Dem, Light of Holla, Light of Mea; access to the Tavnazian Archipelago",
         steps = {
             "Examine a Shattered Telepoint at one of the three Crags.",
             "At La Theine Plateau, examine " .. ACTOR.CRAG_HOLLA.text .. ".",
@@ -137,6 +149,10 @@ M.STEPS = {
 
     ['2-1'] = {
         name = "An Invitation West",
+        uid = 856461351,
+        number = "2-1",
+        mission_type = "Cutscene",
+        reward = "Key Item: Mysterious amulet",
         steps = {
             "Travel to Lufaise Meadows.",
             "Head toward the west side of the zone around (K-9).",
@@ -147,6 +163,10 @@ M.STEPS = {
 
     ['2-2'] = {
         name = "The Lost City",
+        uid = 1188204240,
+        number = "2-2",
+        mission_type = "Cutscene",
+        reward = "Access to Phomiuna Aqueducts",
         steps = {
             "Travel to the top floor of Tavnazian Safehold.",
             "Examine " .. ACTOR.TAVNAZIAN_WALNUT_DOOR_K9.text .. ".",
@@ -157,6 +177,9 @@ M.STEPS = {
 
     ['2-3'] = {
         name = "Distant Beliefs",
+        uid = 1644766257,
+        number = "2-3",
+        mission_type = "Cutscene/Fight",
         steps = {
             "Enter the Phomiuna Aqueducts through " .. ACTOR.SEWER_ENTRANCE.text .. " in Tavnazian Safehold.",
             "Use Sneak and Invisible while traveling through the aqueducts.",
@@ -177,6 +200,10 @@ M.STEPS = {
 
     ['2-4'] = {
         name = "An Eternal Melody",
+        uid = 418980967,
+        number = "2-4",
+        mission_type = "Cutscene",
+        reward = "Key Item: Mysterious amulet; access to Riverne - Site #A01",
         steps = {
             "Travel to the top floor of Tavnazian Safehold.",
             "Examine " .. ACTOR.TAVNAZIAN_WALNUT_DOOR_K7.text .. " at (K-7).",
@@ -189,6 +216,10 @@ M.STEPS = {
 
     ['2-5'] = {
         name = "Ancient Vows",
+        uid = 715659466,
+        number = "2-5",
+        mission_type = "Dungeon/BCNM",
+        reward = "1,000 Experience/Limit Points",
         steps = {
             "Head to the Dilapidated Gate in Misareaux Coast at (F-7).",
             "Examine " .. ACTOR.DILAPIDATED_GATE.text .. ".",
@@ -210,6 +241,9 @@ M.STEPS = {
 
     ['3-1'] = {
         name = "The Call of the Wyrmking",
+        uid = 236569653,
+        number = "3-1",
+        mission_type = "Cutscene",
         steps = {
             "Travel to Port Bastok.",
             "Approach " .. ACTOR.AIRSHIP_DEPARTURES.text .. ".",
@@ -219,6 +253,9 @@ M.STEPS = {
 
     ['3-2'] = {
         name = "A Vessel Without a Captain",
+        uid = 1240057633,
+        number = "3-2",
+        mission_type = "Cutscene",
         steps = {
             "Travel to Lower Jeuno.",
             "Enter Neptune's Spire and examine " .. ACTOR.NEPTUNES_SPIRE_TENSHODO_DOOR.text .. ".",
@@ -229,6 +266,9 @@ M.STEPS = {
 
     ['3-3'] = {
         name = "The Road Forks",
+        uid = 368130236,
+        number = "3-3",
+        mission_type = "Cutscene/Quest/Fight",
         steps = {
             "Speak with " .. ACTOR.CID.text .. " in Bastok Metalworks and complete the San d'Oria and Windurst paths in either order.",
 
@@ -249,6 +289,9 @@ M.STEPS = {
 
     ['3-4'] = {
         name = "Tending Aged Wounds",
+        uid = 662610121,
+        number = "3-4",
+        mission_type = "Cutscene",
         steps = {
             "Travel to Lower Jeuno.",
             "Enter Neptune's Spire and examine " .. ACTOR.NEPTUNES_SPIRE_TENSHODO_DOOR.text .. ".",
@@ -257,6 +300,10 @@ M.STEPS = {
 
     ['3-5'] = {
         name = "Darkness Named",
+        uid = 1557042719,
+        number = "3-5",
+        mission_type = "Dungeon/BCNM",
+        reward = "Key Item: Pso'Xja pass; Waking Dreams access; access to Dreamworld Dynamis areas",
         steps = {
             "Travel to Upper Jeuno and speak with " .. ACTOR.MONBERAUX.text .. " in the Infirmary at (G-10).",
             "Travel to Lower Jeuno and speak with " .. ACTOR.GHEBI_DAMOMOHE.text .. " inside Neptune's Spire.",
@@ -281,6 +328,10 @@ M.STEPS = {
 
     ['4-1'] = {
         name = "Sheltering Doubt",
+        uid = 1204030076,
+        number = "4-1",
+        mission_type = "Cutscene",
+        reward = "Access to Riverne - Site B01",
         steps = {
             "Travel to Tavnazian Safehold.",
             "Speak with " .. ACTOR.DESPACHIAIRE.text .. ".",
@@ -291,6 +342,10 @@ M.STEPS = {
 
     ['4-2'] = {
         name = "The Savage",
+        uid = 1279138459,
+        number = "4-2",
+        mission_type = "Dungeon/BCNM",
+        reward = "Access to Sacrarium",
         steps = {
             "Travel to Misareaux Coast.",
             "Examine the " .. ACTOR.SPATIAL_DISPLACEMENT.text .. " around (D-6).",
@@ -307,6 +362,9 @@ M.STEPS = {
 
     ['4-3'] = {
         name = "The Secrets of Worship",
+        uid = 151863661,
+        number = "4-3",
+        mission_type = "Dungeon/Fight",
         steps = {
             "Speak with " .. ACTOR.JUSTINIUS.text .. " in Tavnazian Safehold.",
             "Examine " .. ACTOR.TAVNAZIAN_WALNUT_DOOR_K7.text .. ".",
@@ -331,6 +389,9 @@ M.STEPS = {
 
     ['4-4'] = {
         name = "Slanderous Utterings",
+        uid = 1736553671,
+        number = "4-4",
+        mission_type = "Cutscene",
         steps = {
             "Travel to Tavnazian Safehold and speak with " .. ACTOR.DESPACHIAIRE.text .. ".",
             "Proceed to Sealion's Den.",
@@ -344,6 +405,10 @@ M.STEPS = {
 
     ['5-1'] = {
         name = "The Enduring Tumult of War",
+        uid = 576374412,
+        number = "5-1",
+        mission_type = "Cutscene/Fight",
+        reward = "Access to Promyvion - Vahzl",
         steps = {
             "Travel to Port Bastok.",
             "Speak with " .. ACTOR.CID.text .. " in Metalworks.",
@@ -359,6 +424,10 @@ M.STEPS = {
 
     ['5-2'] = {
         name = "Desires of Emptiness",
+        uid = 1364855107,
+        number = "5-2",
+        mission_type = "Dungeon/Fight/BCNM",
+        reward = "Key Item: Light of Vahzl",
         steps = {
             "Enter Promyvion-Vahzl.",
             "Progress through the Memory Receptacles and Memory Streams.",
@@ -385,6 +454,9 @@ M.STEPS = {
 
     ['5-3'] = {
         name = "Three Paths",
+        uid = 2106601165,
+        number = "5-3",
+        mission_type = "Louverance's Path: Cutscene/BCNM; Tenzen's Path: Cutscene/Fight; Ulmia's Path: Cutscene/BCNM",
         steps = {
             "Travel to Bastok Metalworks and speak with " .. ACTOR.CID.text .. ". Complete the three paths in any order.",
 
@@ -415,6 +487,9 @@ M.STEPS = {
 
     ['6-1'] = {
         name = "For Whom the Verse Is Sung",
+        uid = 1150363529,
+        number = "6-1",
+        mission_type = "Cutscene",
         steps = {
             "Travel to Ru'Lude Gardens.",
             "Speak with " .. ACTOR.PHERIMOCIEL.text .. " at (G-6).",
@@ -425,6 +500,9 @@ M.STEPS = {
 
     ['6-2'] = {
         name = "A Place to Return",
+        uid = 1127888377,
+        number = "6-2",
+        mission_type = "Fight",
         steps = {
             "Travel to Ru'Lude Gardens.",
             "Approach the " .. ACTOR.PALACE.text .. ".",
@@ -438,6 +516,9 @@ M.STEPS = {
 
     ['6-3'] = {
         name = "More Questions Than Answers",
+        uid = 2114195369,
+        number = "6-3",
+        mission_type = "Cutscene",
         steps = {
             "Travel to Ru'Lude Gardens.",
             "Speak with " .. ACTOR.PHERIMOCIEL.text .. " at (G-6).",
@@ -449,6 +530,10 @@ M.STEPS = {
 
     ['6-4'] = {
         name = "One to Be Feared",
+        uid = 164936164,
+        number = "6-4",
+        mission_type = "BCNM",
+        reward = "Ducal Guard's Ring",
         steps = {
             "Travel to Bastok Metalworks and speak with " .. ACTOR.CID.text .. ".",
             "Travel to Tavnazian Safehold and enter Sealion's Den.",
@@ -467,6 +552,9 @@ M.STEPS = {
 
     ['7-1'] = {
         name = "Chains and Bonds",
+        uid = 1644542963,
+        number = "7-1",
+        mission_type = "Cutscene",
         steps = {
             "Travel to Tavnazian Safehold.",
             "Complete the three objectives in any order.",
@@ -479,6 +567,9 @@ M.STEPS = {
 
     ['7-2'] = {
         name = "Flames in the Darkness",
+        uid = 11728243,
+        number = "7-2",
+        mission_type = "Cutscene",
         steps = {
             "Travel to Misareaux Coast.",
             "Examine " .. ACTOR.DILAPIDATED_GATE.text .. " around (F-7).",
@@ -492,6 +583,9 @@ M.STEPS = {
 
     ['7-3'] = {
         name = "Fire in the Eyes of Men",
+        uid = 1051329377,
+        number = "7-3",
+        mission_type = "Cutscene",
         steps = {
             "Travel to Oldton or Newton Movalpolos.",
             "Examine " .. ACTOR.MINE_SHAFT_2716.text .. ".",
@@ -503,6 +597,9 @@ M.STEPS = {
 
     ['7-4'] = {
         name = "Calm Before the Storm",
+        uid = 455258631,
+        number = "7-4",
+        mission_type = "Cutscene/Fight",
         steps = {
             "Travel to Bastok Metalworks and speak with " .. ACTOR.CID.text .. ".",
             "Complete the three battles in any order.",
@@ -523,6 +620,10 @@ M.STEPS = {
 
     ['7-5'] = {
         name = "The Warrior's Path",
+        uid = 1379942449,
+        number = "7-5",
+        mission_type = "BCNM",
+        reward = "Key Item: Light of Al'Taieu; access to Al'Taieu; access to Limbus",
         steps = {
             "Travel to Sealion's Den.",
             "Examine " .. ACTOR.SEALION_IRON_GATE.text .. ".",
@@ -538,6 +639,10 @@ M.STEPS = {
 
     ['8-1'] = {
         name = "Garden of Antiquity",
+        uid = 74895085,
+        number = "8-1",
+        mission_type = "Fight",
+        reward = "Tavnazian Ring",
         steps = {
             "Travel to Al'Taieu.",
             "Examine " .. ACTOR.CRYSTALLINE_FIELD.text .. " at (H-11).",
@@ -568,6 +673,9 @@ M.STEPS = {
 
     ['8-2'] = {
         name = "A Fate Decided",
+        uid = 1434212084,
+        number = "8-2",
+        mission_type = "Dungeon/Fight",
         steps = {
             "Enter the Grand Palace of Hu'Xzoi.",
             "Examine " .. ACTOR.PARTICLE_GATE.text .. " at (H-8).",
@@ -586,6 +694,9 @@ M.STEPS = {
 
     ['8-3'] = {
         name = "When Angels Fall",
+        uid = 1072296920,
+        number = "8-3",
+        mission_type = "Dungeon/BCNM",
         steps = {
             "Enter the Garden of Ru'Hmet.",
             "Examine " .. ACTOR.GATE_OF_THE_GODS.text .. ".",
@@ -604,6 +715,10 @@ M.STEPS = {
 
     ['8-4'] = {
         name = "Dawn",
+        uid = 887369260,
+        number = "8-4",
+        mission_type = "BCNM - Finale",
+        reward = "One of: Rajas Ring, Sattva Ring, Tamas Ring",
         steps = {
             "Travel to the Garden of Ru'Hmet.",
             "Pass through the Cermet Portal into Empyreal Paradox.",
@@ -630,6 +745,9 @@ M.STEPS = {
 
     ['8-5'] = {
         name = "The Last Verse",
+        uid = 1924186124,
+        number = "8-5",
+        mission_type = "Finale",
         steps = {
             "The Last Verse is recorded after completing Dawn.",
         },
