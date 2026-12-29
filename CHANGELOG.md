@@ -21,6 +21,8 @@ The history of the extended version by Kxteel is in [docs/CHANGELOG-Kxteel.md](d
 - **The world map and the minimap are in English** (and in Spanish with `/journal lang es`): some of their texts,
   and the settings of the minimap, were still in Portuguese. Their commands are now `/worldmap` and `/jminimap`;
   the first ones, `/mapa` and `/minimapa`, still work.
+- Select opens the map only when it is pressed alone: with L2 or R2 it is left to the shortcuts of other addons, in
+  whatever order the addons were loaded.
 - `/journal mark debug` also says how the icons are being drawn against the walls.
 - `/journal help` and the list of commands in the settings show the new window commands.
 
