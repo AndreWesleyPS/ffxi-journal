@@ -2377,6 +2377,8 @@ local function draw_details_panel(kind, width, area)
             imgui.Separator()
             imgui.Spacing()
 
+            sheetx.draw_summary(kind, selected)
+
             imgui.TextColored(colors.text, tx('Objectives'))
 
             -- A completed quest or mission keeps its steps as they are.
@@ -4025,6 +4027,31 @@ local function draw_journal_mini()
     pop_theme()
 end
 
+-- The brief text of the game's own log (gamelog.lua). Its line of the client stays out: the NPC and the
+-- zone are already shown above.
+function sheetx.draw_summary(kind, selected)
+    local ok, text = pcall(function()
+        local area = selected.area
+
+        if kind == 'Mission' and area == nil then
+            area = controller.GetMissionAreas()[controller.GetMissionSelection().area_index]
+        end
+        return require('gamelog').Get(kind, { name = selected.name, area = area, category = selected.category })
+    end)
+
+    if not ok or text == nil then return end
+
+    for _, block in ipairs(text) do
+        if block.label ~= nil then
+            imgui.TextColored(colors.gold, tx(block.label))
+        elseif not block.text:find('^Client:') then
+            richtext.draw_wrapped(block.text, { color = colors.text, size = step_font_size })
+        end
+    end
+
+    imgui.Spacing()
+end
+
 -- One objective of the sheet. state is 'done' (an earlier step), 'current'
 -- or 'pending'. Plain characters keep it readable with any font.
 local function draw_sheet_step(index, text, state)
@@ -4205,6 +4232,8 @@ local function draw_sheet_window()
             imgui.Spacing()
             imgui.Separator()
             imgui.Spacing()
+
+            sheetx.draw_summary(kind, selected)
 
             imgui.TextColored(colors.text, tx('Objectives'))
 
@@ -8437,6 +8466,10 @@ local function draw_journal_help()
             { '/journal settings', tx('Open the settings window.') },
             { '/journal guide', tx('Open the guide for new adventurers.') },
             { '/journal camps', tx('Open the camps guide.') },
+            {
+                '/vanadex  /compass  /jchat  /notes  /catalogue',
+                tx('Open or close each window, without the Journal. Made for macros.'),
+            },
             { '/journal help', tx('Show this command list in chat.') },
             { '/journal quest', tx('Open the Quest Journal.') },
             { '/journal pin', tx('Show or hide the pinned tracker.') },

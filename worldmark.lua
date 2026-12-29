@@ -20,6 +20,13 @@
 
 local M = {}
 
+-- XI on Anything: the icons are drawn against the depth of the world, so walls cover them (worlddepth.lua).
+local worlddepth = require('worlddepth')
+local depth_on = true
+-- The depth of an icon is taken this much nearer the camera than the point over the NPC: its own head and hat
+-- do not cover it.
+local DEPTH_PULL = 1.0
+
 local D3DTS_VIEW = 2
 local D3DTS_PROJECTION = 3
 
@@ -446,7 +453,7 @@ local function place(picked, target, view, edge_on)
                 and sy <= view.y + view.h + 50
         end
 
-        if inside then return { x = sx, y = sy, depth = cw } end
+        if inside then return { x = sx, y = sy, depth = cw, world = { px, py, pz } } end
     end
 
     local reason = sx and 'the NPC is off the screen' or 'the NPC is behind the camera'
@@ -732,9 +739,8 @@ function M.GetIcon(name)
     return load_icon(name)
 end
 
--- Draws an icon with its bottom at the point (sx, sy), with a short bob.
--- Returns true when it was drawn.
-function M.DrawIcon(imgui, list, texture, sx, sy, depth, color, time, scale)
+-- The box of an icon with its bottom at the point (sx, sy), with a short bob: left, top, right, bottom.
+local function icon_box(texture, sx, sy, depth, time, scale)
     local size = math.max(9, math.min(24, 190 / math.max(depth, 1) + 8)) * (scale or 1) * 3.38
     local height = size
     local width = size * texture.width / texture.height
@@ -742,15 +748,78 @@ function M.DrawIcon(imgui, list, texture, sx, sy, depth, color, time, scale)
     -- Lowered by a share of its own height so it sits closer to the head.
     local bottom = sy + bob + size * 0.75
 
-    list:AddImage(
-        texture.id,
-        { sx - width * 0.5, bottom - height },
-        { sx + width * 0.5, bottom },
-        { 0, 0 },
-        { 1, 1 },
-        imgui.GetColorU32({ 1, 1, 1, color[4] or 1 })
-    )
+    return sx - width * 0.5, bottom - height, sx + width * 0.5, bottom
+end
+
+-- Draws an icon with its bottom at the point (sx, sy), with a short bob.
+-- Returns true when it was drawn.
+function M.DrawIcon(imgui, list, texture, sx, sy, depth, color, time, scale)
+    local x1, y1, x2, y2 = icon_box(texture, sx, sy, depth, time, scale)
+
+    list:AddImage(texture.id, { x1, y1 }, { x2, y2 }, { 0, 0 }, { 1, 1 }, imgui.GetColorU32({ 1, 1, 1, color[4] or 1 }))
     return true
+end
+
+-- The depth (0 near, 1 far) and 1/w of a point of Direct3D, DEPTH_PULL nearer the camera.
+local function depth_of(picked, world)
+    local set = sets[picked.set]
+    local mul = picked.convention == 'col' and mul_col or mul_row
+    local ex, ey, ez, ew = mul(set.view, world[1], world[2], world[3], 1)
+    local far = math.sqrt(ex * ex + ey * ey + ez * ez)
+    local k = far > 0.001 and math.max(0.05, (far - DEPTH_PULL) / far) or 1
+    local _, _, cz, cw = mul(set.proj, ex * k, ey * k, ez * k, ew)
+
+    if cw == nil or cw ~= cw or cw <= 0.0001 or cz ~= cz then return nil end
+    return math.max(0, math.min(cz / cw, 1)), 1 / cw
+end
+
+-- Queues an icon for worlddepth: the parts of its box that are not on a window of the game, in the pixels of
+-- the game's picture (gw x gh). False when it cannot be drawn that way.
+local function queue_in_world(texture, point, picked, view, windows, gw, gh, color, time, scale)
+    if texture.ptr == nil or point.world == nil then return false end
+
+    local z, rhw = depth_of(picked, point.world)
+
+    if z == nil then return false end
+
+    local x1, y1, x2, y2 = icon_box(texture, point.x, point.y, point.depth, time, scale)
+    local kx, ky = gw / view.w, gh / view.h
+    local alpha = math.floor(math.max(0, math.min(color[4] or 1, 1)) * 255)
+    local argb = alpha * 0x1000000 + 0xFFFFFF
+    local w, h = x2 - x1, y2 - y1
+
+    for _, part in ipairs(without({ x1, y1, x2, y2 }, windows)) do
+        local uv = { (part[1] - x1) / w, (part[2] - y1) / h, (part[3] - x1) / w, (part[4] - y1) / h }
+
+        if not worlddepth.Quad(
+            texture.ptr,
+            (part[1] - view.x) * kx,
+            (part[2] - view.y) * ky,
+            (part[3] - view.x) * kx,
+            (part[4] - view.y) * ky,
+            z,
+            rhw,
+            argb,
+            uv
+        ) then
+            return false
+        end
+    end
+    return true
+end
+
+-- /journal mark walls. Returns what it is now, in words.
+function M.ToggleDepth()
+    depth_on = not depth_on
+
+    if not worlddepth.active then return 'not possible on this Ashita (ImGui draws over everything)' end
+    return depth_on and 'hidden (' .. worlddepth.why .. ')' or 'drawn over everything'
+end
+
+if ashita ~= nil and ashita.events ~= nil then
+    ashita.events.register('unload', 'journal_worlddepth_unload', function()
+        pcall(worlddepth.Dispose)
+    end)
 end
 
 -- A down arrow with a short bob. tip is the point it points at.
@@ -933,6 +1002,18 @@ function M.Draw(controller, can_draw)
         or { 0.45, 0.90, 0.45, 1.00 }
     local time = now()
     local windows = game_windows(view)
+    -- The size of the game's picture when the icons go against the depth of the world, or nil.
+    local gw, gh = nil, nil
+
+    if depth_on and worlddepth.active and not worlddepth.broken then
+        local ok, w, h = pcall(worlddepth.Open)
+
+        if ok then
+            gw, gh = w, h
+        else
+            worlddepth.Fail(w)
+        end
+    end
 
     info.reason = 'ok'
 
@@ -975,7 +1056,13 @@ function M.Draw(controller, can_draw)
 
             -- A custom icon, when there is one; if drawing it fails, the
             -- arrow of triangles.
-            if icon ~= nil then
+            if icon ~= nil and gw ~= nil then
+                local ok, queued = pcall(queue_in_world, icon, point, picked, view, windows, gw, gh, color, time, scale)
+
+                drawn = ok and queued == true
+            end
+
+            if icon ~= nil and not drawn then
                 drawn = draw_clear(list, windows, point.x, point.y, 130, function()
                     return pcall(M.DrawIcon, imgui, list, icon, point.x, point.y, point.depth, color, time, scale)
                 end)
@@ -998,6 +1085,12 @@ function M.Draw(controller, can_draw)
                 end)
             end
         end
+    end
+
+    if gw ~= nil then
+        local ok, why = pcall(worlddepth.Close)
+
+        if not ok then worlddepth.Fail(why) end
     end
 end
 
@@ -1104,6 +1197,10 @@ function M.DebugLines(target)
         info.drawn or 0,
         info.edge_drawn or 0
     )
+
+    lines[#lines + 1] = 'icons and walls: '
+        .. (not worlddepth.active and 'ImGui (this Ashita has no other way)'
+            or (depth_on and worlddepth.why or 'off (/journal mark walls)'))
 
     if info.last ~= nil then
         lines[#lines + 1] =

@@ -4,16 +4,24 @@
 
 **Every mission and quest of Final Fantasy XI in one window, in the style of the game and made for a controller.**
 
-![Version](https://img.shields.io/badge/version-1.0.0-c9a24b)
+![Version](https://img.shields.io/badge/version-1.1.0-c9a24b)
 ![Ashita v4](https://img.shields.io/badge/Ashita-v4-2b2560)
 ![License](https://img.shields.io/badge/license-GPL--3.0-2b2560)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Spanish-2b2560)
 
 <img src="docs/screenshots/missions.png" alt="The Journal with a mission open: list, cover, reward and objectives" width="820">
 
-[Install](#install) · [What is new](#what-is-new-in-100) · [Features](#features) · [Controller](#controller) · [Credits](#credits) · [Forks](#forks-keep-the-credits)
+[Install](#install) · [What is new](#what-is-new-in-110) · [Features](#features) · [Controller](#controller) · [Credits](#credits) · [Forks](#forks-keep-the-credits)
 
 </div>
+
+## What is new in 1.1.0
+
+- **The game's own summary** of each mission and quest, read from the files of the game. The way to read it comes from XI:HQ.
+- **A command for each window**, made for macros: `/vanadex`, `/compass`, `/jchat`, `/notes` and `/catalogue`.
+- **Icons behind walls** (XI on Anything): walls and scenery hide the icons over the NPCs. `/journal mark walls` turns it on and off.
+
+Everything that changed is in the [changelog](CHANGELOG.md).
 
 ## What is new in 1.0.0
 
@@ -65,6 +73,9 @@ This version joins the original Journal with the work of the extended version by
 
 Open it with **Start** or `/journal`. `/journal help` lists all the commands.
 
+The other windows open and close on their own, for example from a macro: `/vanadex`, `/compass`,
+`/journalchat` (or `/jchat`), `/notes` and `/catalogue`.
+
 > [!NOTE]
 > If you already have another version of the Journal, remove its folder first. Only one can be loaded.
 
@@ -97,6 +108,8 @@ Open it with **Start** or `/journal`. `/journal help` lists all the commands.
 | **[AndreWesleyPS](https://github.com/AndreWesleyPS)** | Original addon and design, and this version |
 | **[Kxteel](https://github.com/Kxteel/ffxi-journal)** | Extended version 0.4.7, which this one is built on |
 | **[vekien](https://github.com/vekien/xi-model-viewer)** | xi-model-viewer, the base of the 3D view (GPL-3.0) |
+| **[NaturalGhast](https://github.com/NaturalGhast/xihq)** | XI:HQ, how the summaries of the game are read (GPL-3.0) |
+| **[SQLCommit](https://github.com/SQLCommit/ZoneLines)** | ZoneLines, how the icons are drawn behind walls (MIT) |
 | **[LandSandBoat](https://github.com/LandSandBoat/server)** | NPC, zone, monster and item data (GPL-3.0) |
 | **Lexia** | Mission and XiQlog, references for the organization of missions and quests |
 | **[Jintawk](https://github.com/jintawk/ffxi-chronicle)** | Chronicle, reference for the tracker |

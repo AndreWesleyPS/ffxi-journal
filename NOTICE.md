@@ -12,6 +12,8 @@ Spanish texts. Its history is in `docs/CHANGELOG-Kxteel.md`.
 | `viewer/` (3D view of the monsters) and `monsterview.lua` | Port of [vekien/xi-model-viewer](https://github.com/vekien/xi-model-viewer) | GPL-3.0-only |
 | The places of `data/actors.lua` and `data/mission_places.lua`, `zone_links.lua`, `monster_info.lua`, `monster_drops.lua` and the item data | [LandSandBoat](https://github.com/LandSandBoat/server) | GPL-3.0 |
 | `map/mapdata.lua` (how the zone map of the game is found and read) | The minimap mod of [XI on Anything](https://github.com/rubymatrix/xi-on-anything), copyright (c) 2026 Joshua Tyree | MIT (`LICENSES/MIT-xi-on-anything.txt`) |
+| `gamelog.lua` (where and how the game keeps the texts of its quest and mission logs) | [XI:HQ](https://github.com/NaturalGhast/xihq) by NaturalGhast | GPL-3.0-or-later |
+| `worlddepth.lua` (drawing against the depth of the world) | [ZoneLines](https://github.com/SQLCommit/ZoneLines), copyright (c) 2026 SQLCommit | MIT (`LICENSES/MIT-ZoneLines.txt`) |
 | Fira Sans, Carrois Gothic SC, Hexenkotel, Uncial Antiqua | See `assets/fonts/README-fonts.txt` | SIL OFL 1.1 |
 
 Because of the GPL parts, the addon as a whole is distributed under the **GNU GPL v3** (`LICENSE`).

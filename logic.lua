@@ -6324,10 +6324,31 @@ end
 
 -- Commands
 
+-- Commands of their own for the other windows, to be used in macros: each one opens its window, and closes
+-- it when it is open. What comes after goes to the command it stands for (/compass off, /jchat on).
+M.window_commands = {
+    ['/vanadex'] = 'monsters',
+    ['/compass'] = 'compass',
+    ['/journalchat'] = 'chat',
+    ['/jchat'] = 'chat',
+    ['/notes'] = 'notes',
+    ['/catalogue'] = 'items',
+    ['/catalog'] = 'items',
+}
+
 function M.HandleCommand(e)
     local args = e.command:args()
 
-    if #args == 0 or args[1]:lower() ~= '/journal' then return end
+    if #args == 0 then return end
+
+    local window = M.window_commands[args[1]:lower()]
+
+    if window ~= nil then
+        table.insert(args, 2, window)
+        args[1] = '/journal'
+    end
+
+    if args[1]:lower() ~= '/journal' then return end
 
     e.blocked = true
 
@@ -6357,6 +6378,7 @@ function M.HandleCommand(e)
         print(i18n.t('/journal chat mute <nick> | unmute <nick>|all - Hide or show the messages of a user'))
         print(i18n.t('/journal chat private | clearpm [nick] - Open the private chats, or delete their saved history'))
         print(i18n.t('/journal chat test [server] [port] - Test if the client can connect to a chat server'))
+        print(i18n.t('/vanadex, /compass, /journalchat (or /jchat), /notes, /catalogue - Open or close each window'))
         print(i18n.t('/journal active - Open the Active Now window'))
         print(i18n.t('/journal favorites - Open your favorites'))
         print(
@@ -6502,6 +6524,10 @@ function M.HandleCommand(e)
             for _, line in ipairs(M.GetWorldMarkDebug()) do
                 print('[Journal] ' .. line)
             end
+        elseif option == 'walls' then
+            -- The icons hidden by walls (XI on Anything) or over everything.
+            print('[Journal] Icons behind walls: ' .. M.worldmark.ToggleDepth())
+            return
         else
             M.SetWorldMark(not M.GetWorldMark())
         end
