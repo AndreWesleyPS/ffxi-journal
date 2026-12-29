@@ -454,6 +454,12 @@ function M.Update()
     end
 end
 
+-- Another character: what the one before was doing does not count.
+function M.Reset()
+    signals, kills = {}, {}
+    talked, event, trade, words = nil, nil, nil, nil
+end
+
 function M.Init(functions)
     host = functions
 

@@ -13803,7 +13803,7 @@ end
 -- overall level (the rank) and a bar to the next one.
 function sheetx.profile_header(width, rank, score)
     local owner = controller.monsters and controller.monsters.KillsOwner and controller.monsters.KillsOwner() or nil
-    local title = owner ~= nil and tostring(owner) or tx('My Profile')
+    local title = owner ~= nil and tostring(owner):gsub('_%d+$', '') or tx('My Profile')
     local pushed = false
     local x0 = imgui.GetCursorPosX()
 

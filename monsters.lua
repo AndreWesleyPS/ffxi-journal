@@ -605,7 +605,7 @@ end
 
 -- ------------------------------------------------------------------ kills
 -- The monsters the character has defeated. Each character has its own file
--- (kills_<name>.lua) in the same folder as shared_monsters.lua:
+-- (kills_<name>_<id>.lua) in the same folder as shared_monsters.lua:
 --   return { ["Goblin Digger"] = { 3, 1789999999 }, }
 -- = the times it was defeated and the time (os.time) of the first one.
 
@@ -620,15 +620,18 @@ local only_pending = false -- the filter of the window (not saved)
 local kill_alerts = {} -- the defeats for the first time, not shown yet
 local kills_version = 0 -- goes up with every change of the kills table
 
+-- Name_id, as in the folders of the settings: two characters can have the same name.
 local function character_name()
-    local ok, name = pcall(function()
-        return AshitaCore:GetMemoryManager():GetParty():GetMemberName(0)
+    local ok, name, id = pcall(function()
+        local party = AshitaCore:GetMemoryManager():GetParty()
+
+        return party:GetMemberName(0), party:GetMemberServerId(0)
     end)
 
-    if ok and type(name) == 'string' then
+    if ok and type(name) == 'string' and type(id) == 'number' and id > 0 then
         name = (name:gsub('[^%w]', ''))
 
-        if name ~= '' then return name end
+        if name ~= '' then return string.format('%s_%d', name, id), name end
     end
     return nil
 end
@@ -697,6 +700,17 @@ function M.SaveKills()
     return false
 end
 
+-- Until 1.1.0 the files had only the name. The first character with that name to play keeps them.
+local function take_old_files(owner, name)
+    for _, entry in ipairs(candidate_dirs()) do
+        for _, kind in ipairs({ 'kills_', 'ach_', 'rank_' }) do
+            local new = entry.dir .. kind .. owner .. '.lua'
+
+            if read_file(new) == nil then os.rename(entry.dir .. kind .. name .. '.lua', new) end
+        end
+    end
+end
+
 local function load_kills(owner)
     kills = {}
     kills_dirty = false
@@ -724,7 +738,7 @@ end
 local function ensure_kills()
     if kills_owner ~= nil and os.clock() - owner_check < 1 then return true end
 
-    local name = character_name()
+    local name, plain = character_name()
 
     if name == nil then return kills_owner ~= nil end
 
@@ -734,6 +748,7 @@ local function ensure_kills()
         if kills_dirty then M.SaveKills() end
 
         kills_owner = name
+        take_old_files(name, plain)
         load_kills(name)
     end
     return true

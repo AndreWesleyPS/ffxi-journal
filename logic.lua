@@ -1291,7 +1291,9 @@ local function sync_mission_status_cache()
     for _, area in ipairs(mission_areas) do
         for _, mission in ipairs(tracker.GetMissionArea(area) or {}) do
             local key = get_status_cache_key(area, mission.id)
-            local status = mission.status or 'not_started'
+            -- What the server says, and not mission.status: apply_cached_statuses writes the saved one there, and a
+            -- wrong or old one would never leave.
+            local status = tracker.GetMissionStatus(area, mission.id) or mission.status or 'not_started'
 
             if mission_status_cache[key] ~= status then
                 mission_status_cache[key] = status
@@ -1340,7 +1342,9 @@ local function sync_quest_status_cache()
         if quest.trackable ~= false and tracker_area ~= nil and tracker_id ~= nil then
             local key = get_status_cache_key(tracker_area, tracker_id)
 
-            local status = quest.status or 'not_started'
+            -- The same as in the missions: what the server says comes first.
+            local live = tracker.GetQuestStatus(tracker_area, tracker_id)
+            local status = live ~= 'not_started' and live or quest.status or 'not_started'
 
             local cached = quest_status_cache[key]
 
@@ -3474,10 +3478,37 @@ end
 
 -- Settings character switch
 
+-- What the character has done, in the settings file.
+M.PROGRESS_KEYS = {
+    'mission_status', 'quest_status', 'tracker_log', 'step_marks', 'pins', 'auto_pin_dismissed', 'favorites', 'notes',
+    'fame_levels', 'discover_zones', 'discover_teleports',
+}
+
+-- The game can go from one character to another without closing. The logs that the server sent to the one before are
+-- forgotten, or they would be saved as progress of the new one. With no character the settings are the common ones
+-- (defaults), and progress has no place there. (Fields of M: this file has no room for more locals.)
+function M.CheckCharacter()
+    local folder = settings.settings_path()
+
+    if folder ~= M.character_folder then
+        M.character_folder = folder
+        tracker.Reset()
+        M.autosteps.Reset()
+        M.ForgetEntries()
+    end
+
+    if folder:find('[\\/]defaults[\\/]*$') then
+        for _, key in ipairs(M.PROGRESS_KEYS) do
+            config[key] = nil
+        end
+    end
+end
+
 settings.register('settings', 'journal_settings_update', function(s)
     if s == nil then return end
 
     config = s
+    M.CheckCharacter()
 
     apply_config()
     validate_state()
@@ -6694,6 +6725,14 @@ local announce_armed_at = 0
 local announce_due = false
 local announce_queue = {}
 
+-- Another character: its missions and quests are not news.
+function M.ForgetEntries()
+    announce_known = nil
+    announce_known_order = {}
+    announce_due = false
+    announce_queue = {}
+end
+
 -- Everything that is active now: key -> entry, and the keys in order.
 local function collect_active_entries()
     local found = {}
@@ -8089,6 +8128,7 @@ function M.Initialize()
     M.notes.Load()
     M.chat.Load()
     tracker.Initialize()
+    M.CheckCharacter()
     apply_config()
     validate_state()
 end

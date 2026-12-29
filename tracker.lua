@@ -440,6 +440,9 @@ local function nation_main_override(id, is_completed, is_current, ctx)
     local completed_set = ctx.completed_set or {}
     local nation_current = tonumber(ctx.nation_current)
 
+    -- 65535: no mission of the nation was taken. It is not a mission after this one.
+    if nation_current == 65535 then nation_current = nil end
+
     if is_completed then return 'completed', false end
 
     -- The player has already moved on to the next mission.
@@ -1028,6 +1031,17 @@ function M.Serialize()
         if type(value) == 'number' or type(value) == 'boolean' then out.mission.fields[key] = value end
     end
     return out
+end
+
+-- Another character: nothing of the one before may stay. The table is the same, because it was given away (GetState).
+function M.Reset()
+    state.loaded, state.ready = false, false
+    state.quest = { current = {}, completed = {} }
+    state.mission = { current = {}, completed = {}, fields = {} }
+
+    invalidate_all_mission_areas()
+    invalidate_all_quest_categories()
+    dirty.mission, dirty.quest = false, false
 end
 
 -- Takes back what Serialize returned. Does nothing when the server has
