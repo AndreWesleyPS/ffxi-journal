@@ -14,10 +14,13 @@ The history of the extended version by Kxteel is in [docs/CHANGELOG-Kxteel.md](d
 - **Icons behind walls** (XI on Anything only): the icons over the NPCs are hidden by the walls and scenery in front
   of them, and a pillar covers only the part behind it (`worlddepth.lua`). On Ashita they are drawn as before.
   This is its first version: if something looks wrong, `/journal mark walls` goes back to the icons over everything.
-- Spanish texts for the new summary and commands.
+- Spanish texts for the new summary and commands, and for the world map and the minimap.
 
 ### Changed
 
+- **The world map and the minimap are in English** (and in Spanish with `/journal lang es`): some of their texts,
+  and the settings of the minimap, were still in Portuguese. Their commands are now `/worldmap` and `/jminimap`;
+  the first ones, `/mapa` and `/minimapa`, still work.
 - `/journal mark debug` also says how the icons are being drawn against the walls.
 - `/journal help` and the list of commands in the settings show the new window commands.
 
@@ -28,7 +31,8 @@ The history of the extended version by Kxteel is in [docs/CHANGELOG-Kxteel.md](d
 ### Files
 
 - New: `gamelog.lua`, `worlddepth.lua`, `CHANGELOG.md`, `LICENSES/MIT-ZoneLines.txt`
-- Changed: `journal.lua`, `logic.lua`, `ui.lua`, `worldmark.lua`, `data/ui_es.lua`, `README.md`, `NOTICE.md`
+- Changed: `journal.lua`, `logic.lua`, `ui.lua`, `worldmark.lua`, `map/minimap.lua`,
+  `map/worldmap.lua`, `map/regions.lua`, `data/ui_es.lua`, `README.md`, `NOTICE.md`
 
 ## 1.0.0 (2026-12-29)
 

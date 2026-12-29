@@ -8470,6 +8470,7 @@ local function draw_journal_help()
                 '/vanadex  /compass  /jchat  /notes  /catalogue',
                 tx('Open or close each window, without the Journal. Made for macros.'),
             },
+            { '/worldmap  /jminimap', tx('Open the world map, or the settings of the minimap.') },
             { '/journal help', tx('Show this command list in chat.') },
             { '/journal quest', tx('Open the Quest Journal.') },
             { '/journal pin', tx('Show or hide the pinned tracker.') },

@@ -32,7 +32,7 @@ This version joins the original Journal with the work of the extended version by
 - **Everything with the controller:** every window can be opened, used and closed without a mouse. A strip shows what each button does.
 - **Scroll with the right stick** in the objectives and in every window.
 - **Cleaner windows:** they open centered over the Journal, solid, with a title bar.
-- **Minimap and world map** (Ashita 4.30 and XI on Anything): `/minimapa` sets up the round map, and `/mapa` or **Select** opens Vana'diel, its regions and zones, with the missions and quests of each one. The right stick is the cursor.
+- **Minimap and world map** (Ashita 4.30 and XI on Anything): `/jminimap` sets up the round map, and `/worldmap` or **Select** opens Vana'diel, its regions and zones, with the missions and quests of each one. The right stick is the cursor.
 - **Show on map:** opens the map at the place of the step you are on.
 - **No spoilers:** a mission or quest shows only the steps done and the current one. An option in the settings shows them all.
 - **Steps that advance by themselves** when you talk, trade, defeat, find or travel as the step asks.
