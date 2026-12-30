@@ -641,6 +641,11 @@ function M.DrawPanel(name, width, opts)
 
         local hovered = imgui.IsItemHovered()
 
+        -- With the controller: the right stick to the sides turns the model.
+        local turn = require('pad').Turn()
+
+        if turn ~= 0 then S.yaw = S.yaw + turn * 2.5 * math.min(0.1, tonumber(imgui.GetIO().DeltaTime) or 0) end
+
         if imgui.IsItemActive ~= nil and imgui.IsItemActive() then
             local dx, dy = drag_delta()
 

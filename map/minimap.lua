@@ -552,8 +552,53 @@ end
 
 -- The settings -----------------------------------------------------------------------------------
 
+-- With the controller: up and down choose the row, left and right change it, Cross ticks or presses it,
+-- and Circle closes. act: -1, 1 (left, right) or 0 (Cross), for the chosen row in the next frame.
+local choose = { row = 1, rows = 0, act = nil }
+
+local function settings_button(button, pressed)
+    if button ~= 12 and button ~= 13 and button > 3 then return false end
+    if not pressed then return true end
+
+    local rows = math.max(1, choose.rows)
+
+    if button == 0 then
+        choose.row = (choose.row - 2) % rows + 1
+    elseif button == 1 then
+        choose.row = choose.row % rows + 1
+    elseif button == 2 then
+        choose.act = -1
+    elseif button == 3 then
+        choose.act = 1
+    elseif button == 12 then
+        choose.act = 0
+    else
+        window[1] = false
+    end
+    return true
+end
+
 local function draw_settings()
     if not window[1] then return end
+
+    local act = choose.act
+
+    choose.act, choose.rows = nil, 0
+
+    -- One row: gold when the controller is on it. Returns what was pressed on it.
+    local function row(draw)
+        choose.rows = choose.rows + 1
+
+        local mine = choose.rows == choose.row
+
+        if mine then imgui.PushStyleColor(ImGuiCol_Text, { 1.0, 0.82, 0.30, 1.0 }) end
+
+        draw()
+
+        if mine then imgui.PopStyleColor() end
+
+        if mine then return act end
+    end
 
     imgui.SetNextWindowSize({ 380, 0 }, ImGuiCond_FirstUseEver)
 
@@ -561,7 +606,12 @@ local function draw_settings()
         local function check(label, key)
             local value = { config[key] }
 
-            if imgui.Checkbox(tx(label) .. '##' .. key, value) then
+            local clicked = false
+            local pressed = row(function() clicked = imgui.Checkbox(tx(label) .. '##' .. key, value) end)
+
+            if pressed == 0 then clicked, value[1] = true, not config[key] end
+
+            if clicked then
                 config[key] = value[1]
                 next_dots = 0
                 save_soon()
@@ -571,7 +621,12 @@ local function draw_settings()
         local function slide(label, key, low, high, shape)
             local value = { config[key] }
 
-            if imgui.SliderFloat(tx(label) .. '##' .. key, value, low, high, shape) then
+            local moved = false
+            local pressed = row(function() moved = imgui.SliderFloat(tx(label) .. '##' .. key, value, low, high, shape) end)
+
+            if pressed == -1 or pressed == 1 then moved, value[1] = true, config[key] + pressed * (high - low) / 40 end
+
+            if moved then
                 config[key] = clamp(value[1], low, high)
                 save_soon()
             end
@@ -595,13 +650,18 @@ local function draw_settings()
         slide('Horizontal', 'x', 0, 1, '%.3f')
         slide('Vertical', 'y', 0, 1, '%.3f')
 
-        if imgui.Button(tx('Back to the defaults')) then
+        local reset = false
+
+        if row(function() reset = imgui.Button(tx('Back to the defaults')) end) == 0 then reset = true end
+
+        if reset then
             for key, value in pairs(defaults) do
                 config[key] = value
             end
             save_soon()
         end
 
+        imgui.TextDisabled(tx('Controller: D-pad chooses and changes, Cross ticks, Circle closes'))
         imgui.TextDisabled(tx('Mouse on the map: wheel = zoom, Shift+drag = move, Shift+wheel = size'))
     end
     imgui.End()
@@ -648,6 +708,9 @@ local others_open = 0 -- until when, by os.clock()
 ashita.events.register('plugin_event', 'journal_map_others', function(e)
     if e.name == 'xiui_menu_open' then
         others_open = tostring(e.data):sub(1, 1) == '1' and os.clock() + 1 or 0
+
+        -- Just '1': a window took the pad (the menu of Start), and the Tracker lets it go.
+        if tostring(e.data) == '1' and M.Tracker ~= nil and M.Tracker.Leave ~= nil then M.Tracker.Leave() end
     end
 end)
 
@@ -666,9 +729,28 @@ ashita.events.register('xinput_state', 'journal_map_stick', function(e)
     local pad = ffi.cast('int16_t*', ffi.cast('uint8_t*', e.state) + 12)
 
     worldmap.OnStick(pad[0], pad[1])
+
+    -- The stick is the cursor of the map: the camera of softcam waits.
+    if math.abs(pad[0]) > 6000 or math.abs(pad[1]) > 6000 then
+        pcall(function() AshitaCore:GetPluginManager():RaiseEvent('camera_hold', '1', 1) end)
+    end
 end)
 
+local start_mine = false -- Start closed the map, and its release is of the map too
+
 ashita.events.register('xinput_button', 'journal_map_button', function(e)
+    -- Start with the map open only closes it: neither the game nor the menu of Start get it.
+    if e.button == 4 then
+        if e.state ~= 0 and worldmap.IsOpen() then
+            worldmap.Close()
+            start_mine, e.blocked = true, true
+            return
+        elseif e.state == 0 and start_mine then
+            start_mine, e.blocked = false, true
+            return
+        end
+    end
+
     -- Start is of the Journal, that may have used it already: the map only closes.
     if e.blocked then
         if e.button == 4 and e.state ~= 0 then worldmap.Close() end
@@ -687,6 +769,11 @@ ashita.events.register('xinput_button', 'journal_map_button', function(e)
             e.blocked = true
             return
         end
+    end
+
+    if window[1] and not triggers and not worldmap.IsOpen() and M.CanDraw() and settings_button(e.button, e.state ~= 0) then
+        e.blocked = true
+        return
     end
 
     if worldmap.OnButton(e, config.select, triggers or os.clock() < others_open) then e.blocked = true end

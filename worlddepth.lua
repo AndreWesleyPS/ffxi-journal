@@ -7,6 +7,11 @@ the game itself, as flat pictures facing the screen at the depth of the point ov
 world is still there (the game keeps it until its next frame), and what is nearer than the icon covers it:
 a wall hides all of it, a pillar only the part behind it.
 
+The game's picture of the world is not always the size of the screen: Render Scale and upscaling make the
+world and its depth larger or smaller. A depth only works with a picture of its own size, so then the icons
+are drawn on a clear picture of that size, against the depth, and that picture is stretched over the screen.
+What it found is written in config/addons/journal/walls-log.txt.
+
 The way to the device of the game, its depth and the saving of its states come from zonelines/overlay.lua.
 On Ashita itself (32 bits) nothing here is used: worldmark.lua draws with ImGui as before.
 ]]
@@ -30,9 +35,10 @@ local CALL = {
     GetRenderState = { 0xCC, 3 }, GetTexture = { 0xF0, 3 }, SetTexture = { 0xF4, 3 },
     GetTextureStageState = { 0xF8, 4 }, SetTextureStageState = { 0xFC, 4 }, DrawPrimitiveUP = { 0x120, 5 },
     SetVertexShader = { 0x130, 2 }, GetVertexShader = { 0x134, 2 }, SetPixelShader = { 0x160, 2 },
-    GetPixelShader = { 0x164, 2 },
+    GetPixelShader = { 0x164, 2 }, Clear = { 0x90, 7 },
 }
 local RELEASE, LOCK, UNLOCK, SURFACE_DESC = { 0x08, 1 }, { 0x40, 5 }, { 0x44, 2 }, { 0x20, 2 }
+local SURFACE_LEVEL = { 0x3C, 3 }
 
 -- What the drawing changes, put back afterwards.
 local STATES = { 7, 8, 9, 14, 15, 19, 20, 22, 23, 24, 25, 27, 28, 47, 52, 137, 152, 168, 171 }
@@ -53,7 +59,11 @@ local methods = {}
 local copies = {} -- [stand-in texture] = texture of the game, or false
 local saved = nil
 local queued = {} -- { texture, quads = { ... } } in the order they come
-local width, height = 0, 0
+local width, height = 0, 0 -- the screen
+-- The clear picture of the size of the depth, when the world is larger than the screen.
+local own = { texture = 0, surface = 0, w = 0, h = 0 }
+local apart = false
+local logged = nil
 
 local function raw(object, method, ...)
     local at = read(read(object) + method[1])
@@ -168,7 +178,49 @@ local function copy(texture)
     return made
 end
 
--- Ready to draw this frame: the size of the game's picture (width, height), or nil.
+local function log(text)
+    if text == logged then return end
+    logged = text
+
+    pcall(function()
+        local folder = AshitaCore:GetInstallPath() .. '\\config\\addons\\journal\\'
+
+        ashita.fs.create_directory(folder)
+
+        local file = io.open(folder .. 'walls-log.txt', 'a')
+
+        if file == nil then return end
+        file:write(os.date('%Y-%m-%d %H:%M:%S  '), text, '\n')
+        file:close()
+    end)
+end
+
+local function drop_own()
+    if own.surface ~= 0 then raw(own.surface, RELEASE) end
+    if own.texture ~= 0 then raw(own.texture, RELEASE) end
+    own.texture, own.surface, own.w, own.h = 0, 0, 0, 0
+end
+
+-- The clear picture of w x h (a render target, A8R8G8B8), made once per size.
+local function make_own(w, h, levels)
+    if own.surface ~= 0 and own.w == w and own.h == h then return true end
+
+    drop_own()
+    ashita.memory.write_uint32(scratch, 0)
+    if dev('CreateTexture', w, h, levels, 1, 21, 0, scratch) ~= 0 then return false end
+
+    own.texture = read(scratch)
+    ashita.memory.write_uint32(scratch, 0)
+    if own.texture == 0 or raw(own.texture, SURFACE_LEVEL, 0, scratch) ~= 0 then
+        drop_own()
+        return false
+    end
+
+    own.surface, own.w, own.h = read(scratch), w, h
+    return own.surface ~= 0
+end
+
+-- Ready to draw this frame: the size of the game's picture of the world (width, height), or nil.
 function M.Open()
     if not M.active or M.broken then return nil end
 
@@ -200,14 +252,26 @@ function M.Open()
     local w, h = measure(screen)
     local dw, dh = measure(depth)
 
-    if w == 0 or w ~= dw or h ~= dh then
+    apart = w ~= dw or h ~= dh
+
+    if w == 0 or h == 0 or dw == 0 or dh == 0 then
         M.why = ('the world is %dx%d and the screen %dx%d'):format(dw, dh, w, h)
+        log(M.why .. ': icons drawn over everything')
+        return nil
+    end
+
+    -- XI on Anything draws a one-level picture smaller than the screen at the size of the screen (its menus),
+    -- which would not fit the depth: two levels keep the size asked for.
+    if apart and not make_own(dw, dh, (dw < w or dh < h) and 2 or 1) then
+        M.why = ('no picture of %dx%d for the icons'):format(dw, dh)
+        log(M.why .. ': icons drawn over everything')
         return nil
     end
 
     width, height, queued = w, h, {}
-    M.why = ('against the depth of the world, %dx%d'):format(w, h)
-    return w, h
+    M.why = ('against the depth of the world, %dx%d on a screen of %dx%d'):format(dw, dh, w, h)
+    log(M.why)
+    return dw, dh
 end
 
 -- One picture: the stand-in texture, its box on the game's picture (pixels), its depth (0 near, 1 far) and
@@ -262,6 +326,26 @@ local function draw(group)
     if count > 0 then dev('DrawPrimitiveUP', 4, count, buffer, STRIDE) end
 end
 
+-- Lays the clear picture, with the icons on it, over the screen (no depth).
+local function lay_over()
+    local p = ffi.cast('uint8_t*', buffer)
+    local white = 0xFFFFFFFF
+
+    dev('SetRenderTarget', screen, 0)
+    dev('SetRenderState', 7, 0) -- no depth test,
+    dev('SetRenderState', 15, 0) -- every point,
+    dev('SetRenderState', 27, 1) -- blended by its alpha
+    dev('SetTexture', 0, own.texture)
+    corner(p, 0, 0, 0, 1, white, 0, 0)
+    corner(p + STRIDE, width, 0, 0, 1, white, 1, 0)
+    corner(p + STRIDE * 2, width, height, 0, 1, white, 1, 1)
+    corner(p + STRIDE * 3, 0, 0, 0, 1, white, 0, 0)
+    corner(p + STRIDE * 4, width, height, 0, 1, white, 1, 1)
+    corner(p + STRIDE * 5, 0, height, 0, 1, white, 0, 1)
+    dev('DrawPrimitiveUP', 4, 2, buffer, STRIDE)
+    dev('SetTexture', 0, 0)
+end
+
 -- Draws what was queued and gives the game its device back.
 function M.Close()
     if #queued == 0 then return end
@@ -276,12 +360,17 @@ function M.Close()
     saved = state
 
     local ok, why = pcall(function()
-        dev('SetRenderTarget', screen, depth)
+        dev('SetRenderTarget', apart and own.surface or screen, depth)
+        if apart then dev('Clear', 0, 0, 1, 0, 0, 0) end -- the colors only, never the depth
         dev('SetRenderState', 7, 1) -- depth test on,
         dev('SetRenderState', 23, 4) -- nearer or as near passes,
         dev('SetRenderState', 14, 0) -- the depth is not written
-        dev('SetRenderState', 15, 0)
-        dev('SetRenderState', 27, 1) -- blended by the alpha of the picture
+        -- On the clear picture nothing is blended (its alpha has to stay as the icon's); what is empty
+        -- in an icon is skipped.
+        dev('SetRenderState', 15, apart and 1 or 0)
+        dev('SetRenderState', 24, 0)
+        dev('SetRenderState', 25, 5)
+        dev('SetRenderState', 27, apart and 0 or 1) -- blended by the alpha of the picture
         dev('SetRenderState', 19, 5)
         dev('SetRenderState', 20, 6)
         dev('SetRenderState', 171, 1)
@@ -314,6 +403,7 @@ function M.Close()
         for _, group in ipairs(groups) do
             draw(group)
         end
+        if apart then lay_over() end
     end)
 
     local s = saved
@@ -329,10 +419,12 @@ end
 function M.Fail(why)
     M.broken = true
     M.why = 'off: ' .. tostring(why)
+    log(M.why)
     queued = {}
 end
 
 function M.Dispose()
+    if device ~= 0 then pcall(drop_own) end
     for _, made in pairs(copies) do
         if made then pcall(raw, made, RELEASE) end
     end

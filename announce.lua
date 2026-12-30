@@ -23,12 +23,14 @@
 --   assets/sounds/item_found.wav      (an item of a quest in progress)
 --   assets/sounds/item_complete.wav   (all the items of the quest; when it is
 --                                     missing item_found.wav plays)
+-- One that is missing is silent. sounds.lua plays them, at the volume of the settings.
 
 local imgui = require('imgui')
 local richtext = require('richtext')
 local icons = require('icons')
 local zonebanner = require('zonebanner')
 local i18n = require('i18n')
+local sounds = require('sounds')
 
 local M = {}
 
@@ -74,7 +76,6 @@ local colors = {
 
 local current = nil
 local screen_warned = false
-local missing_sound = {}
 
 -- Time in seconds. ImGui's clock when the binding has it.
 local function now()
@@ -139,15 +140,9 @@ local function screen_size()
 end
 
 local function play_sound(entry)
-    if ashita == nil or ashita.misc == nil or ashita.misc.play_sound == nil then return end
-
     local file = (entry.done and 'complete_' or 'new_') .. (entry.kind == 'mission' and 'mission' or 'quest') .. '.wav'
 
     if entry.near then file = 'nearby_quest.wav' end
-
-    local base = tostring(addon and addon.path or '')
-
-    if base ~= '' and not base:match('[\\/]$') then base = base .. '/' end
 
     if entry.monster or entry.monster_zone or entry.monster_info then
         -- Its own sound when it is there, the one of the items if not.
@@ -156,27 +151,15 @@ local function play_sound(entry)
             or entry.monster_zone and 'monster_zone.wav'
             or 'monster_defeated.wav'
 
-        if ashita.fs ~= nil and not ashita.fs.exists(base .. 'assets/sounds/' .. file) then file = 'item_found.wav' end
+        if not sounds.Has(file) then file = 'item_found.wav' end
     elseif entry.item then
         file = 'item_found.wav'
 
-        if entry.complete and ashita.fs ~= nil and ashita.fs.exists(base .. 'assets/sounds/item_complete.wav') then
-            file = 'item_complete.wav'
-        end
+        if entry.complete and sounds.Has('item_complete.wav') then file = 'item_complete.wav' end
     end
 
-    local path = base .. 'assets/sounds/' .. file
-
-    if ashita.fs ~= nil and ashita.fs.exists(path) then
-        pcall(ashita.misc.play_sound, path)
-        return
-    end
-
-    if not missing_sound[file] then
-        missing_sound[file] = true
-
-        print(string.format(tx('[Journal] Alert sound not found: assets/sounds/%s'), file))
-    end
+    -- With no file the alert is silent.
+    sounds.Play(file)
 end
 
 -- The fantasy font of the titles of the alerts (assets/fonts, loaded in

@@ -208,8 +208,20 @@ function M.Find(text, here, home, index, styles, compass, item, step)
 end
 
 local function point(one)
-    return { zone = one[1], x = one[2], y = one[3], height = one[4], name = one[5], via = one.via and point(one.via) }
+    return { zone = one[1], x = one[2], y = one[3], height = one[4], name = one[5], square = one.square, via = one.via and point(one.via) }
 end
+
+-- Steps with a map square where the zone of the step before is in doubt: left to the zone of the quest.
+local DOUBT = {
+    ['Dark Puppet'] = { [6] = true, [7] = true },
+    ["A Squire's Test II"] = { [4] = true },
+    ['The Setting Sun'] = { [3] = true },
+    ['Appointment to Jeuno'] = { [9] = true },
+    ['The Circle of Time'] = { [8] = true },
+    ['Storms of Fate'] = { [3] = true },
+    ['One Good Deed?'] = { [3] = true },
+    ['Gatherer of Light (I)'] = { [10] = true },
+}
 
 -- What data/mission_places.lua has of a step, or nil.
 local function known(item, kind, step, here)
@@ -221,7 +233,11 @@ local function known(item, kind, step, here)
         if one[1] == here then return point(one) end
     end
 
-    local one = entry.any and entry.any[1] or entry.steps and entry.steps[step] or entry
+    local text = item.steps[step]
+    local one = entry.any and entry.any[1]
+        or entry.texts and entry.texts[type(text) == 'table' and text.text or text]
+        or entry.steps and entry.steps[step]
+        or entry
 
     -- An entry with only `steps` says nothing of the other steps.
     return one[1] ~= nil and point(one) or nil
@@ -282,7 +298,62 @@ function M.Place(item, step, here, index, styles, compass, kind)
         return M.Find(type(one) == 'table' and one.text or one, here, home, index, styles, compass, item, number)
     end
 
+    -- The map square of a step that writes one and nothing else, such as "Reach (H-8)", or nil.
+    local function bare(number)
+        local one = item.steps[number]
+        local text = tostring(type(one) == 'table' and one.text or one or '')
+        local zones, low = zones_in(text, index)
+        local letter, digits = low:match('%(([a-p])%-(%d%d?)%)')
+
+        if letter == nil or #zones > 0 then return nil end
+
+        for _, mark in ipairs(richtext.marks(text, styles or {})) do
+            if mark.kind == 'npc' and #(compass.Positions(text:sub(mark.s, mark.e)) or {}) > 0 then return nil end
+        end
+        return letter:upper() .. '-' .. digits
+    end
+
     local place = at(step)
+    local square = given == nil
+        and item.steps[step] ~= nil
+        and not (DOUBT[item.name] or {})[step]
+        and bare(step)
+        or nil
+
+    -- It is in the zone where the steps before it took you, which is not always the one of the quest.
+    local start = step - 1
+
+    -- "Examine it (I-9) again": where an earlier step had the same square.
+    local mine = item.steps[step]
+
+    mine = tostring(type(mine) == 'table' and mine.text or mine)
+
+    for number = square and mine:find('again', 1, true) and step - 1 or 0, 1, -1 do
+        local one = item.steps[number]
+
+        if tostring(type(one) == 'table' and one.text or one):find('(' .. square .. ')', 1, true) then
+            start = bare(number) and number - 1 or number
+            break
+        end
+    end
+
+    for before = start, square and 1 or start + 1, -1 do
+        if not bare(before) then
+            local last = known(item, kind, before, here) or at(before)
+
+            if last ~= nil then
+                local one = item.steps[before]
+                local text = tostring(type(one) == 'table' and one.text or one)
+                local zones, low = zones_in(text, index)
+
+                -- "Enter Quicksand Caves from Western Altepa Desert": you are in the first one.
+                local into = (low:find('%f[%a]from%f[%A]') or low:find('%f[%a]through%f[%A]')) and #zones > 1
+
+                place = { zone = into and zones[1].id or last.zone, square = square }
+                break
+            end
+        end
+    end
 
     if place ~= nil and place.zone == home and place.x == nil and given ~= nil and given.x ~= nil then place = given end
 

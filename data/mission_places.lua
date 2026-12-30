@@ -2,6 +2,8 @@
 --   { zone, x, y, height, name }   the point; only the zone when that is all there is to know
 --   any = { point, ... }           several equal ones: the one of the zone you are in, or the first
 --   steps = { [step] = point }     a step with a place of its own
+--   texts = { [step text] = point }  for two guides of the same name
+--   square = 'I-8'                 a map square of the zone, when there is no point
 --   via = point                    how to get there, for zones the game has no map of
 -- A map square written in a step, such as "(H-9)", is looked for in this zone.
 --
@@ -22,6 +24,41 @@ local RALLY_RED = { 137, -106.07, -52.84, -25.50, 'Rally Point: Red' }
 return {
     -- San d'Oria: the Prince's Royal Room is in Chateau d'Oraguille.
     ['The Shadow Lord'] = { steps = { [8] = { 233 } } },
+
+    -- Bastok 1-2: the geyser is at (I-8) inside Dangruf Wadi, and so is the check of the tester.
+    ['A Geological Survey'] = { steps = { [5] = { 191, square = 'I-8' }, [6] = { 191, square = 'I-8' } } },
+
+    -- Bastok: steps whose map square or zone is only in an earlier step.
+    ['The Emissary'] = { steps = { [20] = { 139 }, [21] = { 139 } } },
+    ["The Emissary (San d'Oria)"] = {
+        texts = {
+            ['Travel to the battlefield entrance and enter the battlefield.'] = { 139 },
+            ['Defeat the Dread Dragon.'] = { 139 },
+        },
+    },
+    ['To the Forsaken Mines'] = { steps = { [5] = { 196 }, [6] = { 196 } } },
+    ['Jeuno'] = { steps = { [5] = { 184 } } },
+    ['Magicite'] = { steps = { [11] = { 243 } } },
+    ['Return of the Talekeeper'] = { steps = { [7] = { 125 } } },
+    ["The Pirates' Cove"] = { steps = { [6] = { 205 }, [7] = { 205 } } },
+    ['The Final Image'] = {
+        steps = {
+            [4] = { 122 }, [5] = { 122 }, [6] = { 122 }, [7] = { 122 }, [8] = { 122 }, [9] = { 122 },
+            [10] = { 122 }, [11] = { 122 }, [12] = { 122 }, [13] = { 122 }, [14] = { 122 }, [15] = { 122 },
+            [16] = { 122 }, [17] = { 122 }, [18] = { 122 },
+        },
+    },
+    ['The Chains That Bind Us'] = {
+        steps = { [4] = { 208 }, [5] = { 208 }, [6] = { 208 }, [7] = { 208 }, [8] = { 208 }, [10] = { 208 }, [11] = { 208 }, [12] = { 208 } },
+    },
+    ['Enter the Talekeeper'] = { steps = { [4] = { 174 }, [5] = { 174 }, [6] = { 174 }, [7] = { 174 } } },
+    ['The Salt of the Earth'] = { steps = { [7] = { 212 } } },
+
+    -- Windurst: Pakh-Jatalfih is in Ru'Lude Gardens, and the Cermet Door in Lower Delkfutt's Tower.
+    ['A New Journey'] = { steps = { [3] = { 243 }, [4] = { 184, square = 'L-7' }, [5] = { 243 } } },
+    -- San d'Oria: Savae E. Paleade is in the Metalworks.
+    ['Journey Abroad'] = { steps = { [7] = { 237, square = 'I-9' }, [23] = { 237, square = 'I-9' } } },
+    ['Journey to Bastok'] = { steps = { [4] = { 237, square = 'I-9' } } },
 
     -- A Crystalline Prophecy
     ['Gatherer of Light (II)'] = { 126 },

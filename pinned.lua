@@ -413,6 +413,11 @@ function M.Enter()
     pad_on = true
 end
 
+-- Another window took the pad: the Tracker lets it go.
+function M.Leave()
+    pad_on = false
+end
+
 -- The pins in the order they are seen: missions, then quests.
 local function seen_order(pins)
     local groups, order = group_by_kind(pins), {}

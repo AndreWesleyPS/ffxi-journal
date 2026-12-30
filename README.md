@@ -4,16 +4,23 @@
 
 **Every mission and quest of Final Fantasy XI in one window, in the style of the game and made for a controller.**
 
-![Version](https://img.shields.io/badge/version-1.1.0-c9a24b)
+![Version](https://img.shields.io/badge/version-1.2.0-c9a24b)
 ![Ashita v4](https://img.shields.io/badge/Ashita-v4-2b2560)
 ![License](https://img.shields.io/badge/license-GPL--3.0-2b2560)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Spanish-2b2560)
 
 <img src="docs/screenshots/missions.png" alt="The Journal with a mission open: list, cover, reward and objectives" width="820">
 
-[Install](#install) · [What is new](#what-is-new-in-110) · [Features](#features) · [Controller](#controller) · [Credits](#credits) · [Forks](#forks-keep-the-credits)
+[Install](#install) · [What is new](#what-is-new-in-120) · [Features](#features) · [Controller](#controller) · [Credits](#credits) · [Forks](#forks-keep-the-credits)
 
 </div>
+
+## What is new in 1.2.0
+
+- **Sound volume** in the settings, for every sound of the Journal.
+- **More with the controller:** the minimap settings, the 3D view of the monsters and the texts that answer to a click.
+- **Better map places and key items** in many missions and quests, and the next mission of each area is always listed.
+- **Fixes:** cutscenes no longer lose the D-pad to a hidden Journal, and markers on hidden NPCs are gone.
 
 ## What is new in 1.1.0
 

@@ -6011,6 +6011,86 @@ local function draw_settings_stepper(id, label, value_text, on_step, on_reset)
     if imgui.Button('+##' .. id .. '_plus', { small, small }) then on_step(1) end
 end
 
+-- A bar from 0 to 100%, with its label on the left. The mouse drags it; with the controller, left and right
+-- change it while the cursor is on it (pad.lua). on_click: clicked, or Cross pressed on it.
+function sheetx.settings_bar(id, label, value, step, on_change, on_click)
+    if imgui.AlignTextToFramePadding then imgui.AlignTextToFramePadding() end
+
+    imgui.TextColored(colors.text, label)
+
+    local inner, pad = sheetx.settings_inner(imgui.GetWindowWidth())
+    local label_w, text_h = imgui.CalcTextSize(label)
+    local number_w = math.ceil((imgui.CalcTextSize('100%'))) + 12
+    local height = SETTINGS_BUTTON_HEIGHT
+    local width = inner - label_w - 32 - number_w - 6
+
+    -- With little room beside the label the bar goes under it.
+    if width >= scaled(150) then
+        width = math.min(width, scaled(420))
+        imgui.SameLine()
+    else
+        width = inner - number_w - 6
+    end
+
+    imgui.SetCursorPosX(pad + inner - number_w - width - 6)
+
+    local x, y = imgui.GetCursorScreenPos()
+
+    -- Without EnableNav the cursor of the controller never stops on it.
+    if imgui.InvisibleButton('##' .. id, { width, height }, ImGuiButtonFlags_EnableNav or 0) then on_click() end
+
+    local hovered, active = imgui.IsItemHovered(), imgui.IsItemActive()
+
+    sheetx.pad.Bar(function(direction)
+        on_change(value + direction * step)
+    end)
+
+    if active and imgui.IsMouseDown(0) then
+        local mouse_x = imgui.GetMousePos()
+
+        on_change((mouse_x - x) / width)
+    end
+
+    local draw = imgui.GetWindowDrawList()
+    local thick = math.max(6, scaled(10))
+    local top = math.floor(y + (height - thick) * 0.5)
+    local at = math.floor(x + width * value + 0.5)
+    local line = imgui.GetColorU32(colors.gold)
+
+    draw:AddRectFilled({ x, top }, { x + width, top + thick }, imgui.GetColorU32(colors.header_bg), 2)
+
+    if value > 0 then draw:AddRectFilled({ x, top }, { at, top + thick }, line, 2) end
+
+    draw:AddRect({ x, top }, { x + width, top + thick }, imgui.GetColorU32(colors.frame), 2, 0, 1.5)
+
+    -- The handle.
+    local half, grown = math.max(4, scaled(6)), (hovered or active) and 2 or 0
+    local cx = math.max(x + half, math.min(x + width - half, at))
+
+    draw:AddRectFilled(
+        { cx - half - grown, y + height * 0.2 - grown },
+        { cx + half + grown, y + height * 0.8 + grown },
+        imgui.GetColorU32(colors.button_active),
+        3
+    )
+    draw:AddRect(
+        { cx - half - grown, y + height * 0.2 - grown },
+        { cx + half + grown, y + height * 0.8 + grown },
+        line,
+        3,
+        0,
+        2
+    )
+
+    local text = settings_percent(value)
+
+    draw:AddText(
+        { x + width + 6 + number_w - (imgui.CalcTextSize(text)), y + (height - text_h) * 0.5 },
+        imgui.GetColorU32(colors.text),
+        text
+    )
+end
+
 local function draw_settings_checkbox(id, label, value, on_change)
     local box = { value == true }
 
@@ -6648,6 +6728,20 @@ local function draw_settings_window()
                     tx('Alert sound'),
                     controller.GetAnnounceSound(),
                     controller.SetAnnounceSound
+                )
+            end
+
+            -- Of every sound, the one of the private messages too.
+            if controller.GetSoundVolume and controller.SetSoundVolume then
+                sheetx.settings_bar(
+                    'sound_volume',
+                    tx('Sound volume'),
+                    controller.GetSoundVolume(),
+                    controller.sounds.STEP,
+                    controller.SetSoundVolume,
+                    function()
+                        controller.sounds.Preview(true)
+                    end
                 )
             end
 
@@ -8184,7 +8278,7 @@ local function update_controller_repeat()
 
     local state = controller.GetJournalWindowState()
 
-    if not state or not state.visible then
+    if not state or not state.visible or not can_draw_ui() then
         controller_repeat_button = nil
         controller_repeat_time = 0
         return
@@ -8210,7 +8304,7 @@ local function update_keyboard_repeat()
 
     local state = controller.GetJournalWindowState()
 
-    if not state or not state.visible then
+    if not state or not state.visible or not can_draw_ui() then
         keyboard_repeat_key = nil
         keyboard_repeat_time = 0
         return
@@ -8234,6 +8328,9 @@ local function update_keyboard_repeat()
 end
 
 local function controller_enabled()
+    -- Hidden (cutscene, talk, map of the game): the buttons are of the game.
+    if not can_draw_ui() then return false end
+
     if controller == nil then return journal_help_window end
 
     local state = controller.GetJournalWindowState()
@@ -8374,7 +8471,7 @@ ashita.events.register('key_data', 'journal_ui_key_data', function(e)
         return
     end
 
-    if not state or not state.visible then return end
+    if not state or not state.visible or not can_draw_ui() then return end
 
     -- While a note is being typed every arrow key and Enter belong to
     -- the text (up and down would change the quest under the note).
@@ -9090,9 +9187,20 @@ function sheetx.chat_apply_name(store)
 end
 
 -- A line of text in a color that wraps at the edge of the window.
+-- What others wrote is not a format: a % in it stays a %.
+function sheetx.plain_wrapped(text)
+    if imgui.TextUnformatted then
+        imgui.PushTextWrapPos(0)
+        imgui.TextUnformatted(text)
+        imgui.PopTextWrapPos()
+    else
+        imgui.TextWrapped((text:gsub('%%', '%%%%')))
+    end
+end
+
 function sheetx.chat_wrapped(color, text)
     imgui.PushStyleColor(ImGuiCol_Text, color)
-    imgui.TextWrapped(text)
+    sheetx.plain_wrapped(text)
     imgui.PopStyleColor()
 end
 
@@ -9676,7 +9784,7 @@ function sheetx.chat_line_body(store, line, ctx)
 
         imgui.SameLine(0, 6)
 
-        imgui.TextWrapped(line.text)
+        sheetx.plain_wrapped(line.text)
 
         -- The web addresses of the message: one line each, a
         -- click copies it (nothing is opened by itself).
@@ -12521,7 +12629,7 @@ end
 -- The name of the function, big and centered at the top of the window.
 function sheetx.monsters_title(width, title)
     local text = title or tx("Vana'dex (BETA)")
-    local font = sheetx.alert_font or sheetx.banner_font or journal_font
+    local font = sheetx.banner_font or journal_font
     local size = scaled(80)
     local pushed = false
 
@@ -15070,9 +15178,6 @@ ashita.events.register('load', 'journal_ui_load', function()
         sheetx.banner_profile = { top = 0.07, span = 0.68 }
     end
 
-    -- The titles of the alerts (New Quest!, Quest Completed...).
-    sheetx.alert_font = load_text_font('KensingtonParlor.ttf')
-
     text_bold_font = load_text_font('FiraSans-Bold.ttf')
     text_italic_font = load_text_font('FiraSans-Italic.ttf')
 
@@ -15099,7 +15204,6 @@ ashita.events.register('unload', 'journal_ui_unload', function()
     journal_font = nil
     sheetx.banner_font = nil
     sheetx.banner_profile = nil
-    sheetx.alert_font = nil
     text_font = nil
     text_bold_font = nil
     text_italic_font = nil
@@ -15123,18 +15227,17 @@ function M.GetTitleFont()
     return journal_font
 end
 
--- The font of the banner of the zone name: the one of the titles of the
--- alerts (Kensington Parlor), then Hexenkotel / Uncial Antiqua when that file
--- is missing (nil when none is there).
+-- The font of the banner of the zone name: Hexenkotel, or Uncial Antiqua when
+-- that file is missing (nil when none is there).
 function M.GetBannerFont()
     -- FFXI theme: the letters of the Journal, without the fantasy ones.
     if theme.Get() == 'ffxi' then return nil end
-    return sheetx.alert_font or sheetx.banner_font
+    return sheetx.banner_font
 end
 
--- The font of the titles of the alerts (nil when its file is missing).
+-- The font of the titles of the alerts: the same.
 function M.GetAlertFont()
-    return theme.Get() ~= 'ffxi' and sheetx.alert_font or nil
+    return M.GetBannerFont()
 end
 
 -- Where the color bands of its letters go: { top =, span = }.

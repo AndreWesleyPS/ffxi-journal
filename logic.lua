@@ -22,6 +22,7 @@ M.share = (require('share'))
 -- The alerts of a zone entered for the first time and of a teleport
 -- unlocked (discover.lua).
 M.discover = (require('discover'))
+M.sounds = require('sounds')
 M.autosteps = (require('autosteps'))
 M.monsters.on_kill = M.autosteps.Kill
 
@@ -1099,6 +1100,7 @@ local function apply_config()
     all_view.quests = config.journal_all_quests == true
     announce.enabled = config.announce_enabled ~= false
     announce.sound = config.announce_sound ~= false
+    M.sounds.SetVolume(config.sound_volume)
     announce.ask = config.announce_ask ~= false
     announce.near = config.announce_near ~= false
     announce.items = config.announce_items ~= false
@@ -1158,6 +1160,7 @@ local function update_config_values()
     config.journal_all_quests = all_view.quests
     config.announce_enabled = announce.enabled
     config.announce_sound = announce.sound
+    config.sound_volume = M.sounds.GetVolume()
     config.announce_ask = announce.ask
     config.announce_near = announce.near
     config.announce_items = announce.items
@@ -2056,11 +2059,13 @@ local function rebuild_mission_cache()
     for _, area in ipairs(areas) do
         local mission_list = apply_cached_statuses(area, tracker.GetMissionArea(area))
 
-        local first_mission
+        -- The next mission of the area: the first that is not completed. It is always in the list, also with
+        -- "Show not started" off.
+        local next_mission
 
         for _, mission in ipairs(mission_list) do
-            if mission.status ~= 'hidden' then
-                first_mission = mission
+            if mission.status ~= 'hidden' and mission.status ~= 'completed' then
+                next_mission = mission
                 break
             end
         end
@@ -2076,8 +2081,8 @@ local function rebuild_mission_cache()
                 mission.finale = mission.id == guide.finale_id or nil
             end
 
-            if mission == first_mission then
-                show = status ~= 'completed' or not hide_complete_missions
+            if mission == next_mission then
+                show = true
             elseif status == 'active' then
                 show = true
             elseif status == 'completed' and not hide_complete_missions then
@@ -2086,7 +2091,7 @@ local function rebuild_mission_cache()
                 show = true
             end
 
-            -- Only the favorites (even the first mission of the area).
+            -- Only the favorites (even the next mission of the area).
             if
                 show
                 and M.personal.GetOnlyFavorites('mission')
@@ -3559,9 +3564,13 @@ local function add_pin(kind, id, name, steps)
 end
 
 -- A quest that the player unpins by hand is not pinned again by itself
--- while it stays active.
+-- while it stays active; a mission, never.
 local function dismiss_auto_pin(entry)
-    if not auto_pin_quests or entry.kind ~= 'quest' then return end
+    if not auto_pin_quests then return end
+
+    if entry.kind == 'mission' then auto_pin_dismissed['mission:' .. entry.name] = true end
+
+    if entry.kind ~= 'quest' then return end
 
     for _, quest in ipairs(get_active_quests()) do
         if tostring(quest.id) == entry.id then
@@ -6882,6 +6891,22 @@ function M.SetAnnounceSound(value)
     request_config_save()
 end
 
+-- The volume of every sound of the Journal, 0 to 1 (sounds.lua). A change plays a sample.
+function M.GetSoundVolume()
+    return M.sounds.GetVolume()
+end
+
+function M.SetSoundVolume(value)
+    local before = M.sounds.GetVolume()
+
+    M.sounds.SetVolume(value)
+
+    if M.sounds.GetVolume() == before then return end
+
+    M.sounds.Preview()
+    request_config_save()
+end
+
 function M.GetAnnounceAsk()
     return announce.ask
 end
@@ -8029,7 +8054,7 @@ local function reconcile_auto_pins()
     -- A dismissed quest is forgotten once it is no longer active, so it can
     -- be pinned again the next time it becomes active.
     for id in pairs(auto_pin_dismissed) do
-        if not active_ids[id] then
+        if not active_ids[id] and not id:find('^mission:') then
             auto_pin_dismissed[id] = nil
             changed = true
         end
@@ -8072,6 +8097,29 @@ local function reconcile_auto_pins()
                 pins[#pins + 1] = automatic
 
                 changed = true
+            end
+        end
+
+        -- The missions in progress too, so their people get a marker.
+        for _, area in ipairs(mission_areas) do
+            for _, mission in ipairs(apply_cached_statuses(area, tracker.GetMissionArea(area) or {})) do
+                local name = tostring(mission.name or '')
+                local id = tostring(mission.id)
+
+                if
+                    mission.status == 'active'
+                    and #pins < PIN_MAX
+                    and #(mission.steps or {}) > 0
+                    and not auto_pin_dismissed['mission:' .. name]
+                    and find_pin('mission', id, name) == nil
+                then
+                    local automatic =
+                        { kind = 'mission', id = id, name = name, steps = serialize_steps(mission.steps), auto = true }
+
+                    automatic.step = first_undone('mission', id, name, automatic.steps)
+                    pins[#pins + 1] = automatic
+                    changed = true
+                end
             end
         end
     end
@@ -8155,6 +8203,7 @@ end
 
 function M.Update()
     M.chat.Tick()
+    M.sounds.Update()
 
     check_zone_change()
     M.autosteps.Update()

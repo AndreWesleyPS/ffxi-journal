@@ -769,17 +769,8 @@ local function sound_file()
 end
 
 local function alert_sound()
-    if ashita == nil or ashita.misc == nil or ashita.misc.play_sound == nil then return end
-
-    local path = sound_file()
-
-    if path ~= nil then
-        pcall(ashita.misc.play_sound, path)
-    elseif not irc.sound_missing then
-        irc.sound_missing = true
-
-        print('[Journal] Could not create the alert sound (assets/sounds).')
-    end
+    -- With no file it is silent.
+    require('sounds').PlayFile(sound_file())
 end
 
 -- A channel (or private tab) has been read.

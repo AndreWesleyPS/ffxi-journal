@@ -2,6 +2,44 @@
 
 The history of the extended version by Kxteel is in [docs/CHANGELOG-Kxteel.md](docs/CHANGELOG-Kxteel.md).
 
+## 1.2.0 (2026-12-29)
+
+- The alerts and the zone banner use Hexenkotel; fonts with no free license are not part of the addon any more.
+- Cutscenes and talks: a Journal left open no longer takes the D-pad, Cross, Circle, the arrows and Enter.
+- The settings of the minimap (`/jminimap`) work with the controller.
+- The 3D view of a monster turns with the right stick (to the sides).
+- Chat: a % in a message is shown as it is.
+- Start with the world map open only closes the map.
+
+- No more markers on hidden copies of NPCs (for example Marin and Ken in Dangruf Wadi).
+
+- A Geological Survey: the steps advance with the acidity testers.
+- Missions and quests of every expansion: a step with only a map square is in the zone of the step before, and
+  many more key items are recognized.
+- The mission in progress is pinned by itself, like the quests; unpinning it keeps it out.
+- Bastok missions: the map places more steps in the right zone, and seven more key items are recognized.
+- XI on Anything: walls hide the icons at any Render Scale, upscaling or resolution.
+- The icons over the NPCs sit closer to their names and keep their size on any resolution.
+
+### Added
+
+- With the addon **mainmenu** loaded, Start opens its main menu instead of the Journal; Start still closes the
+  Journal. Without it nothing changes (`pad.lua`).
+- **Sound volume** in the settings, under Alerts: a bar for every sound of the Journal, that does not touch the
+  sound of the game. With the controller, left and right change it and Cross plays a sample (`sounds.lua`).
+
+### Changed
+
+- A sound with no file is just silent: the chat no longer says that it was not found.
+
+### Fixed
+
+- **Controller:** the cursor never stopped on the texts and pictures that answer to a click (pieces and quests of the
+  Artifact Armor, items of a sheet, the card of the rank), and right did not always go from a list to the pane
+  beside it.
+- The next mission of each area is always in the list, also with "Show not started" off. Only the very first mission of
+  the area was kept, so once it was completed the next one did not appear until it was taken.
+
 ## 1.1.0 (2026-12-29)
 
 ### Added

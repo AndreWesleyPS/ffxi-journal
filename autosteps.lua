@@ -184,6 +184,15 @@ function M.Read(text)
         end
     end
 
+    -- "Check the tester to confirm that it has changed to the Red acidity tester": having it is enough.
+    local to = text:lower():find('changed to ', 1, true)
+
+    for _, mark in ipairs(to and things or {}) do
+        if mark.s >= to + 11 and mark.s <= to + 15 then
+            result.act, result.items, result.changed = 'have', { { name = text:sub(mark.s, mark.e), count = 1 } }, true
+        end
+    end
+
     read[text] = result
     return result
 end
@@ -322,7 +331,12 @@ local function advance(item, signal)
     while at <= #item.steps do
         local step = M.Read(text_of(item.steps[at]))
 
-        if not holds(step) then break end
+        if not holds(step) then
+            -- A step that asks for nothing the game tells, before an item that has already changed.
+            local after = step.act == nil and item.steps[at + 1] and M.Read(text_of(item.steps[at + 1]))
+
+            if not (after and after.changed and holds(after)) then break end
+        end
 
         at = at + 1
     end

@@ -11,5 +11,5 @@ Put your own files here, with these names:
   item_complete.wav     plays when you have all the items of the quest (optional:
                         without it item_found.wav plays)
 
-If a file is missing that alert is silent and the chat says so once.
-The sound can be turned off in the settings window (Alerts).
+If a file is missing that alert is silent.
+The sound can be turned off, and its volume changed, in the settings window (Alerts).

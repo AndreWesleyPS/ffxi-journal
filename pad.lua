@@ -4,7 +4,7 @@
 -- adds the rest: the home page, the bar, the menus and all the other windows, with the gamepad
 -- navigation of ImGui. The Journal has to be open; closed, every button is the game's.
 --
---   Start     opens and closes the Journal
+--   Start     opens and closes the Journal (with the addon mainmenu loaded, it only closes it)
 --   D-pad     moves                      A (Cross)      selects
 --   B (Circle) goes back                 Y (Triangle)   the menu of actions, in any window
 --   LB / RB   list: Missions / Quests; other windows: a page up or down
@@ -59,6 +59,7 @@ local glide = 0 -- pixels to scroll in this frame because of it
 local steps_scroll, last_steps_scroll = false, false
 local real_begin_child = nil
 local held = nil -- where the camera was when the scroll began
+local turn, turned = 0, false -- the right stick to the sides (M.Turn)
 local cursor = nil
 local rects = {} -- where each window is
 local menu = nil -- { title =, items =, index =, parent = }
@@ -92,6 +93,23 @@ local home = {
     views = {}, -- [page] = { x, y, w, h, scroll, most }
     push = {}, -- [page] = pixels to scroll
     held = nil, -- { button, at }
+}
+
+-- A bar of the settings with the cursor on it: left and right change its value.
+local bar = {
+    now = nil, -- the function of the one drawn in this frame
+    step = nil, -- and in the last one: gets -1 or 1
+    held = nil, -- { direction, at }
+}
+
+-- Left and right between the panes of a window. ImGui stays where it is when nothing is right beside the item,
+-- or when the item goes under the scroll bar of its pane: then the nearest one of that side is taken here.
+local side = {
+    count = 0, -- items of the window on top, in the order they are drawn
+    spots = {}, -- the ones seen in this frame, and in the last one: { n, x0, y0, x1, y1, pane x, pane y }
+    last = {},
+    from = nil, -- { sign, id, x, y, wait }: where left or right was pressed
+    jump = nil, -- the item that gets the cursor
 }
 
 local function top()
@@ -401,8 +419,18 @@ end
 
 -- Input ---------------------------------------------------------------------------------------
 
+-- The addon "mainmenu" opens its menu with Start and says it is there once a second: while it does, Start is
+-- only of the Journal when the Journal is open, to close it.
+local main_menu_until = 0
+
+ashita.events.register('plugin_event', 'journal_pad_mainmenu', function(e)
+    if e.name == 'mainmenu_present' then main_menu_until = os.clock() + 3 end
+end)
+
 -- True: the button was used here. False: the original code of ui.lua gets it.
 function M.OnButton(e)
+    if e.button == BUTTON.START and not visible() and os.clock() < main_menu_until then return false end
+
     if e.button == BUTTON.START and api ~= nil and api.can_open() then
         if e.state ~= 0 then
             used = true
@@ -430,6 +458,7 @@ function M.OnButton(e)
 
         menu_repeat = nil
         home.held = nil
+        bar.held = nil
         return false
     end
 
@@ -485,9 +514,32 @@ function M.OnButton(e)
         return true
     end
 
+    if bar.step ~= nil and not popup_open and (e.button == BUTTON.LEFT or e.button == BUTTON.RIGHT) then
+        local direction = e.button == BUTTON.LEFT and -1 or 1
+
+        bar.step(direction)
+        bar.held = { direction = direction, at = os.clock() + 0.40 }
+        e.blocked = true
+        return true
+    end
+
     if e.button == BUTTON.A then pressed = true end
 
     if key ~= nil then
+        if (e.button == BUTTON.LEFT or e.button == BUTTON.RIGHT) and cursor ~= nil and not popup_open then
+            side.from = {
+                sign = e.button == BUTTON.LEFT and -1 or 1,
+                id = cursor[5],
+                x = cursor[1],
+                y = cursor[2],
+                pane_x = cursor[7],
+                pane_y = cursor[8],
+                wait = 4,
+            }
+        else
+            side.from = nil
+        end
+
         send(key, true)
         e.blocked = true
         return true
@@ -527,6 +579,9 @@ local function hold_camera(on)
         return
     end
 
+    -- The camera of softcam waits too.
+    pcall(function() AshitaCore:GetPluginManager():RaiseEvent('camera_hold', '1', 1) end)
+
     pcall(function()
         local memory = ashita.memory
 
@@ -563,9 +618,14 @@ function M.OnStick(e)
     local state = e.state
 
     if state == nil or not visible() then
-        stick = 0
+        stick, turn = 0, 0
         return
     end
+
+    local side_value = ffi.cast('int16_t*', ffi.cast('uint8_t*', state) + 12)[0]
+
+    turn = math.abs(side_value) > 8000 and (side_value - (side_value > 0 and 8000 or -8000)) / 24767 or 0
+    turn = math.max(-1, math.min(1, turn))
 
     local value = ffi.cast('int16_t*', ffi.cast('uint8_t*', state) + 14)[0]
 
@@ -573,8 +633,56 @@ function M.OnStick(e)
     stick = math.max(-1, math.min(1, stick))
 end
 
+-- The right stick to the sides, for a picture that turns (the 3D model). Asked in every frame it is shown:
+-- while it turns, the camera of the game waits.
+function M.Turn()
+    turned = true
+    return turn
+end
+
+-- A few frames after left or right: is the cursor still on the same item?
+local function side_update()
+    side.last, side.spots, side.count, side.jump = side.spots, {}, 0, nil
+
+    local from = side.from
+
+    if from == nil then return end
+
+    from.wait = from.wait - 1
+
+    if from.wait > 0 then return end
+
+    side.from = nil
+
+    if cursor == nil or cursor[5] ~= from.id or cursor[1] ~= from.x or cursor[2] ~= from.y then return end
+
+    local x0, y0, x1, y1 = cursor[1], cursor[2], cursor[3], cursor[4]
+    local best, least = nil, nil
+
+    for _, spot in ipairs(side.last) do
+        -- Beside it, a little of it may be under the edge of the pane.
+        local away = from.sign > 0 and spot[2] - x1 or x0 - spot[4]
+
+        if away > -4 and (spot[6] ~= from.pane_x or spot[7] ~= from.pane_y) then
+            local score = away + 3 * math.abs((spot[3] + spot[5]) - (y0 + y1)) / 2
+
+            if least == nil or score < least then
+                best, least = spot[1], score
+            end
+        end
+    end
+
+    side.jump = best
+end
+
 function M.BeginFrame()
     local now = visible()
+
+    if now and menu == nil and not popup_open then
+        side_update()
+    else
+        side.from, side.jump, side.spots, side.count = nil, nil, {}, 0
+    end
 
     if not now and was_visible then
         buttons_mode, want_focus, want_close, scroll, menu = false, nil, nil, 0, nil
@@ -613,7 +721,8 @@ function M.BeginFrame()
         glide = -stick * math.abs(stick) * api.scaled(1500) * passed
     end
 
-    hold_camera(now and stick ~= 0)
+    hold_camera(now and (stick ~= 0 or (turned and turn ~= 0)))
+    turned = false
     virtual = 0
 
     if menu ~= nil and menu_repeat ~= nil and os.clock() >= menu_repeat.at then
@@ -635,6 +744,15 @@ function M.BeginFrame()
     if home.on and home.held ~= nil and os.clock() >= home.held.at then
         home_move(home.held.button)
         home.held.at = os.clock() + 0.11
+    end
+
+    bar.step, bar.now = bar.now, nil
+
+    if not now or menu ~= nil or bar.step == nil then
+        bar.step, bar.held = nil, nil
+    elseif bar.held ~= nil and os.clock() >= bar.held.at then
+        bar.step(bar.held.direction)
+        bar.held.at = os.clock() + 0.09
     end
 
     set_nav(now and used and menu == nil and not in_list())
@@ -765,6 +883,8 @@ local function guide()
     end
 
     local list = { { 'dpad', t('Move') }, { 'cross', t('Select') }, { 'triangle', t('Menu') } }
+
+    if bar.now ~= nil then table.insert(list, 2, { 'leftright', t('Change') }) end
 
     if top() ~= nil and top() ~= MAIN or home.on then list[#list + 1] = { 'RS', t('Scroll') } end
 
@@ -1142,6 +1262,10 @@ end
 -- What answers true to a click.
 local CLICKS = { Button = true, SmallButton = true, InvisibleButton = true, ImageButton = true, Selectable = true }
 
+-- ImGui keeps its cursor away from the invisible buttons unless it is told otherwise. Not these two: Circle
+-- closes a window already, and the 3D view is only for the mouse.
+local NO_STOP = { ['##WindowClose'] = true, ['##MonView3DPick'] = true }
+
 -- Remembers where the item with the cursor is, to draw the cursor over everything.
 local function wrap_item(name)
     local real = imgui[name]
@@ -1169,7 +1293,38 @@ local function wrap_item(name)
             end
         end
 
-        local a, b, c, d = real(...)
+        local a, b, c, d
+        local place = nil
+
+        if not home.on and begun[#begun] == top() and not popup_open then
+            side.count = side.count + 1
+            place = side.count
+
+            if side.jump == place then
+                side.jump = nil
+                imgui.SetKeyboardFocusHere(0)
+            end
+        end
+
+        if name == 'InvisibleButton' then
+            local id, size, flags = ...
+
+            if not NO_STOP[id] then flags = bit.bor(flags or 0, ImGuiButtonFlags_EnableNav or 0) end
+
+            a = real(id, size, flags or 0)
+        else
+            a, b, c, d = real(...)
+        end
+
+        -- The text boxes would take the keyboard.
+        if place ~= nil and not name:find('^Input') and not NO_STOP[(...)] and imgui.IsItemVisible() then
+            local x0, y0 = imgui.GetItemRectMin()
+            local x1, y1 = imgui.GetItemRectMax()
+
+            local px, py = imgui.GetWindowPos()
+
+            side.spots[#side.spots + 1] = { place, x0, y0, x1, y1, px, py }
+        end
 
         if number ~= nil then
             local x0, y0 = imgui.GetItemRectMin()
@@ -1189,7 +1344,9 @@ local function wrap_item(name)
         if imgui.IsItemFocused() and (number == nil or popup_open) then
             local x0, y0 = imgui.GetItemRectMin()
             local x1, y1 = imgui.GetItemRectMax()
-            cursor = { x0, y0, x1, y1, tostring((...)), imgui.IsItemVisible() }
+            local px, py = imgui.GetWindowPos()
+
+            cursor = { x0, y0, x1, y1, tostring((...)), imgui.IsItemVisible(), px, py }
         end
         return a, b, c, d
     end
@@ -1226,6 +1383,11 @@ local function wrap_clicks()
         return real_double(button)
             or (button == 0 and nav_flag_set and (home.hit or pressed and imgui.IsItemFocused()))
     end
+end
+
+-- Right after a bar is drawn: step gets -1 or 1 when left or right is pressed with the cursor on it.
+function M.Bar(step)
+    if nav_flag_set and imgui.IsItemFocused() then bar.now = step end
 end
 
 -- True between the Begin and the End of a window that is not the main one.

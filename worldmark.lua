@@ -30,8 +30,12 @@ local DEPTH_PULL = 1.0
 local D3DTS_VIEW = 2
 local D3DTS_PROJECTION = 3
 
--- How high over the position of the NPC the tip of the arrow is.
-local HEAD = 3.0
+-- How high over the position of the NPC its name is, and how far over that point the mark ends (a part of
+-- the height of the screen, so the gap to the name is the same near and far).
+local HEAD = 2.0
+local NAME_GAP = 0.016
+-- The sizes of the marks are for a screen 2160 high: they follow the height of the screen.
+local res = 1
 
 local device = nil
 local sets = {}
@@ -365,8 +369,32 @@ end
 
 local KEEP_SCORE = 0.20
 
+-- XI on Anything: the addons run once, after the game has drawn the frame, so the matrices read at the present
+-- are the ones of the picture on the screen, and the world of Direct3D is the game's (x, height, y), the height
+-- counted downwards (ZoneLines and softcam use the same). Nothing to guess: a guess could be a reading of an
+-- older frame (read at most every CAPTURE_EVERY seconds), and the marks jumped while the camera turned.
+local function of_the_game(me)
+    local set = sets.present
+
+    if not worlddepth.active or set == nil or set.flat then return nil end
+
+    local map = { name = '+x,+h,+y', f = function(x, y, h) return x, h, y end }
+    local _, _, cw = project_raw(set, 'row', me.x, me.h, me.y)
+
+    if cw == nil or cw ~= cw or cw <= 0.0001 then return nil end
+    return { set = 'present', convention = 'row', map = map, score = 0, up = -1 }
+end
+
 local function calibrate(me, view)
     passing = {}
+
+    local known = of_the_game(me)
+
+    if known ~= nil then
+        choice = nil
+        passing[1] = known
+        return known
+    end
 
     if choice ~= nil then
         local score, up = evaluate(choice.set, choice.convention, choice.map, me, view)
@@ -436,7 +464,7 @@ local function place(picked, target, view, edge_on)
 
     if cw > 0.0001 then
         sx = (cx / cw * 0.5 + 0.5) * view.w + view.x
-        sy = (1 - (cy / cw * 0.5 + 0.5)) * view.h + view.y
+        sy = (1 - (cy / cw * 0.5 + 0.5)) * view.h + view.y - view.h * NAME_GAP
 
         local inside
 
@@ -741,12 +769,11 @@ end
 
 -- The box of an icon with its bottom at the point (sx, sy), with a short bob: left, top, right, bottom.
 local function icon_box(texture, sx, sy, depth, time, scale)
-    local size = math.max(9, math.min(24, 190 / math.max(depth, 1) + 8)) * (scale or 1) * 3.38
+    local size = math.max(9, math.min(24, 190 / math.max(depth, 1) + 8)) * (scale or 1) * 3.38 * res
     local height = size
     local width = size * texture.width / texture.height
     local bob = math.sin(time * 4.0) * size * 0.10
-    -- Lowered by a share of its own height so it sits closer to the head.
-    local bottom = sy + bob + size * 0.75
+    local bottom = sy + bob
 
     return sx - width * 0.5, bottom - height, sx + width * 0.5, bottom
 end
@@ -824,7 +851,7 @@ end
 
 -- A down arrow with a short bob. tip is the point it points at.
 function M.DrawArrow(imgui, list, sx, sy, depth, color, time, scale)
-    local size = math.max(9, math.min(24, 190 / math.max(depth, 1) + 8)) * (scale or 1)
+    local size = math.max(9, math.min(24, 190 / math.max(depth, 1) + 8)) * (scale or 1) * res
     local bob = math.sin(time * 4.0) * size * 0.35
     local tip_y = sy + bob
     local fill = imgui.GetColorU32(color)
@@ -847,7 +874,7 @@ end
 -- progress). Built with filled triangles only: a ring of 16 small pieces
 -- (270 degrees) and an arrow head at its leading end, turning clockwise.
 function M.DrawSpinner(imgui, list, sx, sy, depth, color, time, scale)
-    local size = math.max(9, math.min(24, 190 / math.max(depth, 1) + 8)) * (scale or 1)
+    local size = math.max(9, math.min(24, 190 / math.max(depth, 1) + 8)) * (scale or 1) * res
     local radius = size * 1.15
     local thick = math.max(3, size * 0.38)
     local cx = sx
@@ -986,6 +1013,8 @@ function M.Draw(controller, can_draw)
         info.reason = 'no combination puts the player in front of the camera'
         return
     end
+
+    res = view.h / 2160
 
     local list = get_draw_list(imgui)
 

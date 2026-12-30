@@ -1,6 +1,6 @@
 addon.name = 'Journal'
 addon.author = 'AndreWesleyPS'
-addon.version = '1.1.0'
+addon.version = '1.2.0'
 addon.desc = 'Missions, quests and more in one journal, made to be used with a controller.'
 addon.link = 'https://github.com/AndreWesleyPS/ffxi-journal'
 
