@@ -9,7 +9,9 @@
 ![License](https://img.shields.io/badge/license-GPL--3.0-2b2560)
 ![Languages](https://img.shields.io/badge/languages-English%20%7C%20Spanish-2b2560)
 
-<img src="docs/screenshots/missions.png" alt="The Journal with a mission open: list, cover, reward and objectives" width="820">
+<img src="docs/screenshots/missions.jpg" alt="The Journal with a mission open: list, cover, reward and objectives" width="820">
+
+<img src="docs/screenshots/worldmap.jpg" alt="The world map of Vana'diel with the missions and quests of each region" width="820">
 
 [Install](#install) · [What is new](#what-is-new-in-120) · [Features](#features) · [Controller](#controller) · [Credits](#credits) · [Forks](#forks-keep-the-credits)
 
